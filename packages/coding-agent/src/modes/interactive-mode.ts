@@ -179,6 +179,7 @@ import type {
 	InteractiveModeContext,
 	InteractiveModeInitOptions,
 	InteractiveSelectorDialogOptions,
+	SidePanelRecentAction,
 	SubmittedUserInput,
 	TodoItem,
 	TodoPhase,
@@ -327,7 +328,7 @@ class AnchoredLiveContainer extends Container implements NativeScrollbackLiveReg
 	}
 }
 
-/** How long the ctrl+p model-role cycle chip track lingers above the editor
+/** How long the model-role cycle chip track lingers above the editor
  *  before it auto-clears, mirroring the todo HUD's auto-clear timer. */
 const MODEL_CYCLE_TRACK_CLEAR_MS = 4000;
 
@@ -413,6 +414,7 @@ export class InteractiveMode implements InteractiveModeContext {
 	#todoAutoClearTimer: NodeJS.Timeout | undefined;
 	#modelCycleClearTimer: NodeJS.Timeout | undefined;
 	todoPhases: TodoPhase[] = [];
+	sidePanelRecentActions: SidePanelRecentAction[] = [];
 	hideThinkingBlock = false;
 	#sessionsWithDisplayableThinkingContent = new WeakSet<AgentSession>();
 	/** Whether the visible session has produced thinking content the user can reveal. */
@@ -1670,7 +1672,7 @@ export class InteractiveMode implements InteractiveModeContext {
 	}
 
 	/**
-	 * Render the ctrl+p model-role cycle chip track into its own anchored
+	 * Render the model-role cycle chip track into its own anchored
 	 * container (just above the editor), mirroring the todo HUD: the container is
 	 * cleared and rebuilt in place on every cycle, so rapid presses or concurrent
 	 * chat activity can never stack duplicate tracks into the scrollback.
@@ -3900,6 +3902,10 @@ export class InteractiveMode implements InteractiveModeContext {
 		this.#selectorController.showSettingsSelector();
 	}
 
+	showSidePanelOverlay(): void {
+		void this.#selectorController.showSidePanelOverlay();
+	}
+
 	showHistorySearch(): void {
 		this.#selectorController.showHistorySearch();
 	}
@@ -4087,6 +4093,13 @@ export class InteractiveMode implements InteractiveModeContext {
 		}
 		this.#syncTodoAutoClearTimer();
 		this.#renderTodoList();
+		this.ui.requestRender();
+	}
+
+	recordSidePanelAction(action: SidePanelRecentAction): void {
+		const next = this.sidePanelRecentActions.filter(item => item.id !== action.id);
+		next.push(action);
+		this.sidePanelRecentActions = next.slice(-3);
 		this.ui.requestRender();
 	}
 

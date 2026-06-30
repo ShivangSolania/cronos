@@ -28,6 +28,7 @@ interface AppKeybindings {
 	"app.model.cycleBackward": true;
 	"app.model.select": true;
 	"app.model.selectTemporary": true;
+	"app.sidePanel.toggle": true;
 	"app.tools.expand": true;
 	"app.editor.external": true;
 	"app.message.followUp": true;
@@ -102,11 +103,11 @@ export const KEYBINDINGS = {
 		description: "Toggle thinking mode",
 	},
 	"app.model.cycleForward": {
-		defaultKeys: "ctrl+p",
+		defaultKeys: "alt+n",
 		description: "Cycle to next model",
 	},
 	"app.model.cycleBackward": {
-		defaultKeys: "shift+ctrl+p",
+		defaultKeys: "alt+shift+n",
 		description: "Cycle to previous model",
 	},
 	"app.model.select": {
@@ -116,6 +117,10 @@ export const KEYBINDINGS = {
 	"app.model.selectTemporary": {
 		defaultKeys: "alt+p",
 		description: "Select temporary model for current session",
+	},
+	"app.sidePanel.toggle": {
+		defaultKeys: "ctrl+p",
+		description: "Toggle side panel",
 	},
 	"app.tools.expand": {
 		defaultKeys: "ctrl+o",

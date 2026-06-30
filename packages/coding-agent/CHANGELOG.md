@@ -4,6 +4,7 @@
 
 ### Added
 
+- Added a `Ctrl+P` side-panel overlay for persistent workspace/session progress, with model cycling moved to `Alt+N` / `Alt+Shift+N`.
 - Added mouse support for scrolling and interaction in the debug log and raw SSE stream viewers.
 - Added the `statusLine.compactThinkingLevel` setting to render the model segment's thinking level as a single leading glyph instead of a separate text suffix.
 - Added support for tracking reasoning tokens in session and advisor statistics.

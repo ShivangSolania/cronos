@@ -20,6 +20,7 @@ type ConfigurableEditorAction = Extract<
 	| "app.model.cycleBackward"
 	| "app.model.select"
 	| "app.model.selectTemporary"
+	| "app.sidePanel.toggle"
 	| "app.tools.expand"
 	| "app.thinking.toggle"
 	| "app.editor.external"
@@ -38,10 +39,11 @@ const DEFAULT_ACTION_KEYS: Record<ConfigurableEditorAction, KeyId[]> = {
 	"app.suspend": ["ctrl+z"],
 	"app.display.reset": ["ctrl+l"],
 	"app.thinking.cycle": ["shift+tab"],
-	"app.model.cycleForward": ["ctrl+p"],
-	"app.model.cycleBackward": ["shift+ctrl+p"],
+	"app.model.cycleForward": ["alt+n"],
+	"app.model.cycleBackward": ["alt+shift+n"],
 	"app.model.select": ["alt+m"],
 	"app.model.selectTemporary": ["alt+p"],
+	"app.sidePanel.toggle": ["ctrl+p"],
 	"app.tools.expand": ["ctrl+o"],
 	"app.thinking.toggle": ["ctrl+t"],
 	"app.editor.external": ["ctrl+g"],
@@ -398,6 +400,7 @@ export class CustomEditor extends Editor {
 	onCycleModelForward?: () => void;
 	onCycleModelBackward?: () => void;
 	onSelectModel?: () => void;
+	onToggleSidePanel?: () => void;
 	onExpandTools?: () => void;
 	onToggleThinking?: () => void;
 	onExternalEditor?: () => void;
@@ -736,6 +739,12 @@ export class CustomEditor extends Editor {
 			// Intercept configured model selector shortcut
 			if (this.#matchesAction(canonical, "app.model.select") && this.onSelectModel) {
 				this.onSelectModel();
+				return;
+			}
+
+			// Intercept configured side panel shortcut
+			if (this.#matchesAction(canonical, "app.sidePanel.toggle") && this.onToggleSidePanel) {
+				this.onToggleSidePanel();
 				return;
 			}
 

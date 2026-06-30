@@ -24,6 +24,7 @@ export * from "./segment-track";
 export * from "./session-selector";
 export * from "./settings-selector";
 export * from "./show-images-selector";
+export * from "./side-panel-overlay";
 export * from "./status-line";
 export * from "./theme-selector";
 export * from "./thinking-selector";

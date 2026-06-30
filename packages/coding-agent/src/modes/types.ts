@@ -83,6 +83,12 @@ export type TodoPhase = {
 	tasks: TodoItem[];
 };
 
+export type SidePanelRecentAction = {
+	id: string;
+	label: string;
+	status: "running" | "success" | "error";
+};
+
 export interface InteractiveModeInitOptions {
 	suppressWelcomeIntro?: boolean;
 	clearInitialTerminalHistory?: boolean;
@@ -208,6 +214,7 @@ export interface InteractiveModeContext {
 	skillCommands: Map<string, string>;
 	oauthManualInput: OAuthManualInputManager;
 	todoPhases: TodoPhase[];
+	sidePanelRecentActions: SidePanelRecentAction[];
 
 	// Lifecycle
 	init(options?: InteractiveModeInitOptions): Promise<void>;
@@ -303,6 +310,7 @@ export interface InteractiveModeContext {
 	updateEditorBorderColor(): void;
 	rebuildChatFromMessages(): void;
 	setTodos(todos: TodoItem[] | TodoPhase[]): void;
+	recordSidePanelAction(action: SidePanelRecentAction): void;
 	reloadTodos(): Promise<void>;
 	toggleTodoExpansion(): void;
 
@@ -346,6 +354,7 @@ export interface InteractiveModeContext {
 
 	// Selector handling
 	showSettingsSelector(): void;
+	showSidePanelOverlay(): void;
 	showHistorySearch(): void;
 	showExtensionsDashboard(): void;
 	showAgentsDashboard(): void;

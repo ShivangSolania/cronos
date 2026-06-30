@@ -267,7 +267,7 @@ export function buildModelScopeNotification(
 			return `${scopedModel.model.id}${thinkingStr}`;
 		})
 		.join(", ");
-	return { kind: "info", message: `Model scope: ${modelList} (Ctrl+P to cycle)` };
+	return { kind: "info", message: `Model scope: ${modelList} (Alt+N to cycle)` };
 }
 export async function submitInteractiveInput(
 	mode: Pick<
@@ -884,9 +884,9 @@ async function buildSessionOptions(
 		options.thinkingLevel = scopedModels[0].thinkingLevel;
 	}
 
-	// Scoped models for Ctrl+P cycling - fill in default thinking levels when not explicit
+	// Scoped models for model cycling - fill in default thinking levels when not explicit
 	if (scopedModels.length > 0) {
-		// `auto` is a session-level concept only; per-scoped-model (Ctrl+P) thinking
+		// `auto` is a session-level concept only; per-scoped-model thinking
 		// overrides stay concrete, so coerce the auto default to "unset" here.
 		const defaultThinkingLevelSetting = parseConfiguredThinkingLevel(activeSettings.get("defaultThinkingLevel"));
 		const defaultThinkingLevel =

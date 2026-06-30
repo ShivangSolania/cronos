@@ -1,3 +1,4 @@
+import * as path from "node:path";
 import { ThinkingLevel } from "@oh-my-pi/pi-agent-core";
 import { PASTE_CODE_LOGIN_PROVIDERS } from "@oh-my-pi/pi-ai";
 import { getOAuthProviders } from "@oh-my-pi/pi-ai/oauth";
@@ -5,6 +6,7 @@ import type { OAuthProvider } from "@oh-my-pi/pi-ai/oauth/types";
 import type { Component, OverlayHandle } from "@oh-my-pi/pi-tui";
 import { Input, Loader, Spacer, setTuiTight, Text } from "@oh-my-pi/pi-tui";
 import { getAgentDbPath, getProjectDir, normalizePathForComparison } from "@oh-my-pi/pi-utils";
+import type { NumstatEntry } from "../../commit/types";
 import { formatModelSelectorValue } from "../../config/model-resolver";
 import { getRoleInfo } from "../../config/model-roles";
 import { settings } from "../../config/settings";
@@ -49,6 +51,7 @@ import {
 } from "../../tools";
 import { shortenPath } from "../../tools/render-utils";
 import { copyToClipboard } from "../../utils/clipboard";
+import { branch as gitBranch, diff as gitDiff, repo as gitRepo } from "../../utils/git";
 import { setSessionTerminalTitle } from "../../utils/title-generator";
 import { AgentDashboard } from "../components/agent-dashboard";
 import { AgentHubOverlayComponent } from "../components/agent-hub";
@@ -63,6 +66,7 @@ import { PluginSelectorComponent } from "../components/plugin-selector";
 import { ResetUsageSelectorComponent } from "../components/reset-usage-selector";
 import { SessionSelectorComponent } from "../components/session-selector";
 import { SettingsSelectorComponent } from "../components/settings-selector";
+import { SIDE_PANEL_WIDTH, SidePanelOverlay } from "../components/side-panel-overlay";
 import { ToolExecutionComponent } from "../components/tool-execution";
 import { TranscriptBlock } from "../components/transcript-container";
 import { TreeSelectorComponent } from "../components/tree-selector";
@@ -72,7 +76,31 @@ import { buildCopyTargets } from "../utils/copy-targets";
 
 const MANUAL_LOGIN_TIP = "Tip: You can complete pairing with /login <redirect URL>.";
 
+function mergeNumstat(entries: readonly NumstatEntry[]): NumstatEntry[] {
+	const merged = new Map<string, NumstatEntry>();
+	for (const entry of entries) {
+		const existing = merged.get(entry.path);
+		if (existing) {
+			existing.additions += entry.additions;
+			existing.deletions += entry.deletions;
+		} else {
+			merged.set(entry.path, { ...entry });
+		}
+	}
+	return [...merged.values()];
+}
+
+async function resolvePanelContextPath(cwd: string, repoRoot: string | null): Promise<string | undefined> {
+	const localAgents = path.join(cwd, "AGENTS.md");
+	const rootAgents = repoRoot ? path.join(repoRoot, "AGENTS.md") : undefined;
+	if (rootAgents && path.resolve(localAgents) === path.resolve(rootAgents)) return undefined;
+	if (!(await Bun.file(localAgents).exists())) return undefined;
+	return repoRoot ? path.relative(repoRoot, localAgents) : localAgents;
+}
+
 export class SelectorController {
+	#sidePanelOverlay: OverlayHandle | undefined;
+
 	constructor(private ctx: InteractiveModeContext) {}
 
 	async #refreshOAuthProviderAuthState(): Promise<void> {
@@ -209,6 +237,59 @@ export class SelectorController {
 			this.ctx.ui.setFocus(selector);
 			this.ctx.ui.requestRender();
 		});
+	}
+
+	async showSidePanelOverlay(): Promise<void> {
+		if (this.#sidePanelOverlay) {
+			this.#sidePanelOverlay.hide();
+			this.#sidePanelOverlay = undefined;
+			this.focusActiveEditorArea();
+			this.ctx.ui.requestRender();
+			return;
+		}
+		const cwd = this.ctx.sessionManager.getCwd();
+		const [repoRoot, branch, unstaged, staged] = await Promise.all([
+			gitRepo.root(cwd).catch(() => null),
+			gitBranch.current(cwd).catch(() => null),
+			gitDiff.numstat(cwd).catch(() => []),
+			gitDiff.numstat(cwd, { cached: true }).catch(() => []),
+		]);
+		const changes = mergeNumstat([...staged, ...unstaged]);
+		const repo = path.basename(repoRoot ?? cwd);
+		const file = changes[0]?.path;
+		const contextPath = await resolvePanelContextPath(cwd, repoRoot);
+		const overlay = new SidePanelOverlay({
+			getSnapshot: () => {
+				const context = this.ctx.statusLine.getCachedContextBreakdown();
+				return {
+					repo,
+					file,
+					branch: branch ?? undefined,
+					contextPath,
+					todoPhases: this.ctx.todoPhases,
+					changes,
+					recentActions: this.ctx.sidePanelRecentActions,
+					approvalActive: this.ctx.settings.get("tools.approvalMode") !== "yolo",
+					contextUsedTokens: context.usedTokens,
+					contextWindow: context.contextWindow,
+				};
+			},
+			keybindings: this.ctx.keybindings,
+			onClose: () => {
+				this.#sidePanelOverlay?.hide();
+				this.#sidePanelOverlay = undefined;
+				this.focusActiveEditorArea();
+				this.ctx.ui.requestRender();
+			},
+		});
+		this.#sidePanelOverlay = this.ctx.ui.showOverlay(overlay, {
+			anchor: "right-center",
+			width: SIDE_PANEL_WIDTH,
+			maxHeight: "100%",
+			margin: { top: 1, right: 1, bottom: 1, left: 0 },
+		});
+		this.ctx.ui.setFocus(overlay);
+		this.ctx.ui.requestRender();
 	}
 
 	showHistorySearch(): void {
