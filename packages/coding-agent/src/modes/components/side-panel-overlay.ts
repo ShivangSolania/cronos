@@ -19,7 +19,6 @@ export interface SidePanelSnapshot {
 	changes: readonly NumstatEntry[];
 	recentActions: readonly SidePanelRecentAction[];
 	approvalActive: boolean;
-	memoryUpdated?: string;
 	contextUsedTokens: number;
 	contextWindow: number;
 }
@@ -84,8 +83,9 @@ export class SidePanelOverlay implements Component {
 		if (snapshot.recentActions.length === 0) this.#line(lines, "○ No actions", "muted");
 		this.#blank(lines);
 		this.#section(lines, "SESSION");
-		this.#kv(lines, "Approval", snapshot.approvalActive ? "active" : "inactive");
-		this.#kv(lines, "Memory", snapshot.memoryUpdated ?? "-");
+		this.#kv(lines, "Approval", snapshot.approvalActive ? " active" : " inactive");
+		const memMB = Math.round(process.memoryUsage().rss / 1024 / 1024);
+		this.#kv(lines, "Memory", `${memMB} MB`);
 		this.#kv(lines, "Context", formatContext(snapshot.contextUsedTokens, snapshot.contextWindow));
 		lines.push(bottomBorder(SIDE_PANEL_WIDTH));
 		return lines;
@@ -155,9 +155,5 @@ function actionColor(status: SidePanelRecentAction["status"]): ThemeColor {
 
 function formatContext(usedTokens: number, contextWindow: number): string {
 	if (contextWindow <= 0) return "-";
-	return `${formatK(usedTokens)}/${formatK(contextWindow)}`;
-}
-
-function formatK(tokens: number): string {
-	return `${Math.round(tokens / 1000)}K`;
+	return `${usedTokens.toLocaleString()}/${contextWindow.toLocaleString()}`;
 }
