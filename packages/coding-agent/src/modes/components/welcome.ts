@@ -454,17 +454,24 @@ export class WelcomeComponent implements Component {
 // export const PI_LOGO = ["▀██████████▀", " ╘██    ██  ", "  ██    ██  ", "  ██    ██  ", " ▄██▄  ▄██▄ "];
 export const PI_LOGO = ["  ▄██████▄  ", " █▀  ██  ▀█ ", "     ██     ", "   ▄▄██▄▄   ", "     ██     "];
 
-/** Multi-stop palette for the diagonal gradient. */
+/**
+ * Multi-stop palette for the diagonal gradient, drawn from the "Terracotta
+ * Dusk" theme (accent → cyan/blue/green/red/yellow vars) so the logo reads as
+ * an extension of the theme instead of an unrelated rainbow. Ordered warm to
+ * cool, like a dusk sky: rose red at the horizon, up through terracotta and
+ * gold, cooling into sage, teal, and periwinkle overhead.
+ */
 const GRADIENT_STOPS: ReadonlyArray<readonly [number, number, number]> = [
-	[255, 92, 200], // hot pink
-	[200, 110, 255], // violet
-	[120, 130, 255], // periwinkle
-	[60, 200, 255], // bright cyan
-	[120, 255, 220], // mint
+	[217, 82, 95], // rose red (theme "red")
+	[217, 119, 87], // terracotta (theme "accent")
+	[219, 179, 92], // warm gold (theme "yellow")
+	[140, 174, 110], // sage green (theme "green")
+	[95, 168, 173], // teal (theme "cyan")
+	[127, 161, 201], // periwinkle blue (theme "blue")
 ];
 
 /** 256-color ramp fallback when truecolor isn't available. */
-const GRADIENT_RAMP_256 = [199, 171, 135, 99, 75, 51, 87];
+const GRADIENT_RAMP_256 = [167, 173, 179, 143, 107, 73, 110];
 
 /** Half-width of the shine highlight band, expressed in gradient-t units. */
 const SHINE_HALF_WIDTH = 0.18;

@@ -294,49 +294,49 @@ const UNICODE_SYMBOLS: SymbolMap = {
 	"sep.pipe": " │ ",
 	// Icons
 	"icon.model": "⬢",
-	"icon.plan": "🗺",
-	"icon.goal": "🎯",
+	"icon.plan": "⌖",
+	"icon.goal": "◎",
 	"icon.pause": "⏸",
 	"icon.loop": "↻",
-	"icon.folder": "📁",
-	"icon.search": "🔍",
-	"icon.scratchFolder": "🗑",
-	"icon.file": "📄",
+	"icon.folder": "▣",
+	"icon.search": "⌕",
+	"icon.scratchFolder": "⌦",
+	"icon.file": "▯",
 	"icon.git": "⎇",
 	"icon.branch": "⑂",
 	"icon.pr": "⤴",
-	"icon.tokens": "🪙",
+	"icon.tokens": "⊙",
 	"icon.context": "◫",
-	"icon.cost": "💲",
-	"icon.time": "⏱",
-	"icon.pi": "π",
-	"icon.ghost": "👻",
-	"icon.agents": "👥",
+	"icon.cost": "$",
+	"icon.time": "◷",
+	"icon.pi": "♄",
+	"icon.ghost": "◌",
+	"icon.agents": "⌬",
 	"icon.job": "⚙",
-	"icon.cache": "💾",
+	"icon.cache": "⊡",
 	"icon.cacheMiss": "⊘",
 	"icon.input": "⤵",
 	"icon.output": "⤴",
-	"icon.host": "🖥",
-	"icon.session": "🆔",
-	"icon.package": "📦",
+	"icon.host": "▭",
+	"icon.session": "#",
+	"icon.package": "▧",
 	"icon.warning": "⚠",
 	"icon.rewind": "↶",
 	"icon.auto": "⟲",
-	"icon.fast": "⚡",
+	"icon.fast": "»",
 	"icon.extensionSkill": "✦",
-	"icon.extensionTool": "🛠",
+	"icon.extensionTool": "✳",
 	"icon.extensionSlashCommand": "⌘",
-	"icon.extensionMcp": "🔌",
+	"icon.extensionMcp": "⌁",
 	"icon.extensionRule": "⚖",
-	"icon.extensionHook": "🪝",
+	"icon.extensionHook": "↩",
 	"icon.extensionPrompt": "✎",
-	"icon.extensionContextFile": "📎",
-	"icon.extensionInstruction": "📘",
+	"icon.extensionContextFile": "▤",
+	"icon.extensionInstruction": "▥",
 	// STT
-	"icon.mic": "🎤",
+	"icon.mic": "●",
 	// Compaction divider
-	"icon.camera": "📷",
+	"icon.camera": "⋯",
 	// Thinking levels
 	"thinking.minimal": "◔ min",
 	"thinking.low": "◑ low",
@@ -399,40 +399,40 @@ const UNICODE_SYMBOLS: SymbolMap = {
 	"lang.archive": "🗜",
 	"lang.binary": "⚙",
 	// Settings tabs
-	"tab.appearance": "🎨",
-	"tab.model": "🤖",
+	"tab.appearance": "◐",
+	"tab.model": "⬢",
 	"tab.interaction": "⌨",
-	"tab.context": "📋",
-	"tab.files": "📁",
-	"tab.shell": "💻",
-	"tab.tools": "🔧",
-	"tab.memory": "🧠",
-	"tab.tasks": "📦",
-	"tab.providers": "🌐",
+	"tab.context": "◫",
+	"tab.files": "▣",
+	"tab.shell": "❯",
+	"tab.tools": "⚙",
+	"tab.memory": "◈",
+	"tab.tasks": "☰",
+	"tab.providers": "⊚",
 	// Tool identity icons (per-tool signature glyph on the success header)
 	"tool.write": "✎",
 	"tool.edit": "✎",
 	"tool.bash": "❯",
 	"tool.ssh": "⇄",
-	"tool.lsp": "💡",
+	"tool.lsp": "◆",
 	"tool.gh": "⎇",
 	"tool.webSearch": "⌕",
-	"tool.exa": "🔭",
-	"tool.browser": "🌐",
+	"tool.exa": "↗",
+	"tool.browser": "⊚",
 	"tool.eval": "▶",
-	"tool.debug": "🐞",
-	"tool.mcp": "🔌",
+	"tool.debug": "◇",
+	"tool.mcp": "⌁",
 	"tool.job": "⚙",
 	"tool.task": "⇶",
 	"tool.todo": "☑",
-	"tool.memory": "🧠",
+	"tool.memory": "◈",
 	"tool.ask": "?",
 	"tool.resolve": "✓",
 	"tool.review": "◉",
-	"tool.inspectImage": "🖼",
+	"tool.inspectImage": "▨",
 	"tool.goal": "◎",
 	"tool.irc": "✉",
-	"tool.delete": "🗑",
+	"tool.delete": "⌫",
 	"tool.move": "➜",
 };
 
@@ -2846,21 +2846,21 @@ export function getMarkdownTheme(): MarkdownTheme {
 	}
 	const mermaid = markdownMermaidRendering
 		? (() => {
-				// Mermaid ASCII diagrams render with the active palette so they read as
-				// content rather than raw monochrome. Roles mirror the SVG renderer's
-				// mapping; `text`/`muted`/`border`/`borderMuted`/`accent` exist in every theme.
-				const mermaidColorMode =
-					theme.getColorMode() === "truecolor" ? ("truecolor" as const) : ("ansi256" as const);
-				const mermaidTheme = {
-					fg: theme.getColorHex("text"),
-					border: theme.getColorHex("border"),
-					line: theme.getColorHex("muted"),
-					arrow: theme.getColorHex("accent"),
-					corner: theme.getColorHex("muted"),
-					junction: theme.getColorHex("borderMuted"),
-				};
-				return { mermaidColorMode, mermaidTheme };
-			})()
+			// Mermaid ASCII diagrams render with the active palette so they read as
+			// content rather than raw monochrome. Roles mirror the SVG renderer's
+			// mapping; `text`/`muted`/`border`/`borderMuted`/`accent` exist in every theme.
+			const mermaidColorMode =
+				theme.getColorMode() === "truecolor" ? ("truecolor" as const) : ("ansi256" as const);
+			const mermaidTheme = {
+				fg: theme.getColorHex("text"),
+				border: theme.getColorHex("border"),
+				line: theme.getColorHex("muted"),
+				arrow: theme.getColorHex("accent"),
+				corner: theme.getColorHex("muted"),
+				junction: theme.getColorHex("borderMuted"),
+			};
+			return { mermaidColorMode, mermaidTheme };
+		})()
 		: undefined;
 	const markdownTheme: MarkdownTheme = {
 		heading: (text: string) => theme.fg("mdHeading", text),
@@ -2880,11 +2880,11 @@ export function getMarkdownTheme(): MarkdownTheme {
 		symbols: getSymbolTheme(),
 		resolveMermaidAscii: mermaid
 			? (source, maxWidth) =>
-					resolveMermaidAscii(source, {
-						maxWidth,
-						theme: mermaid.mermaidTheme,
-						colorMode: mermaid.mermaidColorMode,
-					})
+				resolveMermaidAscii(source, {
+					maxWidth,
+					theme: mermaid.mermaidTheme,
+					colorMode: mermaid.mermaidColorMode,
+				})
 			: undefined,
 		highlightCode: (code: string, lang?: string): string[] => {
 			const validLang = lang && nativeSupportsLanguage(lang) ? lang : undefined;
