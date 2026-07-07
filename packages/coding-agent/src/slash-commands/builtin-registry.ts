@@ -8,6 +8,7 @@ import { COLLAB_GUEST_ALLOWED_COMMANDS, CollabGuestLink } from "../collab/guest"
 import { CollabHost } from "../collab/host";
 import type { SettingPath, SettingValue } from "../config/settings";
 import { settings } from "../config/settings";
+
 import {
 	clearPluginRootsAndCaches,
 	resolveActiveProjectRegistryPath,
@@ -37,6 +38,7 @@ import { getChangelogPath, parseChangelog } from "../utils/changelog";
 import { CollabQrCodeComponent } from "./helpers/collab-qrcode";
 import { buildContextReportText } from "./helpers/context-report";
 import { formatDuration } from "./helpers/format";
+import { runGraphify } from "./helpers/graphify";
 import { createMarketplaceManager } from "./helpers/marketplace-manager";
 import { handleMcpAcp } from "./helpers/mcp";
 import { commandConsumed, errorMessage, parseSlashCommand, parseSubcommand, usage } from "./helpers/parse";
@@ -2033,6 +2035,23 @@ const BUILTIN_SLASH_COMMAND_REGISTRY: ReadonlyArray<SlashCommandSpec> = [
 			await runtime.ctx.session.refreshSshTool({ activateIfAvailable: true });
 			runtime.ctx.showStatus("Plugins reloaded.");
 			runtime.ctx.editor.setText("");
+		},
+	},
+	{
+		name: "graphify",
+		description: "Run graphify to map this project into a knowledge graph",
+		acpDescription: "Run graphify CLI",
+		inlineHint: "[path] [--update|--cluster-only|--no-viz|...]",
+		allowArgs: true,
+		handle: async (command, runtime) => {
+			await runGraphify(command.args, runtime.output, runtime.cwd);
+			return commandConsumed();
+		},
+		handleTui: async (command, runtime) => {
+			runtime.ctx.editor.setText("");
+			const cwd = runtime.ctx.sessionManager.getCwd();
+			runtime.ctx.showStatus("Running graphify…");
+			await runGraphify(command.args, text => runtime.ctx.showStatus(text), cwd);
 		},
 	},
 	{
