@@ -953,8 +953,8 @@ export type SpinnerType = "status" | "activity";
 
 const SPINNER_FRAMES: Record<SymbolPreset, Record<SpinnerType, string[]>> = {
 	unicode: {
-		status: ["✶", "✷", "✸", "✹"],
-		activity: ["✶", "✷", "✸", "✹"],
+		status: ["+", "✶", "✷", "✹", "✺", "✹", "✷", "✶"],
+		activity: ["+", "✶", "✷", "✹", "✺", "✹", "✷", "✶"],
 	},
 	nerd: {
 		status: ["󱑖", "󱑋", "󱑌", "󱑍", "󱑎", "󱑏", "󱑐", "󱑑", "󱑒", "󱑓", "󱑔", "󱑕"],
@@ -2846,21 +2846,21 @@ export function getMarkdownTheme(): MarkdownTheme {
 	}
 	const mermaid = markdownMermaidRendering
 		? (() => {
-			// Mermaid ASCII diagrams render with the active palette so they read as
-			// content rather than raw monochrome. Roles mirror the SVG renderer's
-			// mapping; `text`/`muted`/`border`/`borderMuted`/`accent` exist in every theme.
-			const mermaidColorMode =
-				theme.getColorMode() === "truecolor" ? ("truecolor" as const) : ("ansi256" as const);
-			const mermaidTheme = {
-				fg: theme.getColorHex("text"),
-				border: theme.getColorHex("border"),
-				line: theme.getColorHex("muted"),
-				arrow: theme.getColorHex("accent"),
-				corner: theme.getColorHex("muted"),
-				junction: theme.getColorHex("borderMuted"),
-			};
-			return { mermaidColorMode, mermaidTheme };
-		})()
+				// Mermaid ASCII diagrams render with the active palette so they read as
+				// content rather than raw monochrome. Roles mirror the SVG renderer's
+				// mapping; `text`/`muted`/`border`/`borderMuted`/`accent` exist in every theme.
+				const mermaidColorMode =
+					theme.getColorMode() === "truecolor" ? ("truecolor" as const) : ("ansi256" as const);
+				const mermaidTheme = {
+					fg: theme.getColorHex("text"),
+					border: theme.getColorHex("border"),
+					line: theme.getColorHex("muted"),
+					arrow: theme.getColorHex("accent"),
+					corner: theme.getColorHex("muted"),
+					junction: theme.getColorHex("borderMuted"),
+				};
+				return { mermaidColorMode, mermaidTheme };
+			})()
 		: undefined;
 	const markdownTheme: MarkdownTheme = {
 		heading: (text: string) => theme.fg("mdHeading", text),
@@ -2880,11 +2880,11 @@ export function getMarkdownTheme(): MarkdownTheme {
 		symbols: getSymbolTheme(),
 		resolveMermaidAscii: mermaid
 			? (source, maxWidth) =>
-				resolveMermaidAscii(source, {
-					maxWidth,
-					theme: mermaid.mermaidTheme,
-					colorMode: mermaid.mermaidColorMode,
-				})
+					resolveMermaidAscii(source, {
+						maxWidth,
+						theme: mermaid.mermaidTheme,
+						colorMode: mermaid.mermaidColorMode,
+					})
 			: undefined,
 		highlightCode: (code: string, lang?: string): string[] => {
 			const validLang = lang && nativeSupportsLanguage(lang) ? lang : undefined;

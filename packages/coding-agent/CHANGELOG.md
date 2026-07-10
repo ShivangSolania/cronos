@@ -6032,7 +6032,7 @@
 
 ### Changed
 
-- Updated OAuth client name from 'oh-my-pi MCP' to 'Codex' for dynamic client registration
+- Updated OAuth client name from 'cronos MCP' to 'Codex' for dynamic client registration
 
 ### Fixed
 

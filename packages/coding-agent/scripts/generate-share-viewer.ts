@@ -26,7 +26,7 @@ const themeVars = await generateThemeVars("web");
 
 const html = getTemplate()
 	.replace("<theme-vars/>", () => `<style>:root { ${themeVars} }</style>`)
-	.replace("<title>Session Export</title>", () => "<title>omp session</title>")
+	.replace("<title>Session Export</title>", () => "<title>cronos session</title>")
 	.replace("{{SESSION_DATA}}</script>", () => `</script>\n  <script>${loaderJs}</script>`);
 
 if (html.includes("{{SESSION_DATA}}")) throw new Error("session-data placeholder survived substitution");

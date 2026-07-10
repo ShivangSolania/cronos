@@ -17,7 +17,7 @@ import * as path from "node:path";
 import { engines, version } from "../package.json" with { type: "json" };
 
 /** App name (e.g. "omp") */
-export const APP_NAME: string = "omp";
+export const APP_NAME: string = "cronos";
 
 /** Config directory name (e.g. ".omp") */
 export const CONFIG_DIR_NAME: string = ".omp";
@@ -61,8 +61,8 @@ export function normalizeProfileName(profile: string | undefined): string | unde
 	) {
 		throw new Error(
 			`Invalid OMP profile "${profile}". Profile names must match ${PROFILE_NAME_RE.source}, ` +
-				`cannot be "." or "..", cannot end with ".", and cannot be a Windows reserved device name ` +
-				`(CON, PRN, AUX, NUL, COM0-9, LPT0-9, or any of those with an extension).`,
+			`cannot be "." or "..", cannot end with ".", and cannot be a Windows reserved device name ` +
+			`(CON, PRN, AUX, NUL, COM0-9, LPT0-9, or any of those with an extension).`,
 		);
 	}
 	return normalized;
@@ -139,7 +139,7 @@ function standardizeMacOSPath(p: string): string {
 		if (fs.realpathSync(p) === fs.realpathSync(stripped)) {
 			return stripped;
 		}
-	} catch {}
+	} catch { }
 	return p;
 }
 
@@ -274,7 +274,7 @@ class DirResolver {
 					if (fs.existsSync(appRoot)) {
 						return appRoot;
 					}
-				} catch {}
+				} catch { }
 				return undefined;
 			};
 			xdgData = resolveIf("XDG_DATA_HOME");
@@ -557,7 +557,7 @@ export function getRemoteDir(): string {
  * empty/whitespace input or a path that is still relative after expansion.
  *
  * A worktree base is process-global and consumed by both creation
- * (PR checkout, task isolation) and cleanup (`omp worktree`). A relative value
+ * (PR checkout, task isolation) and cleanup (`cronos worktree`). A relative value
  * would resolve against whatever cwd happened to launch `omp`, so checkout and
  * cleanup could disagree — we refuse it rather than silently bind it to cwd.
  */
@@ -574,7 +574,7 @@ let worktreesDirOverride: string | undefined;
 
 /**
  * Relocate the base directory for agent-managed worktrees (PR checkouts, task
- * isolation, and `omp worktree` cleanup all read the same base). Driven by the
+ * isolation, and `cronos worktree` cleanup all read the same base). Driven by the
  * `worktree.base` setting in coding-agent; pass `undefined`/empty to clear and
  * fall back to `OMP_WORKTREE_DIR` or the `~/.omp/wt` default.
  *
@@ -882,7 +882,7 @@ export function getInstallId(): string {
 		}
 		// File present but unparseable — fall through and overwrite below.
 		observedInvalid = existing.length > 0;
-	} catch {}
+	} catch { }
 
 	const next = crypto.randomUUID();
 	try {
@@ -892,7 +892,7 @@ export function getInstallId(): string {
 		if (observedInvalid) {
 			try {
 				fs.unlinkSync(filePath);
-			} catch {}
+			} catch { }
 		}
 		const fd = fs.openSync(filePath, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL, 0o600);
 		try {
@@ -909,7 +909,7 @@ export function getInstallId(): string {
 					cachedInstallId = existing;
 					return existing;
 				}
-			} catch {}
+			} catch { }
 		}
 		// Any other failure: keep the generated id in-memory so the rest of
 		// this process has a stable value; future processes will retry.

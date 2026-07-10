@@ -40,7 +40,7 @@ class LineList implements Component {
 }
 
 /**
- * Minimal append-only live region. Models the real omp setup where
+ * Minimal append-only live region. Models the real cronos setup where
  * `TranscriptContainer` wraps an `AssistantMessageComponent` that reports
  * itself as `isTranscriptBlockAppendOnly() === true`.
  */

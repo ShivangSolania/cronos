@@ -413,19 +413,19 @@ export function createAcpExtensionUiContext(
 		notify: (message, type) => {
 			logger.debug("ACP extension notification", { message, type });
 		},
-		onTerminalInput: () => () => {},
-		setStatus: () => {},
-		setWorkingMessage: () => {},
-		setWidget: () => {},
-		setFooter: () => {},
-		setHeader: () => {},
-		setTitle: () => {},
+		onTerminalInput: () => () => { },
+		setStatus: () => { },
+		setWorkingMessage: () => { },
+		setWidget: () => { },
+		setFooter: () => { },
+		setHeader: () => { },
+		setTitle: () => { },
 		custom: async () => undefined as never,
-		pasteToEditor: () => {},
-		setEditorText: () => {},
+		pasteToEditor: () => { },
+		setEditorText: () => { },
 		getEditorText: () => "",
 		editor: async () => undefined,
-		setEditorComponent: () => {},
+		setEditorComponent: () => { },
 		get theme() {
 			return theme;
 		},
@@ -433,7 +433,7 @@ export function createAcpExtensionUiContext(
 		getTheme: async () => undefined,
 		setTheme: async () => ({ success: false, error: "Theme changes are unavailable in ACP mode" }),
 		getToolsExpanded: () => false,
-		setToolsExpanded: () => {},
+		setToolsExpanded: () => { },
 	};
 }
 
@@ -480,8 +480,8 @@ export class AcpAgent implements Agent {
 		return {
 			protocolVersion: PROTOCOL_VERSION,
 			agentInfo: {
-				name: "oh-my-pi",
-				title: "Oh My Pi",
+				name: "cronos",
+				title: "CRONOS",
 				version: VERSION,
 			},
 			authMethods,
@@ -809,7 +809,7 @@ export class AcpAgent implements Agent {
 				stopReason: "end_turn",
 				usage: this.#buildTurnUsage(
 					promptTurn?.usageBaseline ??
-						this.#cloneUsageStatistics(record.session.sessionManager.getUsageStatistics()),
+					this.#cloneUsageStatistics(record.session.sessionManager.getUsageStatistics()),
 					record.session.sessionManager.getUsageStatistics(),
 				),
 			});
@@ -991,7 +991,7 @@ export class AcpAgent implements Agent {
 		}
 	}
 
-	async extNotification(_method: string, _params: { [key: string]: unknown }): Promise<void> {}
+	async extNotification(_method: string, _params: { [key: string]: unknown }): Promise<void> { }
 
 	get signal(): AbortSignal {
 		return this.#connection.signal;
@@ -2177,7 +2177,7 @@ export class AcpAgent implements Agent {
 					void record.session.abort({ reason: USER_INTERRUPT_LABEL });
 				},
 				hasPendingMessages: () => record.session.queuedMessageCount > 0,
-				shutdown: () => {},
+				shutdown: () => { },
 				getContextUsage: () => record.session.getContextUsage(),
 				getSystemPrompt: () => record.session.systemPrompt,
 				compact: instructionsOrOptions => runExtensionCompact(record.session, instructionsOrOptions),

@@ -58,7 +58,7 @@ class FakeAgentSession {
 	constructor(cwd: string) {
 		this.sessionManager = SessionManager.create(cwd);
 		this.sessionId = this.sessionManager.getSessionId();
-		this.agent = { sessionId: this.sessionId, waitForIdle: async () => {} };
+		this.agent = { sessionId: this.sessionId, waitForIdle: async () => { } };
 	}
 
 	get sessionName(): string {
@@ -77,14 +77,14 @@ class FakeAgentSession {
 		return ["low", "medium", "high"];
 	}
 
-	setThinkingLevel(): void {}
-	async setModel(): Promise<void> {}
+	setThinkingLevel(): void { }
+	async setModel(): Promise<void> { }
 	subscribe(): () => void {
-		return () => {};
+		return () => { };
 	}
-	async prompt(): Promise<void> {}
-	async abort(): Promise<void> {}
-	async refreshMCPTools(): Promise<void> {}
+	async prompt(): Promise<void> { }
+	async abort(): Promise<void> { }
+	async refreshMCPTools(): Promise<void> { }
 	getContextUsage(): undefined {
 		return undefined;
 	}
@@ -95,7 +95,7 @@ class FakeAgentSession {
 		this.disposed = true;
 		await this.sessionManager.close();
 	}
-	async reload(): Promise<void> {}
+	async reload(): Promise<void> { }
 	async newSession(): Promise<boolean> {
 		return false;
 	}
@@ -111,15 +111,15 @@ class FakeAgentSession {
 	getAllToolNames(): string[] {
 		return [];
 	}
-	setActiveToolsByName(): void {}
-	setClientBridge(): void {}
+	setActiveToolsByName(): void { }
+	setClientBridge(): void { }
 	getPlanModeState(): undefined {
 		return undefined;
 	}
-	setPlanModeState(): void {}
-	async sendCustomMessage(): Promise<void> {}
-	async sendUserMessage(): Promise<void> {}
-	async compact(): Promise<void> {}
+	setPlanModeState(): void { }
+	async sendCustomMessage(): Promise<void> { }
+	async sendUserMessage(): Promise<void> { }
+	async compact(): Promise<void> { }
 	async fork(): Promise<boolean> {
 		return false;
 	}
@@ -152,7 +152,7 @@ async function createAgent(): Promise<AcpAgent> {
 
 	const abortController = new AbortController();
 	const connection = {
-		sessionUpdate: async () => {},
+		sessionUpdate: async () => { },
 		signal: abortController.signal,
 		closed: Promise.withResolvers<void>().promise,
 	} as unknown as AgentSideConnection;
@@ -228,8 +228,8 @@ describe("ACP initialize conformance", () => {
 		const pkg = (await Bun.file(pkgPath).json()) as { version: string };
 		expect(response.agentInfo).toEqual(
 			expect.objectContaining({
-				name: "oh-my-pi",
-				title: "Oh My Pi",
+				name: "cronos",
+				title: "CRONOS",
 				version: VERSION,
 			}),
 		);
