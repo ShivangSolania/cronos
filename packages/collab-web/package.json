@@ -6,7 +6,6 @@
   "description": "Browser guest client and local relay tools for cronos collab live sessions",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ShivangSolania/cronos.git",

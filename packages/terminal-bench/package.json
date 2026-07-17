@@ -6,7 +6,6 @@
   "description": "Run harbor-framework/terminal-bench-2 against the local cronos build with a live progress/spend/success dashboard",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ShivangSolania/cronos.git",

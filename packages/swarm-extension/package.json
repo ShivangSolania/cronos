@@ -5,7 +5,6 @@
   "description": "Swarm orchestration extension for cronos",
   "homepage": "https://cronos.sh",
   "author": "Derek Rynd",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ShivangSolania/cronos.git",

@@ -5,7 +5,6 @@
   "description": "Hashline: a compact, line-anchored patch language and applier. Pluggable FS/IO so it works over disk, in-memory, or any custom backend.",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ShivangSolania/cronos.git",

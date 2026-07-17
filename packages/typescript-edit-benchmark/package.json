@@ -6,7 +6,6 @@
   "description": "Edit benchmark suite using TypeScript source code mutations",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ShivangSolania/cronos.git",

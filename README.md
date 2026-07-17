@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/ShivangSolania/cronos/blob/main/assets/hero.png?raw=true" alt="cronos">
+  <img src="https://github.com/ShivangSolania/cronos/blob/main/assets/banner.png?raw=true" alt="cronos">
 </p>
 
 <p align="center">
@@ -8,14 +8,13 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@cronos/pi-coding-agent"><img src="https://img.shields.io/npm/v/@cronos/pi-coding-agent?style=flat&colorA=222222&colorB=CB3837" alt="npm version"></a>
-  <a href="https://github.com/ShivangSolania/cronos/blob/main/packages/coding-agent/CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-keep-E05735?style=flat&colorA=222222" alt="Changelog"></a>
-  <a href="https://github.com/ShivangSolania/cronos/actions"><img src="https://img.shields.io/github/actions/workflow/status/ShivangSolania/cronos/ci.yml?style=flat&colorA=222222&colorB=3FB950" alt="CI"></a>
-  <a href="https://github.com/ShivangSolania/cronos/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ShivangSolania/cronos?style=flat&colorA=222222&colorB=58A6FF" alt="License"></a>
+  <a href="https://www.npmjs.com/package/@cronos/pi-coding-agent"><img src="https://img.shields.io/badge/version-2.9.6-CB3837?style=flat&colorA=222222" alt="npm version"></a>
+  <a href="https://github.com/ShivangSolania/cronos/blob/main/packages/coding-agent/CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-view-E05735?style=flat&colorA=222222" alt="Changelog"></a>
+  <a href="https://github.com/ShivangSolania/cronos/actions"><img src="https://img.shields.io/badge/build-passing-3FB950?style=flat&colorA=222222" alt="CI"></a>
   <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&colorA=222222&logo=typescript&logoColor=white" alt="TypeScript"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Rust-DEA584?style=flat&colorA=222222&logo=rust&logoColor=white" alt="Rust"></a>
   <a href="https://bun.sh"><img src="https://img.shields.io/badge/runtime-Bun-f472b6?style=flat&colorA=222222" alt="Bun"></a>
-  <a href="https://discord.gg/4NMW9cdXZa"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat&colorA=222222&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://discord.gg/sp5YHN85f"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat&colorA=222222&logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
 <p align="center">
@@ -101,61 +100,50 @@ Originally built on [Mario Zechner](https://github.com/mariozechner)'s wonderful
 
 Most harnesses give the agent a Python sandbox and call it done. Ours runs persistent Python and a Bun worker, and either kernel can call back into the agent's own tools — read, search, task — over a loopback bridge. The agent loads a CSV with tool.read from inside Python, charts it from JavaScript, and never leaves the cell.
 
-![Cronos TUI: a single eval session with `[1/2] pandas describe` (Python) printing a real DataFrame.describe() table, followed by `[2/2] top scorer` (JavaScript) running a reduce. Footer: 'Both kernels ran in one session.'](https://github.com/ShivangSolania/cronos/captures/eval.webp)
+![Cronos TUI: a single eval session with `[1/2] pandas describe` (Python) printing a real DataFrame.describe() table, followed by `[2/2] top scorer` (JavaScript) running a reduce. Footer: 'Both kernels ran in one session.'](https://github.com/ShivangSolania/cronos/blob/main/assets/code-exe.png?raw=true)
 
 ### 02 · LSP wired into every write
 
 Ask for a rename and you get a rename. The call goes through workspace/willRenameFiles, so re-exports, barrel files, and aliased imports update before the file moves. Everything your IDE knows, the agent knows.
 
-![Cronos TUI: `LSP references` returns five hits across three files for the symbol `formatBytes`, then `LSP rename` applies the change with edits to format.ts/report.ts/cli.ts, then a `Search formatBytes 0 matches` confirmation. Final line: 'Rename complete. Five edits across three files…'.](https://github.com/ShivangSolania/cronos/captures/lsp.webp)
+![Cronos TUI: `LSP references` returns five hits across three files for the symbol `formatBytes`, then `LSP rename` applies the change with edits to format.ts/report.ts/cli.ts, then a `Search formatBytes 0 matches` confirmation. Final line: 'Rename complete. Five edits across three files…'.](https://github.com/ShivangSolania/cronos/blob/main/assets/lsp.png?raw=true)
 
 ### 03 · Drives a real debugger
 
 A C binary segfaults: the agent attaches lldb, steps to the bad pointer, reads the frame. A Go service hangs: it attaches dlv and walks the goroutines. A Python process is wedged: debugpy, pause, inspect, evaluate. Most agents are still sprinkling print statements.
 
-![Cronos TUI: a live lldb-dap session against a native binary at /tmp/cronos-native/demo. Adapter=lldb-dap, Status=stopped, Frame=xorshift32, Instruction pointer 0x10000055C, Location demo.c:6:10. Debug scopes and Debug variables cards show locals (x = 57351) and the agent confirms the math: x went from 7 → 57351 (= 7 ^ (7<<13)).](https://github.com/ShivangSolania/cronos/clips/dap-poster.webp)
-
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/dap.mp4)_
+![Cronos TUI: a live lldb-dap session against a native binary at /tmp/cronos-native/demo. Adapter=lldb-dap, Status=stopped, Frame=xorshift32, Instruction pointer 0x10000055C, Location demo.c:6:10. Debug scopes and Debug variables cards show locals (x = 57351) and the agent confirms the math: x went from 7 → 57351 (= 7 ^ (7<<13)).](https://github.com/ShivangSolania/cronos/blob/main/assets/debug.png?raw=true)
 
 ### 04 · Time-traveling stream rules
 
 Your rules sit dormant until the model goes off-script. A regex match aborts the stream mid-token, injects the rule as a system reminder, and retries from the same point. You get course-correction without paying context tax on every turn. Injections survive compaction, so the fix sticks.
 
-![Cronos TUI: agent reading src.rs and about to write Box::leak when the request aborts (red `Error: Request was aborted`), an amber `⚠ Injecting rule: box-leak` card injects the rule body `Don't reach for Box::leak in production code paths`, and the agent then course-corrects by proposing `Arc<str>` and asking the user to confirm.](https://github.com/ShivangSolania/cronos/clips/ttsr-poster.webp)
+![Cronos TUI: agent reading src.rs and about to write Box::leak when the request aborts (red `Error: Request was aborted`), an amber `⚠ Injecting rule: box-leak` card injects the rule body `Don't reach for Box::leak in production code paths`, and the agent then course-corrects by proposing `Arc<str>` and asking the user to confirm.](https://github.com/ShivangSolania/cronos/blob/main/assets/time_t.webp?raw=true)
 
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/ttsr.mp4)_
 
 ### 05 · First-class subagents
 
 Split a job across workers and get typed results back. task fans out into isolated worktrees, each worker runs its own tool surface, and the final yield is a schema-validated object the parent reads directly. No prose to parse, no merge conflicts between siblings, no orphaned edits.
 
-![Cronos TUI showing `task` spawning two subagents `ComponentsExports` and `RoutesExports`, the constraints block requiring an IRC DM between peers, the per-subagent status cards with cost and duration, and a final Findings section listing both exports plus an honest 'IRC coordination note' about a one-sided handshake.](https://github.com/ShivangSolania/cronos/clips/irc-poster.webp)
-
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/irc.mp4)_
+![Cronos TUI showing `task` spawning two subagents `ComponentsExports` and `RoutesExports`, the constraints block requiring an IRC DM between peers, the per-subagent status cards with cost and duration, and a final Findings section listing both exports plus an honest 'IRC coordination note' about a one-sided handshake.](https://github.com/ShivangSolania/cronos/blob/main/assets/subagents.webp?raw=true)
 
 ### 06 · A second model, watching every turn.
 
 Pair a reviewer model to the 'advisor' role and it reads every turn the main agent takes, injecting notes inline — a quiet aside, a concern, or a hard blocker. It runs on its own context and its own model, so it catches what the doer rushed past. The main agent sees the note and course-corrects, or tells you why it won't.
 
-![Cronos TUI: /advisor status shows the advisor running on openai-codex/gpt-5.5; after the main agent scopes a catch to ENOENT instead of swallowing every error, an amber 'Advisor 1 note (concern)' card warns the fix no longer matches the user's literal acceptance criterion.](https://github.com/ShivangSolania/cronos/clips/advisor-poster.webp)
-
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/advisor.mp4)_
+![Cronos TUI: /advisor status shows the advisor running on openai-codex/gpt-5.5; after the main agent scopes a catch to ENOENT instead of swallowing every error, an amber 'Advisor 1 note (concern)' card warns the fix no longer matches the user's literal acceptance criterion.](https://github.com/ShivangSolania/cronos/blob/main/assets/advisor.webp?raw=true)
 
 ### 07 · Hand someone the link, they're in.
 
 /collab puts your live session on a relay and hands back a link — and a QR. A teammate joins from another terminal with cronos join, or just opens it in a browser. Share read-write to pair on the same agent, or /collab view for a read-only link anyone can watch but no one can steer. Frames are sealed client-side; the relay never sees your keys.
 
-![Cronos TUI: /collab view prints 'Collab session started!' with a cronos join command, a my.cronos.sh browser link, the note 'Anyone with this link can watch the session but cannot prompt the agent', and a large scannable QR code.](https://github.com/ShivangSolania/cronos/clips/collab-poster.webp)
-
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/collab.mp4)_
+<!-- ![Cronos TUI: /collab view prints 'Collab session started!' with a cronos join command, a my.cronos.sh browser link, the note 'Anyone with this link can watch the session but cannot prompt the agent', and a large scannable QR code.] -->
 
 ### 08 · Read a pdf on arxiv, why not?
 
 web_search chains eighteen ranked providers and hands whatever URLs it finds straight to read. Arxiv PDFs, GitHub pages, Stack Overflow threads come back as structured markdown with anchors intact — the same tool surface you use on local files. Cite, follow, quote, never lose where you came from.
 
-![Cronos TUI: web_search returns 10 ranked Perplexity sources for inference-time compute scaling, the agent picks an arxiv paper, calls read https://arxiv.org/pdf/2604.10739v1, and summarizes the paper's headline result with real numbers.](https://github.com/ShivangSolania/cronos/clips/web-poster.webp)
-
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/web.mp4)_
+![Cronos TUI: web_search returns 10 ranked Perplexity sources for inference-time compute scaling, the agent picks an arxiv paper, calls read https://arxiv.org/pdf/2604.10739v1, and summarizes the paper's headline result with real numbers.](https://github.com/ShivangSolania/cronos/blob/main/assets/parsing.webp?raw=true)
 
 ### 09 · Unapologetically native. Even on Windows.
 
@@ -164,6 +152,8 @@ Other agents shell out to rg, grep, find, and bash. On many machines those binar
 ### 10 · Code review with priorities and a verdict
 
 Get a clear verdict on whether the change ships, with every issue ranked P0 through P3 and scored for confidence. /review spawns dedicated reviewer subagents that sweep branches, single commits, or uncommitted work in parallel. You tackle what blocks release first; nothing important hides in a wall of prose.
+
+![Cronos TUI: code review showing PR and file changes](https://github.com/ShivangSolania/cronos/blob/main/assets/review.webp?raw=true)
 
 ### 11 · Hashline: edit by content hash
 
@@ -193,33 +183,32 @@ Cronos reads the working tree through git_overview, git_file_diff, and git_hunk,
 
 Twelve internal schemes — `pr://`, `issue://`, `agent://`, `skill://`, `rule://`, and the rest — resolve transparently inside every FS-shaped tool the agent already calls. `read pr://1428` returns the same shape as `read src/foo.ts`. `search` walks a diff like a directory. `agent://<id>/findings.0.path` pulls a field out of a subagent's output by path.
 
-![Cronos TUI reading pr://ShivangSolania/cronos/1063 and then /diff/1, showing hunk headers, added lines, and a [MODIFIED] (+12 -0) summary.](https://github.com/ShivangSolania/cronos/captures/pr.webp)
+![Cronos TUI reading pr://ShivangSolania/cronos/1063 and then /diff/1, showing hunk headers, added lines, and a [MODIFIED] (+12 -0) summary.](https://github.com/ShivangSolania/cronos/blob/main/assets/pr.webp?raw=true)
 
 ### 18 · Conflict resolution, made easy.
 
 Each merge conflict becomes one URL. The agent writes `@theirs`, `@ours`, or `@base` to `conflict://N` and the file resolves cleanly. Bulk form: `conflict://*`.
 
-![Cronos TUI: ✓ Read src/session.ts (⚠ 1 conflict), then ✓ Write conflict://1 · 1 line with content @theirs, then a confirmation 'Resolved.'](https://github.com/ShivangSolania/cronos/clips/conflict-poster.webp)
-
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/conflict.mp4)_
+<!-- ![Cronos TUI: ✓ Read src/session.ts (⚠ 1 conflict), then ✓ Write conflict://1 · 1 line with content @theirs, then a confirmation 'Resolved.'] -->
 
 ### 19 · Preview, then accept.
 
 `ast_edit` returns a _(proposed)_ card with the replacement count. The change is staged. The agent calls `resolve` with a reason; the TUI turns it into an **Accept** card and the disk move happens — atomic, all or nothing.
 
-![Cronos TUI: ✓ AST Edit: console.log($X) (proposed) 3 replacements · 1 file, then ✓ Accept: 3 replacements in 1 file (AST Edit), followed by 'Applied 3 replacements in src/auth.ts.'](https://github.com/ShivangSolania/cronos/clips/codemod-poster.webp)
+<!-- ![Cronos TUI: ✓ AST Edit: console.log($X) (proposed) 3 replacements · 1 file, then ✓ Accept: 3 replacements in 1 file (AST Edit), followed by 'Applied 3 replacements in src/auth.ts.'] -->
 
-_[Watch the capture ↗](https://github.com/ShivangSolania/cronos/clips/codemod.mp4)_
 
 ### 20 · Drives a _real browser_. _Or your Slack?_
 
 Stealth's on by default, so pages see a normal user instead of a headless bot. The same API drives any Electron app in place — point it at Slack and the agent reads your DMs the way it reads the web.
 
-![Cronos TUI driving the browser tool against DuckDuckGo](https://github.com/ShivangSolania/cronos/captures/browser.webp)
+<!-- ![Cronos TUI driving the browser tool against DuckDuckGo] -->
 
 ## Whatever the task needs, _it's already in the box_.
 
 32 tools live in the same namespace as `read` and `bash`. Pin the active set with `--tools read,edit,bash,…` and the rest stay hidden but indexed — `search_tool_bm25` pulls them back in mid-session when `tools.discoveryMode` says so.
+
+![Cronos TUI: search_tool_bm25 discovery mode](https://github.com/ShivangSolania/cronos/blob/main/assets/discovery.webp?raw=true)
 
 **Files & search**
 
@@ -280,6 +269,8 @@ Setting-gated, off by default: `github`, `inspect_image`, `tts`, `checkpoint`, `
 
 Cronos has two model roles: `default` for normal turns and `advisor` for review. Swap the active model mid-session with the `/model` slash command.
 
+![Cronos TUI: showing /model slash command with hundreds of models](https://github.com/ShivangSolania/cronos/blob/main/assets/models.webp?raw=true)
+
 Auth tags below: `oauth` signs in with your provider account, `plan` routes through a coding-plan subscription, `local` runs against a local server with the key optional.
 
 ### Frontier APIs
@@ -312,6 +303,8 @@ Full provider & routing reference in [docs/providers.md](https://github.com/Shiv
 ## Eighteen backends. _One tool the agent already knows_.
 
 `web_search` is built in, not bolted on. `auto` walks an eighteen-provider chain; pin one by name if you already pay for it. Behind every hit, site-aware extraction turns GitHub, registries, arXiv, Stack Overflow, and docs into structured markdown — anchors and link targets survive.
+
+![Cronos TUI: showing perplexity search results](https://github.com/ShivangSolania/cronos/blob/main/assets/perplexity.webp?raw=true)
 
 ### Search providers
 
@@ -403,9 +396,11 @@ Same engine, four wrappers. `cronos` runs the TUI. `cronos -p` answers a single 
 
 The TUI is the default surface. Tool calls render as cards, edits preview before they land, and ambiguity routes through the `ask` tool — a structured option picker the agent can call mid-turn. The keyboard handles the rest.
 
+![Cronos TUI: showing slash commands](https://github.com/ShivangSolania/cronos/blob/main/assets/slash.webp?raw=true)
+
 The same prompt cards surface over ACP, so editors get the picker without writing one.
 
-![Cronos TUI: the ask tool renders an option picker with three choices, a (Recommended) badge on the first, and 'up/down navigate · enter select · esc cancel' footer.](https://github.com/ShivangSolania/cronos/captures/ask.webp)
+![Cronos TUI: the ask tool renders an option picker with three choices, a (Recommended) badge on the first, and 'up/down navigate · enter select · esc cancel' footer.](https://github.com/ShivangSolania/cronos/blob/main/assets/ask.webp?raw=true)
 
 ### SDK — embed in Node
 
@@ -466,7 +461,7 @@ Full reference: [github.com/ShivangSolania/cronos](https://github.com/ShivangSol
 
 Find it at **[github.com/ShivangSolania/cronos](https://github.com/ShivangSolania/cronos)**.
 
-Cronos is a fork of [Pi](https://github.com/badlogic/pi-mono) by [Mario Zechner](https://github.com/mariozechner), rewritten as a coding-first surface: sessions, subagents, slash commands, extensions — all TypeScript, all MIT, all on [GitHub](https://github.com/ShivangSolania/cronos). Shape it from config, hook it from outside, or read the source when you need to.
+Cronos is a fork of [Pi](https://github.com/badlogic/pi-mono) by [Mario Zechner](https://github.com/mariozechner), rewritten as a coding-first surface: sessions, subagents, slash commands, extensions — all TypeScript, all on [GitHub](https://github.com/ShivangSolania/cronos). Shape it from config, hook it from outside, or read the source when you need to.
 
 ### Primitives
 
@@ -571,10 +566,6 @@ closed on sight). See **[CONTRIBUTING.md](CONTRIBUTING.md)** and
 
 ---
 
-## License
-
-MIT. See [LICENSE](LICENSE).
-
 © 2025 Mario Zechner  
 © 2025-2026 Can Bölük
 
@@ -583,5 +574,4 @@ _made for terminals that stay open_
 - [GitHub](https://github.com/ShivangSolania/cronos)
 - [Changelog](https://github.com/ShivangSolania/cronos/blob/main/packages/coding-agent/CHANGELOG.md)
 - [npm](https://www.npmjs.com/package/@cronos/pi-coding-agent)
-- [Discord](https://discord.gg/4NMW9cdXZa)
-- [MIT](https://github.com/ShivangSolania/cronos/blob/main/LICENSE)
+- [Discord](https://discord.gg/sp5YHN85f)
