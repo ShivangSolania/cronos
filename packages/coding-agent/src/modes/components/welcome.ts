@@ -155,7 +155,7 @@ export class WelcomeComponent implements Component {
 		private providerName: string,
 		private recentSessions: RecentSession[] = [],
 		private lspServers: LspServerInfo[] = [],
-	) {}
+	) { }
 	get tip(): string | undefined {
 		if (this.#selectedTip === undefined) {
 			if (theme.getSymbolPreset() === "unicode" && Math.random() < 0.1) {
@@ -451,7 +451,6 @@ export class WelcomeComponent implements Component {
 	}
 }
 
-// export const PI_LOGO = ["▀██████████▀", " ╘██    ██  ", "  ██    ██  ", "  ██    ██  ", " ▄██▄  ▄██▄ "];
 export const PI_LOGO = ["  ▄██████▄  ", " █▀  ██  ▀█ ", "     ██     ", "   ▄▄██▄▄   ", "     ██     "];
 
 /**
