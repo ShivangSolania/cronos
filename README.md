@@ -153,7 +153,7 @@ Other agents shell out to rg, grep, find, and bash. On many machines those binar
 
 Get a clear verdict on whether the change ships, with every issue ranked P0 through P3 and scored for confidence. /review spawns dedicated reviewer subagents that sweep branches, single commits, or uncommitted work in parallel. You tackle what blocks release first; nothing important hides in a wall of prose.
 
-![Cronos TUI: code review showing PR and file changes](https://github.com/ShivangSolania/cronos/blob/modified-cronos/assets/review.webp?raw=true)
+![Cronos TUI: code review showing PR and file changes](https://github.com/ShivangSolania/cronos/blob/modified-cronos/assets/pr.webp?raw=true)
 
 ### 11 · Hashline: edit by content hash
 
