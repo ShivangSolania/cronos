@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { encodeResponse, encodeStream, parseRequest } from "@oh-my-pi/pi-ai/providers/openai-responses-server";
-import type { AssistantMessage } from "@oh-my-pi/pi-ai/types";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { Effort } from "@oh-my-pi/pi-catalog/effort";
+import { encodeResponse, encodeStream, parseRequest } from "@cronos/pi-ai/providers/openai-responses-server";
+import type { AssistantMessage } from "@cronos/pi-ai/types";
+import { AssistantMessageEventStream } from "@cronos/pi-ai/utils/event-stream";
+import { Effort } from "@cronos/pi-catalog/effort";
 
 function zeroUsage(): AssistantMessage["usage"] {
 	return {

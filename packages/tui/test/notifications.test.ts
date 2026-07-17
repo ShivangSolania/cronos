@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import * as desktopNotify from "@oh-my-pi/pi-tui/desktop-notify";
-import { ProcessTerminal } from "@oh-my-pi/pi-tui/terminal";
+import * as desktopNotify from "@cronos/pi-tui/desktop-notify";
+import { ProcessTerminal } from "@cronos/pi-tui/terminal";
 import {
 	getTerminalInfo,
 	isInsideTmux,
@@ -9,8 +9,8 @@ import {
 	setOsc99Supported,
 	TERMINAL,
 	wrapTmuxPassthrough,
-} from "@oh-my-pi/pi-tui/terminal-capabilities";
-import { setTerminalHeadless } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-tui/terminal-capabilities";
+import { setTerminalHeadless } from "@cronos/pi-utils";
 
 const stdinIsTtyDescriptor = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
 const stdoutIsTtyDescriptor = Object.getOwnPropertyDescriptor(process.stdout, "isTTY");
@@ -135,7 +135,7 @@ describe("terminal notifications", () => {
 		mutableTerminal.notifyProtocol = NotifyProtocol.Osc99;
 		const { terminal, writes, received } = setupProcessTerminal();
 		try {
-			const query = writes.find(w => w.startsWith("\x1b]99;i=omp-probe-") && w.endsWith("\x1b\\\x1b[c"));
+			const query = writes.find(w => w.startsWith("\x1b]99;i=cronos-probe-") && w.endsWith("\x1b\\\x1b[c"));
 			expect(query).toBeDefined();
 			const id = query!.match(/i=([^:;]+):p=\?/u)?.[1];
 			expect(id).toBeDefined();
@@ -270,7 +270,7 @@ describe("terminal notifications", () => {
 		const { terminal, writes } = setupProcessTerminal();
 		try {
 			const probe = writes.find(
-				w => w.startsWith("\x1bPtmux;\x1b\x1b]99;i=omp-probe-") && w.endsWith("\x1b\x1b\\\x1b\\\x1b[c"),
+				w => w.startsWith("\x1bPtmux;\x1b\x1b]99;i=cronos-probe-") && w.endsWith("\x1b\x1b\\\x1b\\\x1b[c"),
 			);
 			expect(probe).toBeDefined();
 		} finally {

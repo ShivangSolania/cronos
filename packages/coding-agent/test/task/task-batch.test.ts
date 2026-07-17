@@ -15,16 +15,16 @@
  *    runtime for internal callers.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import { toolWireSchema } from "@oh-my-pi/pi-ai/utils/schema";
-import { AsyncJobManager } from "@oh-my-pi/pi-coding-agent/async/job-manager";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AgentLifecycleManager } from "@oh-my-pi/pi-coding-agent/registry/agent-lifecycle";
-import { AgentRegistry } from "@oh-my-pi/pi-coding-agent/registry/agent-registry";
-import { TaskTool } from "@oh-my-pi/pi-coding-agent/task";
-import * as discoveryModule from "@oh-my-pi/pi-coding-agent/task/discovery";
-import * as executorModule from "@oh-my-pi/pi-coding-agent/task/executor";
-import type { AgentDefinition, SingleResult, TaskParams } from "@oh-my-pi/pi-coding-agent/task/types";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { toolWireSchema } from "@cronos/pi-ai/utils/schema";
+import { AsyncJobManager } from "@cronos/pi-coding-agent/async/job-manager";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { AgentLifecycleManager } from "@cronos/pi-coding-agent/registry/agent-lifecycle";
+import { AgentRegistry } from "@cronos/pi-coding-agent/registry/agent-registry";
+import { TaskTool } from "@cronos/pi-coding-agent/task";
+import * as discoveryModule from "@cronos/pi-coding-agent/task/discovery";
+import * as executorModule from "@cronos/pi-coding-agent/task/executor";
+import type { AgentDefinition, SingleResult, TaskParams } from "@cronos/pi-coding-agent/task/types";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
 
 const taskAgent: AgentDefinition = {
 	name: "task",

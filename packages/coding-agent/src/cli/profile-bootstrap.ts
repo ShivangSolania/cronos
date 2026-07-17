@@ -2,7 +2,7 @@
  * Bootstrap-time argv preparser for the global `--profile` / `--alias` flags.
  *
  * Profile selection MUST happen before any module reads `getAgentDir()` (notably
- * `@oh-my-pi/pi-utils/env`, which eagerly loads `.env` from the agent directory
+ * `@cronos/pi-utils/env`, which eagerly loads `.env` from the agent directory
  * during its own import). The full `parseArgs` from `./args.ts` lives downstream
  * of those imports, so we can't rely on it for profile bootstrap — we have to
  * crack open argv before the lazy command modules load.
@@ -71,9 +71,9 @@ export interface ProfileBootstrapResult {
  * Global flag extraction stops only when the first residual argv token names a
  * registered command that owns its own flags (e.g. `grep`): everything from
  * that token onward is forwarded verbatim so a subcommand's own flags and
- * positionals are never stolen (`omp grep --profile <path>` greps for
+ * positionals are never stolen (`cronos grep --profile <path>` greps for
  * `--profile`; it does not select a profile). `launch` and `acp` are explicit
- * spellings of launch-shaped commands, so `omp launch --profile work` and
+ * spellings of launch-shaped commands, so `cronos launch --profile work` and
  * `cronos acp --profile work` still select profile `work`.
  *
  * Throws when either flag is supplied without a value.

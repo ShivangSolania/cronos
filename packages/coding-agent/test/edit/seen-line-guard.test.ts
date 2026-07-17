@@ -2,12 +2,12 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from "bun:test
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { type ExecuteHashlineSingleOptions, executeHashlineSingle } from "@oh-my-pi/pi-coding-agent/edit";
-import { canonicalSnapshotKey, getFileSnapshotStore } from "@oh-my-pi/pi-coding-agent/edit/file-snapshot-store";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { ReadTool } from "@oh-my-pi/pi-coding-agent/tools/read";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { type ExecuteHashlineSingleOptions, executeHashlineSingle } from "@cronos/pi-coding-agent/edit";
+import { canonicalSnapshotKey, getFileSnapshotStore } from "@cronos/pi-coding-agent/edit/file-snapshot-store";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
+import { ReadTool } from "@cronos/pi-coding-agent/tools/read";
+import { removeWithRetries } from "@cronos/pi-utils";
 import { GrepTool } from "../../src/tools/grep";
 
 function createSession(cwd: string): ToolSession {

@@ -2,14 +2,14 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { Effort } from "@oh-my-pi/pi-ai";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { createAgentSession, type ExtensionFactory } from "@oh-my-pi/pi-coding-agent/sdk";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import { Effort } from "@cronos/pi-ai";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { createAgentSession, type ExtensionFactory } from "@cronos/pi-coding-agent/sdk";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { removeSyncWithRetries, Snowflake } from "@cronos/pi-utils";
 
 describe("createAgentSession deferred model pattern resolution", () => {
 	let tempDir: string;

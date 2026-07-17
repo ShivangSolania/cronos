@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, expect, it } from "bun:test";
 import * as path from "node:path";
-import { Agent, type AgentTool } from "@oh-my-pi/pi-agent-core";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { convertToLlm } from "@oh-my-pi/pi-coding-agent/session/messages";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { Agent, type AgentTool } from "@cronos/pi-agent-core";
+import { AssistantMessageEventStream } from "@cronos/pi-ai/utils/event-stream";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { AgentSession } from "@cronos/pi-coding-agent/session/agent-session";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { convertToLlm } from "@cronos/pi-coding-agent/session/messages";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { TempDir } from "@cronos/pi-utils";
 import { type } from "arktype";
 
 let tempDir: TempDir;

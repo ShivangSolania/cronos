@@ -1,4 +1,4 @@
-import { type Component, matchesKey, truncateToWidth, visibleWidth } from "@oh-my-pi/pi-tui";
+import { type Component, matchesKey, truncateToWidth, visibleWidth } from "@cronos/pi-tui";
 import type { NumstatEntry } from "../../commit/types";
 import type { KeybindingsManager } from "../../config/keybindings";
 import { shortenPath } from "../../tools/render-utils";

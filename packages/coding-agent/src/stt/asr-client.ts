@@ -1,4 +1,4 @@
-import { logger } from "@oh-my-pi/pi-utils";
+import { logger } from "@cronos/pi-utils";
 import {
 	createUnavailableWorker,
 	createWorkerHandle,

@@ -1,13 +1,13 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from "bun:test";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { KeybindingsManager } from "@oh-my-pi/pi-coding-agent/config/keybindings";
-import type { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { ModelSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/model-selector";
-import { SessionSelectorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/session-selector";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { SessionInfo } from "@oh-my-pi/pi-coding-agent/session/session-listing";
-import { setKeybindings, type TUI } from "@oh-my-pi/pi-tui";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { KeybindingsManager } from "@cronos/pi-coding-agent/config/keybindings";
+import type { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { ModelSelectorComponent } from "@cronos/pi-coding-agent/modes/components/model-selector";
+import { SessionSelectorComponent } from "@cronos/pi-coding-agent/modes/components/session-selector";
+import { initTheme } from "@cronos/pi-coding-agent/modes/theme/theme";
+import type { SessionInfo } from "@cronos/pi-coding-agent/session/session-listing";
+import { setKeybindings, type TUI } from "@cronos/pi-tui";
 
 beforeAll(() => {
 	initTheme();

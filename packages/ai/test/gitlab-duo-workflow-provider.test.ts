@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { isContextOverflow } from "@oh-my-pi/pi-ai/error";
+import { isContextOverflow } from "@cronos/pi-ai/error";
 import {
 	buildGitLabDuoWorkflowApprovalStartRequest,
 	buildGitLabDuoWorkflowCreateBody,
@@ -26,7 +26,7 @@ import {
 	selectGitLabDuoWorkflowModelRef,
 	streamGitLabDuoWorkflow,
 	traceGitLabDuoWorkflow,
-} from "@oh-my-pi/pi-ai/providers/gitlab-duo-workflow";
+} from "@cronos/pi-ai/providers/gitlab-duo-workflow";
 import type {
 	AssistantMessage,
 	Context,
@@ -36,10 +36,10 @@ import type {
 	ProviderSessionState,
 	Tool,
 	ToolResultMessage,
-} from "@oh-my-pi/pi-ai/types";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { extractHttpStatusFromError } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-ai/types";
+import { AssistantMessageEventStream } from "@cronos/pi-ai/utils/event-stream";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { extractHttpStatusFromError } from "@cronos/pi-utils";
 import { z } from "zod/v4";
 
 const model: Model<"gitlab-duo-agent"> = buildModel({

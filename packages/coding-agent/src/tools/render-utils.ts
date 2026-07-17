@@ -7,19 +7,19 @@
 
 import * as os from "node:os";
 import * as path from "node:path";
-import type { ToolCallContext } from "@oh-my-pi/pi-agent-core";
-import type { Ellipsis } from "@oh-my-pi/pi-natives";
-import type { Component } from "@oh-my-pi/pi-tui";
-import { getKeybindings, replaceTabs, truncateToWidth } from "@oh-my-pi/pi-tui";
-import { pluralize } from "@oh-my-pi/pi-utils";
+import type { ToolCallContext } from "@cronos/pi-agent-core";
+import type { Ellipsis } from "@cronos/pi-natives";
+import type { Component } from "@cronos/pi-tui";
+import { getKeybindings, replaceTabs, truncateToWidth } from "@cronos/pi-tui";
+import { pluralize } from "@cronos/pi-utils";
 import { formatKeyHints, type KeyId } from "../config/keybindings";
 import { settings } from "../config/settings";
 import type { Theme } from "../modes/theme/theme";
 import { Hasher } from "../tui/utils";
 import { formatDimensionNote, type ResizedImage } from "../utils/image-resize";
 
-export { Ellipsis } from "@oh-my-pi/pi-natives";
-export { replaceTabs, truncateToWidth, wrapTextWithAnsi } from "@oh-my-pi/pi-tui";
+export { Ellipsis } from "@cronos/pi-natives";
+export { replaceTabs, truncateToWidth, wrapTextWithAnsi } from "@cronos/pi-tui";
 
 // =============================================================================
 // Standardized Display Constants
@@ -132,7 +132,7 @@ export function getDomain(url: string): string {
 // Formatting Utilities
 // =============================================================================
 
-export { formatAge, formatBytes, formatCount, formatDuration, pluralize } from "@oh-my-pi/pi-utils";
+export { formatAge, formatBytes, formatCount, formatDuration, pluralize } from "@cronos/pi-utils";
 
 // =============================================================================
 // Theme Helper Utilities

@@ -1,5 +1,5 @@
 /**
- * Issue #2462: prompt templates discovered from `cwd/.omp/prompts/` were never
+ * Issue #2462: prompt templates discovered from `cwd/.cronos/prompts/` were never
  * surfaced in the slash-command autocomplete picker. The runtime expansion in
  * `AgentSession.prompt()` worked, but `InteractiveMode.refreshSlashCommandState`
  * never passed `session.promptTemplates` into the autocomplete provider.
@@ -8,18 +8,18 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as os from "node:os";
 import * as path from "node:path";
-import { Agent, type AgentTool } from "@oh-my-pi/pi-agent-core";
-import { type Api, Effort, type Model } from "@oh-my-pi/pi-ai";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import type { PromptTemplate } from "@oh-my-pi/pi-coding-agent/config/prompt-templates";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { InteractiveMode } from "@oh-my-pi/pi-coding-agent/modes/interactive-mode";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import type { AutocompleteProvider } from "@oh-my-pi/pi-tui";
-import { TempDir } from "@oh-my-pi/pi-utils";
+import { Agent, type AgentTool } from "@cronos/pi-agent-core";
+import { type Api, Effort, type Model } from "@cronos/pi-ai";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import type { PromptTemplate } from "@cronos/pi-coding-agent/config/prompt-templates";
+import { resetSettingsForTest, Settings } from "@cronos/pi-coding-agent/config/settings";
+import { InteractiveMode } from "@cronos/pi-coding-agent/modes/interactive-mode";
+import { initTheme } from "@cronos/pi-coding-agent/modes/theme/theme";
+import { AgentSession } from "@cronos/pi-coding-agent/session/agent-session";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import type { AutocompleteProvider } from "@cronos/pi-tui";
+import { TempDir } from "@cronos/pi-utils";
 import { type } from "arktype";
 
 function makeTool(name: string): AgentTool {

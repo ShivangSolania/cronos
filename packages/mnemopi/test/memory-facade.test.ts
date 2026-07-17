@@ -20,8 +20,8 @@ import {
 	sleep,
 	sleepAllSessions,
 	update,
-} from "@oh-my-pi/pi-mnemopi/core/memory";
-import { openDatabase } from "@oh-my-pi/pi-mnemopi/db";
+} from "@cronos/pi-mnemopi/core/memory";
+import { openDatabase } from "@cronos/pi-mnemopi/db";
 
 const roots: string[] = [];
 let previousDataDir: string | undefined;

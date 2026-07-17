@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { Effort, type FetchImpl } from "@oh-my-pi/pi-ai";
-import { streamSimple } from "@oh-my-pi/pi-ai/stream";
-import type { Context, Model } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import type { ModelSpec, ThinkingConfig } from "@oh-my-pi/pi-catalog/types";
+import { Effort, type FetchImpl } from "@cronos/pi-ai";
+import { streamSimple } from "@cronos/pi-ai/stream";
+import type { Context, Model } from "@cronos/pi-ai/types";
+import { buildModel } from "@cronos/pi-catalog/build";
+import type { ModelSpec, ThinkingConfig } from "@cronos/pi-catalog/types";
 
 interface CapturedBody {
 	model?: string;

@@ -7,12 +7,12 @@ import {
 	SESSION_TITLE_SLOT_BYTES,
 	type SessionHeader,
 	TITLE_CHANGE_ENTRY_TYPE,
-} from "@oh-my-pi/pi-coding-agent/session/session-entries";
-import { loadEntriesFromFile } from "@oh-my-pi/pi-coding-agent/session/session-loader";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { FileSessionStorage } from "@oh-my-pi/pi-coding-agent/session/session-storage";
-import type { SessionTitleUpdate } from "@oh-my-pi/pi-coding-agent/session/session-title-slot";
-import { getConfigRootDir, removeSyncWithRetries, setAgentDir } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-coding-agent/session/session-entries";
+import { loadEntriesFromFile } from "@cronos/pi-coding-agent/session/session-loader";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { FileSessionStorage } from "@cronos/pi-coding-agent/session/session-storage";
+import type { SessionTitleUpdate } from "@cronos/pi-coding-agent/session/session-title-slot";
+import { getConfigRootDir, removeSyncWithRetries, setAgentDir } from "@cronos/pi-utils";
 
 import { makeAssistantMessage } from "./helpers";
 
@@ -65,7 +65,7 @@ describe("session title source persistence", () => {
 	const fallbackAgentDir = path.join(getConfigRootDir(), "agent");
 
 	beforeEach(() => {
-		testAgentDir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-title-source-"));
+		testAgentDir = fs.mkdtempSync(path.join(os.tmpdir(), "cronos-title-source-"));
 		cwd = path.join(testAgentDir, "cwd");
 		fs.mkdirSync(cwd, { recursive: true });
 		setAgentDir(testAgentDir);

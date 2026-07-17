@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { TaskTool } from "@oh-my-pi/pi-coding-agent/task";
-import * as discoveryModule from "@oh-my-pi/pi-coding-agent/task/discovery";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { TaskTool } from "@cronos/pi-coding-agent/task";
+import * as discoveryModule from "@cronos/pi-coding-agent/task/discovery";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
 
 const TEST_AGENTS = [
 	{
@@ -46,7 +46,7 @@ describe("TaskTool.create discovery memo", () => {
 			.mockResolvedValue({ agents: TEST_AGENTS, projectAgentsDir: null });
 
 		await TaskTool.create(createSession("/tmp"));
-		await TaskTool.create(createSession("/tmp/omp-memo-other"));
+		await TaskTool.create(createSession("/tmp/cronos-memo-other"));
 
 		expect(spy).toHaveBeenCalledTimes(2);
 	});

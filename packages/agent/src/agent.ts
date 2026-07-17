@@ -21,12 +21,12 @@ import {
 	type ThinkingBudgets,
 	type ToolChoice,
 	type ToolResultMessage,
-} from "@oh-my-pi/pi-ai";
-import type { Dialect } from "@oh-my-pi/pi-ai/dialect";
-import type { HarmonyAuditEvent } from "@oh-my-pi/pi-ai/utils/harmony-leak";
-import { preferredDialect } from "@oh-my-pi/pi-catalog/identity";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { logger } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-ai";
+import type { Dialect } from "@cronos/pi-ai/dialect";
+import type { HarmonyAuditEvent } from "@cronos/pi-ai/utils/harmony-leak";
+import { preferredDialect } from "@cronos/pi-catalog/identity";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { logger } from "@cronos/pi-utils";
 import {
 	abortReasonText,
 	agentLoop,

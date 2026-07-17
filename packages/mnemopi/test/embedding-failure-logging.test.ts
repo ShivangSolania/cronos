@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
-import { logger } from "@oh-my-pi/pi-utils";
+import { logger } from "@cronos/pi-utils";
 import "./setup";
 import {
 	embed,
 	resetEmbeddingProviderForTests,
 	setLocalModelInitializerForTests,
-} from "@oh-my-pi/pi-mnemopi/core/embeddings";
-import { withMnemopiRuntimeOptions } from "@oh-my-pi/pi-mnemopi/core/runtime-options";
+} from "@cronos/pi-mnemopi/core/embeddings";
+import { withMnemopiRuntimeOptions } from "@cronos/pi-mnemopi/core/runtime-options";
 
 const ENV_KEYS = [
 	"NODE_ENV",

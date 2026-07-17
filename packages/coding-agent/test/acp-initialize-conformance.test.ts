@@ -8,13 +8,13 @@ import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import type { AgentSideConnection, InitializeRequest } from "@agentclientprotocol/sdk";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { AcpAgent } from "@oh-my-pi/pi-coding-agent/modes/acp/acp-agent";
-import { ACP_TERMINAL_AUTH_FLAG, prepareAcpTerminalAuthArgs } from "@oh-my-pi/pi-coding-agent/modes/acp/terminal-auth";
-import type { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { getConfigRootDir, setAgentDir, VERSION } from "@oh-my-pi/pi-utils";
+import type { Model } from "@cronos/pi-ai";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { AcpAgent } from "@cronos/pi-coding-agent/modes/acp/acp-agent";
+import { ACP_TERMINAL_AUTH_FLAG, prepareAcpTerminalAuthArgs } from "@cronos/pi-coding-agent/modes/acp/terminal-auth";
+import type { AgentSession } from "@cronos/pi-coding-agent/session/agent-session";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { getConfigRootDir, setAgentDir, VERSION } from "@cronos/pi-utils";
 import { type } from "arktype";
 import { expectAcpStructure } from "./helpers/acp-schema";
 
@@ -58,7 +58,7 @@ class FakeAgentSession {
 	constructor(cwd: string) {
 		this.sessionManager = SessionManager.create(cwd);
 		this.sessionId = this.sessionManager.getSessionId();
-		this.agent = { sessionId: this.sessionId, waitForIdle: async () => { } };
+		this.agent = { sessionId: this.sessionId, waitForIdle: async () => {} };
 	}
 
 	get sessionName(): string {
@@ -77,14 +77,14 @@ class FakeAgentSession {
 		return ["low", "medium", "high"];
 	}
 
-	setThinkingLevel(): void { }
-	async setModel(): Promise<void> { }
+	setThinkingLevel(): void {}
+	async setModel(): Promise<void> {}
 	subscribe(): () => void {
-		return () => { };
+		return () => {};
 	}
-	async prompt(): Promise<void> { }
-	async abort(): Promise<void> { }
-	async refreshMCPTools(): Promise<void> { }
+	async prompt(): Promise<void> {}
+	async abort(): Promise<void> {}
+	async refreshMCPTools(): Promise<void> {}
 	getContextUsage(): undefined {
 		return undefined;
 	}
@@ -95,7 +95,7 @@ class FakeAgentSession {
 		this.disposed = true;
 		await this.sessionManager.close();
 	}
-	async reload(): Promise<void> { }
+	async reload(): Promise<void> {}
 	async newSession(): Promise<boolean> {
 		return false;
 	}
@@ -111,15 +111,15 @@ class FakeAgentSession {
 	getAllToolNames(): string[] {
 		return [];
 	}
-	setActiveToolsByName(): void { }
-	setClientBridge(): void { }
+	setActiveToolsByName(): void {}
+	setClientBridge(): void {}
 	getPlanModeState(): undefined {
 		return undefined;
 	}
-	setPlanModeState(): void { }
-	async sendCustomMessage(): Promise<void> { }
-	async sendUserMessage(): Promise<void> { }
-	async compact(): Promise<void> { }
+	setPlanModeState(): void {}
+	async sendCustomMessage(): Promise<void> {}
+	async sendUserMessage(): Promise<void> {}
+	async compact(): Promise<void> {}
 	async fork(): Promise<boolean> {
 		return false;
 	}
@@ -142,7 +142,7 @@ afterEach(async () => {
 });
 
 async function createAgent(): Promise<AcpAgent> {
-	const root = await fs.promises.mkdtemp(path.join(os.tmpdir(), "omp-acp-init-"));
+	const root = await fs.promises.mkdtemp(path.join(os.tmpdir(), "cronos-acp-init-"));
 	cleanupRoots.push(root);
 	const agentDir = path.join(root, "agent");
 	const cwd = path.join(root, "cwd");
@@ -152,7 +152,7 @@ async function createAgent(): Promise<AcpAgent> {
 
 	const abortController = new AbortController();
 	const connection = {
-		sessionUpdate: async () => { },
+		sessionUpdate: async () => {},
 		signal: abortController.signal,
 		closed: Promise.withResolvers<void>().promise,
 	} as unknown as AgentSideConnection;

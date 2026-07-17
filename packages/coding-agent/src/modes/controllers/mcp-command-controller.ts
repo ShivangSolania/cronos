@@ -4,8 +4,8 @@
  * Handles /mcp subcommands for managing MCP servers.
  */
 import * as path from "node:path";
-import { type Component, replaceTabs, Spacer, Text } from "@oh-my-pi/pi-tui";
-import { getMCPConfigPath, getProjectDir } from "@oh-my-pi/pi-utils";
+import { type Component, replaceTabs, Spacer, Text } from "@cronos/pi-tui";
+import { getMCPConfigPath, getProjectDir } from "@cronos/pi-utils";
 import type { SourceMeta } from "../../capability/types";
 import { expandEnvVarsDeep } from "../../discovery/helpers";
 import { analyzeAuthError, discoverOAuthEndpoints, loadAllMCPConfigs, MCPManager } from "../../mcp";
@@ -851,7 +851,7 @@ export class MCPCommandController {
 	/**
 	 * Resolve a server for an auth/test operation.
 	 *
-	 * Unlike {@link #findConfiguredServer} (which only reads writable OMP config
+	 * Unlike {@link #findConfiguredServer} (which only reads writable cronos config
 	 * files), this also recognizes runtime-discovered servers that `/mcp list`
 	 * surfaces but that live in no writable config — e.g. servers from a Claude
 	 * Code marketplace plugin (`cloudflare:cloudflare-api`), `.cursor/mcp.json`,
@@ -898,7 +898,7 @@ export class MCPCommandController {
 		scopes?: string;
 		resource?: string;
 	}> {
-		// Stdio servers manage credentials inside the child process; OMP's OAuth
+		// Stdio servers manage credentials inside the child process; cronos's OAuth
 		// flow only applies to http/sse transports. Without this guard the
 		// unauthenticated preflight below spawns the child, which happily reuses
 		// its own cached tokens (e.g. mcp-remote's machine-wide ~/.mcp-auth) and
@@ -909,8 +909,8 @@ export class MCPCommandController {
 			const usesMcpRemote = [config.command, ...(config.args ?? [])].some(part => part?.includes("mcp-remote"));
 			throw new Error(
 				usesMcpRemote
-					? `this server proxies OAuth through mcp-remote, which caches tokens machine-wide in ~/.mcp-auth (shared across every OMP profile). Clear ~/.mcp-auth to force a fresh login, or replace the proxy with ${httpHint} so OMP manages OAuth per profile.`
-					: `stdio servers manage their own credentials, so OMP has no OAuth to reauthorize. If the service supports OAuth over HTTP, configure it as ${httpHint} instead.`,
+					? `this server proxies OAuth through mcp-remote, which caches tokens machine-wide in ~/.mcp-auth (shared across every cronos profile). Clear ~/.mcp-auth to force a fresh login, or replace the proxy with ${httpHint} so cronos manages OAuth per profile.`
+					: `stdio servers manage their own credentials, so cronos has no OAuth to reauthorize. If the service supports OAuth over HTTP, configure it as ${httpHint} instead.`,
 			);
 		}
 		// First test if server actually needs auth by connecting without OAuth

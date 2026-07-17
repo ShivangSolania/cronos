@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { stripVTControlCharacters } from "node:util";
-import { resetSettingsForTest, Settings, settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { MCPAuthorizationLinkPrompt } from "@oh-my-pi/pi-coding-agent/modes/controllers/mcp-command-controller";
-import { initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
+import { resetSettingsForTest, Settings, settings } from "@cronos/pi-coding-agent/config/settings";
+import { MCPAuthorizationLinkPrompt } from "@cronos/pi-coding-agent/modes/controllers/mcp-command-controller";
+import { initTheme } from "@cronos/pi-coding-agent/modes/theme/theme";
 
 const OSC = "\x1b]";
 const BEL = "\x07";

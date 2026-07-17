@@ -39,8 +39,8 @@ coverage/
 packages/ai/test/.temp-images/
 
 # Project specific
-!.omp/
-.omp/plugins/
+!.cronos/
+.cronos/plugins/
 .pi_config/
 .opencode/
 .worktrees/
@@ -60,20 +60,20 @@ packages/coding-agent/src/export/html/tool-views.generated.js
 packages/natives/npm/
 packages/coding-agent/src/utils/mupdf-wasm.wasm
 /runs/
-python/omp-rpc/src/omp_rpc.egg-info/
+python/cronos-rpc/src/cronos_rpc.egg-info/
 # parallel-agent worktrees
 .wt/
 CPU*.md
 packages/coding-agent/binaries/
 
-# robomp runtime state
-python/robomp/data/
-python/robomp/.cache/
-python/robomp/src/robomp/static/
-python/robomp/web/dist/
-python/robomp/web/verify-out/
+# robocronos runtime state
+python/robocronos/data/
+python/robocronos/.cache/
+python/robocronos/src/robocronos/static/
+python/robocronos/web/dist/
+python/robocronos/web/verify-out/
 /verify-out/
-python/robomp/.env
+python/robocronos/.env
 
 # Local, machine-specific boot perf baseline (see packages/coding-agent/scripts/bench-guard.ts)
 packages/coding-agent/bench/boot-baseline.json

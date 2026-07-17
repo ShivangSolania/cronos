@@ -1,10 +1,10 @@
 import { afterEach, beforeAll, describe, expect, it, type Mock, vi } from "bun:test";
-import { KeybindingsManager } from "@oh-my-pi/pi-coding-agent/config/keybindings";
-import { HookEditorComponent } from "@oh-my-pi/pi-coding-agent/modes/components/hook-editor";
-import { ExtensionUiController } from "@oh-my-pi/pi-coding-agent/modes/controllers/extension-ui-controller";
-import { getThemeByName, setThemeInstance } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { InteractiveModeContext } from "@oh-my-pi/pi-coding-agent/modes/types";
-import { setKeybindings, type TUI } from "@oh-my-pi/pi-tui";
+import { KeybindingsManager } from "@cronos/pi-coding-agent/config/keybindings";
+import { HookEditorComponent } from "@cronos/pi-coding-agent/modes/components/hook-editor";
+import { ExtensionUiController } from "@cronos/pi-coding-agent/modes/controllers/extension-ui-controller";
+import { getThemeByName, setThemeInstance } from "@cronos/pi-coding-agent/modes/theme/theme";
+import type { InteractiveModeContext } from "@cronos/pi-coding-agent/modes/types";
+import { setKeybindings, type TUI } from "@cronos/pi-tui";
 
 beforeAll(async () => {
 	const theme = await getThemeByName("dark");

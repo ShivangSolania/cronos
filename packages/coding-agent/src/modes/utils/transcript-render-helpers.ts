@@ -4,9 +4,9 @@
  * transcript rows from persisted message entries; holding the row construction
  * here keeps the two byte-for-byte identical.
  */
-import type { AgentMessage } from "@oh-my-pi/pi-agent-core";
-import { type Component, Text } from "@oh-my-pi/pi-tui";
-import { formatBytes, formatDuration } from "@oh-my-pi/pi-utils";
+import type { AgentMessage } from "@cronos/pi-agent-core";
+import { type Component, Text } from "@cronos/pi-tui";
+import { formatBytes, formatDuration } from "@cronos/pi-utils";
 import { type CustomMessage, type FileMentionMessage, isSilentAbort, resolveAbortLabel } from "../../session/messages";
 import { createIrcMessageCard } from "../../tools/irc";
 import { canonicalizeMessage } from "../../utils/thinking-display";

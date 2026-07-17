@@ -1,11 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { streamAnthropic } from "@oh-my-pi/pi-ai/providers/anthropic";
-import { streamOpenAICompletions } from "@oh-my-pi/pi-ai/providers/openai-completions";
-import { streamOpenAIResponses } from "@oh-my-pi/pi-ai/providers/openai-responses";
-import { streamSimple } from "@oh-my-pi/pi-ai/stream";
-import type { Context, FetchImpl, ModelSpec } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { Effort } from "@oh-my-pi/pi-catalog/effort";
+import { streamAnthropic } from "@cronos/pi-ai/providers/anthropic";
+import { streamOpenAICompletions } from "@cronos/pi-ai/providers/openai-completions";
+import { streamOpenAIResponses } from "@cronos/pi-ai/providers/openai-responses";
+import { streamSimple } from "@cronos/pi-ai/stream";
+import type { Context, FetchImpl, ModelSpec } from "@cronos/pi-ai/types";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { Effort } from "@cronos/pi-catalog/effort";
 
 const ctx: Context = {
 	systemPrompt: ["hi"],

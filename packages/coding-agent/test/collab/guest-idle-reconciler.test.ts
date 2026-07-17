@@ -17,9 +17,9 @@ import {
 	type GuestSnapshotActivityReconcilerCtx,
 	reconcileGuestIdleHostState,
 	reconcileGuestSnapshotHostState,
-} from "@oh-my-pi/pi-coding-agent/collab/guest";
-import { resetSettingsForTest, Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { StatusLineComponent } from "@oh-my-pi/pi-coding-agent/modes/components/status-line";
+} from "@cronos/pi-coding-agent/collab/guest";
+import { resetSettingsForTest, Settings } from "@cronos/pi-coding-agent/config/settings";
+import { StatusLineComponent } from "@cronos/pi-coding-agent/modes/components/status-line";
 
 beforeAll(async () => {
 	resetSettingsForTest();

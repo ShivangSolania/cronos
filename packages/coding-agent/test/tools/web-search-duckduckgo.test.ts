@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import type { AuthStorage, FetchImpl } from "@oh-my-pi/pi-ai";
-import { searchDuckDuckGo } from "@oh-my-pi/pi-coding-agent/web/search/providers/duckduckgo";
-import { SearchProviderError } from "@oh-my-pi/pi-coding-agent/web/search/types";
+import type { AuthStorage, FetchImpl } from "@cronos/pi-ai";
+import { searchDuckDuckGo } from "@cronos/pi-coding-agent/web/search/providers/duckduckgo";
+import { SearchProviderError } from "@cronos/pi-coding-agent/web/search/types";
 
 const fakeAuthStorage = {
 	async getApiKey() {
@@ -49,7 +49,7 @@ describe("DuckDuckGo web search provider", () => {
 		expect(url.searchParams.get("no_redirect")).toBe("1");
 		expect(url.searchParams.get("no_html")).toBe("1");
 		expect(url.searchParams.get("skip_disambig")).toBe("1");
-		expect(url.searchParams.get("t")).toBe("oh-my-pi");
+		expect(url.searchParams.get("t")).toBe("cronos");
 		expect(capturedInit?.method).toBe("GET");
 		expect(capturedInit?.headers).toBeUndefined();
 	});

@@ -8,7 +8,7 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { logger, postmortem } from "@oh-my-pi/pi-utils";
+import { logger, postmortem } from "@cronos/pi-utils";
 import fnEnvHelper from "./shell-snapshot-fn-env.sh" with { type: "text" };
 
 const cachedSnapshotPaths = new Map<string, string>();
@@ -166,11 +166,11 @@ echo "unalias -a 2>/dev/null || true" >> "$SNAPSHOT_FILE"
 
 # Capture function definitions into a variable so we can both persist them
 # and scan their bodies for env-var references (issue #3470).
-__omp_funcs=$(
+__cronos_funcs=$(
 ${functionExtractor}
 )
 echo "# Functions" >> "$SNAPSHOT_FILE"
-printf '%s\\n' "$__omp_funcs" >> "$SNAPSHOT_FILE"
+printf '%s\\n' "$__cronos_funcs" >> "$SNAPSHOT_FILE"
 
 # Re-export uppercase identifiers referenced by snapshotted functions whose
 # value is set in the rc-sourced shell. Without this, activation idioms like
@@ -179,9 +179,9 @@ printf '%s\\n' "$__omp_funcs" >> "$SNAPSHOT_FILE"
 # block works for both bash and zsh.
 echo "# Captured function environment" >> "$SNAPSHOT_FILE"
 ${fnEnvHelper}
-printf '%s\\n' "$__omp_funcs" | __omp_emit_referenced_exports >> "$SNAPSHOT_FILE"
-unset -f __omp_sq_quote __omp_emit_export_for __omp_emit_referenced_exports 2>/dev/null
-unset __omp_funcs __omp_qbuf __omp_qout __omp_sq __omp_xv __omp_name 2>/dev/null
+printf '%s\\n' "$__cronos_funcs" | __cronos_emit_referenced_exports >> "$SNAPSHOT_FILE"
+unset -f __cronos_sq_quote __cronos_emit_export_for __cronos_emit_referenced_exports 2>/dev/null
+unset __cronos_funcs __cronos_qbuf __cronos_qout __cronos_sq __cronos_xv __cronos_name 2>/dev/null
 
 ${optionsScript}
 
@@ -235,7 +235,7 @@ export async function getOrCreateSnapshot(
 	// shared on Linux. `mode: 0o700` applies to a fresh mkdir; an existing dir
 	// keeps its mode, so chmod it defensively. Ignore EPERM (dir owned by
 	// another user on a shared box).
-	const snapshotDir = path.join(os.tmpdir(), "omp-shell-snapshots");
+	const snapshotDir = path.join(os.tmpdir(), "cronos-shell-snapshots");
 	fs.mkdirSync(snapshotDir, { recursive: true, mode: 0o700 });
 	try {
 		fs.chmodSync(snapshotDir, 0o700);

@@ -6,8 +6,8 @@ import { getAdapterConfigs, resolveAdapter, selectLaunchAdapter } from "../../sr
 import { injectPluginDirRoots } from "../../src/discovery/helpers";
 
 const tempDirs: string[] = [];
-const ORIGINAL_OMP_PLUGIN_DIR = process.env.OMP_PLUGIN_DIR;
-const ORIGINAL_OMP_MARKETPLACE_DIR = process.env.OMP_MARKETPLACE_DIR;
+const ORIGINAL_CRONOS_PLUGIN_DIR = process.env.CRONOS_PLUGIN_DIR;
+const ORIGINAL_CRONOS_MARKETPLACE_DIR = process.env.CRONOS_MARKETPLACE_DIR;
 
 async function makeTempDir(prefix: string): Promise<string> {
 	const cwd = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
@@ -17,15 +17,15 @@ async function makeTempDir(prefix: string): Promise<string> {
 
 afterEach(async () => {
 	vi.restoreAllMocks();
-	if (ORIGINAL_OMP_PLUGIN_DIR === undefined) {
-		delete process.env.OMP_PLUGIN_DIR;
+	if (ORIGINAL_CRONOS_PLUGIN_DIR === undefined) {
+		delete process.env.CRONOS_PLUGIN_DIR;
 	} else {
-		process.env.OMP_PLUGIN_DIR = ORIGINAL_OMP_PLUGIN_DIR;
+		process.env.CRONOS_PLUGIN_DIR = ORIGINAL_CRONOS_PLUGIN_DIR;
 	}
-	if (ORIGINAL_OMP_MARKETPLACE_DIR === undefined) {
-		delete process.env.OMP_MARKETPLACE_DIR;
+	if (ORIGINAL_CRONOS_MARKETPLACE_DIR === undefined) {
+		delete process.env.CRONOS_MARKETPLACE_DIR;
 	} else {
-		process.env.OMP_MARKETPLACE_DIR = ORIGINAL_OMP_MARKETPLACE_DIR;
+		process.env.CRONOS_MARKETPLACE_DIR = ORIGINAL_CRONOS_MARKETPLACE_DIR;
 	}
 	await injectPluginDirRoots(os.homedir(), []);
 	await Promise.all(tempDirs.splice(0).map(dir => fs.rm(dir, { recursive: true, force: true })));
@@ -33,7 +33,7 @@ afterEach(async () => {
 
 describe("DAP adapter configuration", () => {
 	it("loads a custom adapter from dap.json and selects it by file extension", async () => {
-		const cwd = await makeTempDir("omp-dap-config-json-");
+		const cwd = await makeTempDir("cronos-dap-config-json-");
 		await fs.writeFile(path.join(cwd, "pom.xml"), "<project />\n");
 		await fs.mkdir(path.join(cwd, "src"), { recursive: true });
 		await fs.writeFile(path.join(cwd, "src", "Main.java"), "class Main {}\n");
@@ -68,7 +68,7 @@ describe("DAP adapter configuration", () => {
 	});
 
 	it("merges partial user overrides over built-in adapters", async () => {
-		const cwd = await makeTempDir("omp-dap-config-override-");
+		const cwd = await makeTempDir("cronos-dap-config-override-");
 		await fs.writeFile(path.join(cwd, "script.py"), "print('hi')\n");
 		await fs.writeFile(
 			path.join(cwd, "dap.json"),
@@ -90,12 +90,12 @@ describe("DAP adapter configuration", () => {
 	});
 
 	it("loads adapter config from project config directories and YAML", async () => {
-		const cwd = await makeTempDir("omp-dap-config-yaml-");
-		await fs.mkdir(path.join(cwd, ".omp"), { recursive: true });
+		const cwd = await makeTempDir("cronos-dap-config-yaml-");
+		await fs.mkdir(path.join(cwd, ".cronos"), { recursive: true });
 		await fs.writeFile(path.join(cwd, "build.gradle.kts"), "plugins {}\n");
 		await fs.writeFile(path.join(cwd, "Main.kt"), "fun main() {}\n");
 		await fs.writeFile(
-			path.join(cwd, ".omp", "dap.yaml"),
+			path.join(cwd, ".cronos", "dap.yaml"),
 			[
 				"adapters:",
 				"  yaml-kotlin:",
@@ -122,7 +122,7 @@ describe("DAP adapter configuration", () => {
 	});
 
 	it("resolves relative adapter commands from the debug cwd", async () => {
-		const cwd = await makeTempDir("omp-dap-config-relative-command-");
+		const cwd = await makeTempDir("cronos-dap-config-relative-command-");
 		const command = path.join(cwd, "tools", process.platform === "win32" ? "debug-adapter.cmd" : "debug-adapter");
 		await fs.mkdir(path.dirname(command), { recursive: true });
 		await fs.writeFile(command, "");
@@ -147,7 +147,7 @@ describe("DAP adapter configuration", () => {
 	});
 
 	it("loads plugin DAP adapters from plugin config files", async () => {
-		const cwd = await makeTempDir("omp-dap-config-plugin-");
+		const cwd = await makeTempDir("cronos-dap-config-plugin-");
 		const pluginRoot = path.join(cwd, "plugins", "acme-debug");
 		await fs.mkdir(path.join(pluginRoot, ".claude-plugin"), { recursive: true });
 		await fs.writeFile(path.join(cwd, "app.rb"), "puts 'hi'\n");
@@ -166,15 +166,15 @@ describe("DAP adapter configuration", () => {
 				},
 			}),
 		);
-		process.env.OMP_PLUGIN_DIR = path.join(cwd, "plugins");
-		process.env.OMP_MARKETPLACE_DIR = path.join(cwd, "marketplaces");
+		process.env.CRONOS_PLUGIN_DIR = path.join(cwd, "plugins");
+		process.env.CRONOS_MARKETPLACE_DIR = path.join(cwd, "marketplaces");
 		await injectPluginDirRoots(cwd, [pluginRoot], cwd);
 
 		expect(getAdapterConfigs(cwd)["acme-ruby"]?.command).toBe("ruby-debug-adapter");
 	});
 
 	it("ignores invalid custom adapters without discarding valid configs", async () => {
-		const cwd = await makeTempDir("omp-dap-config-invalid-");
+		const cwd = await makeTempDir("cronos-dap-config-invalid-");
 		await fs.writeFile(
 			path.join(cwd, "dap.json"),
 			JSON.stringify({

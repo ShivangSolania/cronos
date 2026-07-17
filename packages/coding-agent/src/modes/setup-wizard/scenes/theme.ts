@@ -6,7 +6,7 @@ import {
 	type SgrMouseEvent,
 	truncateToWidth,
 	visibleWidth,
-} from "@oh-my-pi/pi-tui";
+} from "@cronos/pi-tui";
 import {
 	enableAutoTheme,
 	getAvailableThemes,

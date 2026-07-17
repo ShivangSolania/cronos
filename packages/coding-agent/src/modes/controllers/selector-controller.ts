@@ -1,11 +1,11 @@
 import * as path from "node:path";
-import { ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import { PASTE_CODE_LOGIN_PROVIDERS } from "@oh-my-pi/pi-ai";
-import { getOAuthProviders } from "@oh-my-pi/pi-ai/oauth";
-import type { OAuthProvider } from "@oh-my-pi/pi-ai/oauth/types";
-import type { Component, OverlayHandle } from "@oh-my-pi/pi-tui";
-import { Input, Loader, Spacer, setTuiTight, Text } from "@oh-my-pi/pi-tui";
-import { getAgentDbPath, getProjectDir, normalizePathForComparison } from "@oh-my-pi/pi-utils";
+import { ThinkingLevel } from "@cronos/pi-agent-core";
+import { PASTE_CODE_LOGIN_PROVIDERS } from "@cronos/pi-ai";
+import { getOAuthProviders } from "@cronos/pi-ai/oauth";
+import type { OAuthProvider } from "@cronos/pi-ai/oauth/types";
+import type { Component, OverlayHandle } from "@cronos/pi-tui";
+import { Input, Loader, Spacer, setTuiTight, Text } from "@cronos/pi-tui";
+import { getAgentDbPath, getProjectDir, normalizePathForComparison } from "@cronos/pi-utils";
 import type { NumstatEntry } from "../../commit/types";
 import { formatModelSelectorValue } from "../../config/model-resolver";
 import { getRoleInfo } from "../../config/model-roles";

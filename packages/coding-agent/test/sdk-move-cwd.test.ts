@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { createAgentSession } from "@oh-my-pi/pi-coding-agent/sdk";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { createAgentSession } from "@cronos/pi-coding-agent/sdk";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { removeSyncWithRetries, Snowflake } from "@cronos/pi-utils";
 
 function textContent(result: { content?: Array<{ type: string; text?: string }> }): string {
 	return (

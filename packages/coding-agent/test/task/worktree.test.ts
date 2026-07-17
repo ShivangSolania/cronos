@@ -11,10 +11,10 @@ import {
 	getRepoRoot,
 	mergeTaskBranches,
 	parseIsolationMode,
-} from "@oh-my-pi/pi-coding-agent/task/worktree";
-import * as jj from "@oh-my-pi/pi-coding-agent/utils/jj";
-import * as natives from "@oh-my-pi/pi-natives";
-import { removeWithRetries } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-coding-agent/task/worktree";
+import * as jj from "@cronos/pi-coding-agent/utils/jj";
+import * as natives from "@cronos/pi-natives";
+import { removeWithRetries } from "@cronos/pi-utils";
 
 const tempDirs: string[] = [];
 
@@ -37,7 +37,7 @@ async function runGit(repo: string, args: string[]): Promise<string> {
 }
 
 async function createGitRepo(): Promise<{ baseBranch: string; repo: string }> {
-	const repo = await fs.mkdtemp(path.join(os.tmpdir(), "omp-worktree-"));
+	const repo = await fs.mkdtemp(path.join(os.tmpdir(), "cronos-worktree-"));
 	tempDirs.push(repo);
 	await runGit(repo, ["init"]);
 	await runGit(repo, ["config", "user.email", "test@example.com"]);
@@ -92,7 +92,7 @@ describe("worktree isolation helpers", () => {
 		let initialSha: string;
 
 		beforeAll(async () => {
-			repo = await fs.mkdtemp(path.join(os.tmpdir(), "omp-worktree-"));
+			repo = await fs.mkdtemp(path.join(os.tmpdir(), "cronos-worktree-"));
 			await runGit(repo, ["init", "-q", "-b", BASE_BRANCH]);
 			await runGit(repo, ["config", "user.email", "test@example.com"]);
 			await runGit(repo, ["config", "user.name", "Test User"]);
@@ -239,7 +239,7 @@ describe("getRepoRoot", () => {
 	});
 
 	it("rejects pure jj workspaces with an actionable Jujutsu message", async () => {
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-purejj-"));
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "cronos-purejj-"));
 		tempDirs.push(dir);
 		await fs.mkdir(path.join(dir, ".jj", "repo", "store"), { recursive: true });
 		await expect(getRepoRoot(dir)).rejects.toThrow(/pure Jujutsu/);
@@ -247,7 +247,7 @@ describe("getRepoRoot", () => {
 	});
 
 	it("preserves the generic git-not-found error for directories without any repo", async () => {
-		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "omp-norepo-"));
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "cronos-norepo-"));
 		tempDirs.push(dir);
 		await expect(getRepoRoot(dir)).rejects.toThrow("Git repository not found for isolated task execution.");
 	});
@@ -269,7 +269,7 @@ describe("getRepoRoot", () => {
 		// .jj, but `git.repo.root(inner)` finds the inner .git, so Git
 		// automation targets the nested checkout safely. Isolation must keep
 		// working here exactly as it did before the pure-jj guard landed.
-		const outer = await fs.mkdtemp(path.join(os.tmpdir(), "omp-outerjj-"));
+		const outer = await fs.mkdtemp(path.join(os.tmpdir(), "cronos-outerjj-"));
 		tempDirs.push(outer);
 		await fs.mkdir(path.join(outer, ".jj", "repo", "store"), { recursive: true });
 		const inner = path.join(outer, "vendor");
@@ -288,7 +288,7 @@ describe("applyNestedPatches", () => {
 	let nestedDir: string;
 
 	beforeEach(async () => {
-		parentRepo = await fs.mkdtemp(path.join(os.tmpdir(), "omp-nested-apply-"));
+		parentRepo = await fs.mkdtemp(path.join(os.tmpdir(), "cronos-nested-apply-"));
 		await runGit(parentRepo, ["init", "-q", "-b", "main"]);
 		await runGit(parentRepo, ["config", "user.email", "test@example.com"]);
 		await runGit(parentRepo, ["config", "user.name", "Test User"]);
@@ -390,6 +390,6 @@ describe("applyNestedPatches", () => {
 			runGit(nestedDir, ["stash", "list"]),
 		]);
 		expect(committedFiles.trim()).toBe("file.txt");
-		expect(stashList).toContain("omp-isolation-");
+		expect(stashList).toContain("cronos-isolation-");
 	});
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { convertAnthropicMessages } from "@oh-my-pi/pi-ai/providers/anthropic";
-import type { AssistantMessage, Model, ModelSpec, ToolResultMessage, UserMessage } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { convertAnthropicMessages } from "@cronos/pi-ai/providers/anthropic";
+import type { AssistantMessage, Model, ModelSpec, ToolResultMessage, UserMessage } from "@cronos/pi-ai/types";
+import { buildModel } from "@cronos/pi-catalog/build";
 
 const baseModel: Omit<ModelSpec<"anthropic-messages">, "provider" | "baseUrl"> = {
 	api: "anthropic-messages",

@@ -11,15 +11,15 @@ An `cronos` extension that demonstrates `tool_call` blocking. It intercepts `bas
 ## Install
 
 ```
-cp -r . ~/.omp/agent/extensions/safety-hook
+cp -r . ~/.cronos/agent/extensions/safety-hook
 ```
 
-Restart `omp`. The hook is active for all sessions.
+Restart `cronos`. The hook is active for all sessions.
 
 Or load once:
 
 ```
-omp --extension ./safety-hook
+cronos --extension ./safety-hook
 ```
 
 ## How it works

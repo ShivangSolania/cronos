@@ -1,9 +1,9 @@
-import type { ImageContent } from "@oh-my-pi/pi-ai";
-import * as AIError from "@oh-my-pi/pi-ai/error";
-import { getStreamingPartialJson } from "@oh-my-pi/pi-ai/utils/block-symbols";
-import { type Component, Loader, TERMINAL } from "@oh-my-pi/pi-tui";
-import { logger, prompt } from "@oh-my-pi/pi-utils";
-import { INTENT_FIELD } from "@oh-my-pi/pi-wire";
+import type { ImageContent } from "@cronos/pi-ai";
+import * as AIError from "@cronos/pi-ai/error";
+import { getStreamingPartialJson } from "@cronos/pi-ai/utils/block-symbols";
+import { type Component, Loader, TERMINAL } from "@cronos/pi-tui";
+import { logger, prompt } from "@cronos/pi-utils";
+import { INTENT_FIELD } from "@cronos/pi-wire";
 import { extractTextContent } from "../../commit/utils";
 import { settings } from "../../config/settings";
 import { getFileSnapshotStore } from "../../edit/file-snapshot-store";
@@ -1396,7 +1396,7 @@ export class EventController {
 
 		const sessionName = this.ctx.sessionManager.getSessionName();
 		TERMINAL.sendNotification({
-			title: sessionName || "Oh My Pi",
+			title: sessionName || "Cronos",
 			body: "Complete",
 			type: "completion",
 			actions: "focus",

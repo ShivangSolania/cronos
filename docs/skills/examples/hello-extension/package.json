@@ -1,9 +1,9 @@
 {
   "name": "hello-extension",
   "version": "1.0.0",
-  "description": "Minimal oh-my-pi extension example",
-  "homepage": "https://omp.sh",
-  "omp": {
+  "description": "Minimal cronos extension example",
+  "homepage": "https://github.com/ShivangSolania/cronos",
+  "cronos": {
     "extensions": ["./index.ts"]
   }
 }

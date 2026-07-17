@@ -18,8 +18,8 @@ import {
 	stripClaudeToolPrefix,
 	withAuth,
 	wrapFetchForCch,
-} from "@oh-my-pi/pi-ai";
-import { $env } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-ai";
+import { $env } from "@cronos/pi-utils";
 import type {
 	AnthropicApiResponse,
 	AnthropicCitation,

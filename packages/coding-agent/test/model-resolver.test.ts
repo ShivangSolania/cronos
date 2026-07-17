@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { type Api, Effort, type Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { DEFAULT_MODEL_PER_PROVIDER } from "@oh-my-pi/pi-catalog/provider-models";
-import type { CanonicalModelVariant } from "@oh-my-pi/pi-coding-agent/config/model-registry";
+import { type Api, Effort, type Model } from "@cronos/pi-ai";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { DEFAULT_MODEL_PER_PROVIDER } from "@cronos/pi-catalog/provider-models";
+import type { CanonicalModelVariant } from "@cronos/pi-coding-agent/config/model-registry";
 import {
 	type CanonicalModelRegistry,
 	expandRoleAlias,
@@ -18,8 +18,8 @@ import {
 	resolveModelOverride,
 	resolveModelRoleValue,
 	resolveModelScope,
-} from "@oh-my-pi/pi-coding-agent/config/model-resolver";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
+} from "@cronos/pi-coding-agent/config/model-resolver";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
 
 // Mock models for testing
 const mockModels: Model<"anthropic-messages">[] = [

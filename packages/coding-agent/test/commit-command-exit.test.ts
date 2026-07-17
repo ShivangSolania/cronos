@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "bun:test";
-import CommitCommand from "@oh-my-pi/pi-coding-agent/commands/commit";
-import * as commitModule from "@oh-my-pi/pi-coding-agent/commit";
-import * as themeModule from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { postmortem } from "@oh-my-pi/pi-utils";
+import CommitCommand from "@cronos/pi-coding-agent/commands/commit";
+import * as commitModule from "@cronos/pi-coding-agent/commit";
+import * as themeModule from "@cronos/pi-coding-agent/modes/theme/theme";
+import { postmortem } from "@cronos/pi-utils";
 
-describe("omp commit command lifecycle (issue #1041)", () => {
+describe("cronos commit command lifecycle (issue #1041)", () => {
 	afterEach(() => {
 		vi.restoreAllMocks();
 	});
@@ -19,7 +19,7 @@ describe("omp commit command lifecycle (issue #1041)", () => {
 		const quitSpy = vi.spyOn(postmortem, "quit").mockResolvedValue(undefined);
 
 		const command = new CommitCommand([], {
-			bin: "omp",
+			bin: "cronos",
 			version: "0.0.0-test",
 			commands: new Map(),
 		});

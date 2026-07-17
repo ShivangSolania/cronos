@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import { isBuiltin } from "node:module";
 import * as path from "node:path";
 import * as url from "node:url";
-import { isCompiledBinary } from "@oh-my-pi/pi-utils";
+import { isCompiledBinary } from "@cronos/pi-utils";
 import { BUNDLED_PI_REGISTRY_KEYS } from "./legacy-pi-bundled-keys";
 
 const IS_COMPILED_BINARY = isCompiledBinary();
@@ -23,7 +23,7 @@ const IS_COMPILED_BINARY = isCompiledBinary();
 // Instead we keep a JS-heap reference to every bundled pi-* surface (the
 // canonical host packages and the legacy shims) and re-export them through a
 // Bun.plugin `onLoad` against a custom namespace. Extension source rewrites
-// emit `omp-legacy-pi-bundled:<key>` specifiers that the synthetic loader
+// emit `cronos-legacy-pi-bundled:<key>` specifiers that the synthetic loader
 // resolves against the registry — no bunfs path ever leaves this module in
 // compiled mode. Dev / source-link / installed-package modes keep the
 // historical `file://` rewrite (the source files exist on disk and load fine
@@ -36,8 +36,8 @@ const IS_COMPILED_BINARY = isCompiledBinary();
 // static import would crash every dev/test run that touches
 // `legacy-pi-compat.ts`. This is the documented "conditional platform code"
 // exception to the static-import rule.
-const BUNDLED_VIRTUAL_SCHEME = "omp-legacy-pi-bundled:";
-const BUNDLED_VIRTUAL_NAMESPACE = "omp-legacy-pi-bundled";
+const BUNDLED_VIRTUAL_SCHEME = "cronos-legacy-pi-bundled:";
+const BUNDLED_VIRTUAL_NAMESPACE = "cronos-legacy-pi-bundled";
 const BUNDLED_REGISTRY_GLOBAL = "__ompLegacyPiBundledRegistry";
 const TYPEBOX_BUNDLED_REGISTRY_KEY = "typebox";
 
@@ -50,7 +50,7 @@ let bundledRegistryPromise: Promise<BundledRegistry> | null = null;
  * for the synthetic loader emitted by `synthesizeBundledModuleSource`.
  *
  * `globalThis` is the bridge, not laziness: each synthesized
- * `omp-legacy-pi-bundled:<key>` module is a *separate* ES module Bun compiles
+ * `cronos-legacy-pi-bundled:<key>` module is a *separate* ES module Bun compiles
  * from a source string, so it cannot close over the registry in this file's
  * lexical scope and the live (non-serializable) function/object exports cannot
  * be inlined — the only runtime channel back to the host objects is a global.
@@ -62,7 +62,7 @@ let bundledRegistryPromise: Promise<BundledRegistry> | null = null;
 function ensureBundledRegistryLoaded(): Promise<BundledRegistry> {
 	if (!IS_COMPILED_BINARY) {
 		return Promise.reject(
-			new Error("omp:legacy-pi-shim: bundled registry is only available in compiled-binary mode"),
+			new Error("cronos:legacy-pi-shim: bundled registry is only available in compiled-binary mode"),
 		);
 	}
 	if (!bundledRegistryPromise) {
@@ -83,7 +83,7 @@ function isBundledVirtualSpecifier(value: string): boolean {
 }
 
 /**
- * Build the synthetic ES module source for a `omp-legacy-pi-bundled:<key>`
+ * Build the synthetic ES module source for a `cronos-legacy-pi-bundled:<key>`
  * import against an explicit registry. Pure: takes the live module namespace
  * and emits a string of ES exports rooted in `globalThis[BUNDLED_REGISTRY_GLOBAL]`.
  * `synthesizeBundledModuleSource` wraps this with the lazy registry load —
@@ -92,10 +92,10 @@ function isBundledVirtualSpecifier(value: string): boolean {
 function synthesizeBundledModuleSourceFromRegistry(registryKey: string, registry: BundledRegistry): string {
 	const mod = registry[registryKey];
 	if (!mod) {
-		throw new Error(`omp:legacy-pi-shim: no bundled module registered for ${registryKey}`);
+		throw new Error(`cronos:legacy-pi-shim: no bundled module registered for ${registryKey}`);
 	}
 	const lines: string[] = [
-		`const __omp_bundled = globalThis[${JSON.stringify(BUNDLED_REGISTRY_GLOBAL)}][${JSON.stringify(registryKey)}];`,
+		`const __cronos_bundled = globalThis[${JSON.stringify(BUNDLED_REGISTRY_GLOBAL)}][${JSON.stringify(registryKey)}];`,
 	];
 	let hasDefault = false;
 	for (const exportName in mod) {
@@ -103,10 +103,10 @@ function synthesizeBundledModuleSourceFromRegistry(registryKey: string, registry
 			hasDefault = true;
 			continue;
 		}
-		lines.push(`export const ${exportName} = __omp_bundled[${JSON.stringify(exportName)}];`);
+		lines.push(`export const ${exportName} = __cronos_bundled[${JSON.stringify(exportName)}];`);
 	}
 	if (hasDefault) {
-		lines.push("export default __omp_bundled.default;");
+		lines.push("export default __cronos_bundled.default;");
 	}
 	lines.push("");
 	return lines.join("\n");
@@ -114,7 +114,7 @@ function synthesizeBundledModuleSourceFromRegistry(registryKey: string, registry
 
 /**
  * Build the synthetic ES module source served for an
- * `omp-legacy-pi-bundled:<key>` import. Enumerates the live module namespace
+ * `cronos-legacy-pi-bundled:<key>` import. Enumerates the live module namespace
  * so legacy extensions see the same named/default exports they would have
  * gotten from a real `file://` load — without touching the inaccessible bunfs
  * filesystem.
@@ -147,15 +147,15 @@ export function __getLegacyPiBundledRegistryGlobal(): string {
 
 // Canonical scope for in-process pi packages. Plugins published against any of
 // the aliased scopes below (mariozechner's original publish, earendil-works'
-// fork, or the canonical @oh-my-pi scope itself) are remapped to this scope and
+// fork, or the canonical @cronos scope itself) are remapped to this scope and
 // resolved against the bundled copy that ships inside the cronos binary. This
 // keeps plugins running against the exact runtime state of the host (single
 // module registry, single tool registry, etc.) regardless of which historical
 // scope name they happened to declare in their peerDependencies.
-const CANONICAL_PI_SCOPE = "@oh-my-pi";
+const CANONICAL_PI_SCOPE = "@cronos";
 
 // Scopes that have historically been used to publish (or alias) the same set
-// of internal pi-* packages. `@oh-my-pi` is intentionally included so direct
+// of internal pi-* packages. `@cronos` is intentionally included so direct
 // canonical imports still pass through the same host-bundled package resolution
 // path instead of pulling a duplicate copy from plugin node_modules.
 const PI_SCOPE_ALIASES = ["cronos", "mariozechner", "earendil-works"] as const;
@@ -214,7 +214,7 @@ const PACKAGE_IMPORT_EXCLUDED = Symbol("packageImportExcluded");
 const TYPEBOX_SPECIFIER_FILTER = /^(?:@sinclair\/typebox|typebox)$/;
 
 // Compat-shim path resolution. In compiled-binary mode every bundled surface
-// is served through the `omp-legacy-pi-bundled:` virtual namespace (see the
+// is served through the `cronos-legacy-pi-bundled:` virtual namespace (see the
 // registry block above) — bunfs paths are unreachable on Bun 1.3.14+, so the
 // pre-#3423 helpers that derived `/$bunfs/root/...` paths from
 // `import.meta.dir` are gone. Dev / source-link / installed-package modes
@@ -227,7 +227,7 @@ const TYPEBOX_SPECIFIER_FILTER = /^(?:@sinclair\/typebox|typebox)$/;
  *
  * `bundle-dist.ts` defines `process.env.PI_BUNDLED="true"`; after bundling,
  * `import.meta.dir` points at `<package>/dist`. Do not resolve the package via
- * bare `@oh-my-pi/pi-coding-agent` here: from a global install Bun can pick an
+ * bare `@cronos/pi-coding-agent` here: from a global install Bun can pick an
  * older cache entry, recreating mixed-runtime plugin loading.
  */
 export function __computeBundledSelfPackageRoot(metaDir: string, pathImpl: typeof path = path): string {
@@ -262,7 +262,7 @@ function sourceShimPath(file: string): string {
  * the source file is missing.
  *
  * In compiled-binary mode the shim is served through the
- * `omp-legacy-pi-bundled:` virtual namespace (issue #3423) — bunfs paths are
+ * `cronos-legacy-pi-bundled:` virtual namespace (issue #3423) — bunfs paths are
  * unreachable on Bun 1.3.14+, so the virtual specifier is always available and
  * needs no filesystem probe. In dev / source-link / installed-package mode the
  * shim is an on-disk source file; validation mirrors
@@ -294,7 +294,7 @@ const TYPEBOX_SHIM_PATH = __resolveTypeBoxShimPath(IS_COMPILED_BINARY, sourceShi
 // longer satisfies those imports. The override below redirects only the bare
 // pi-ai package root onto a sibling shim that re-exports the canonical surface
 // plus the borrowed `Type` runtime from the Zod-backed TypeBox shim. Subpath
-// imports such as `@oh-my-pi/pi-ai/oauth` continue to resolve directly
+// imports such as `@cronos/pi-ai/oauth` continue to resolve directly
 // against the bundled pi-ai package.
 const LEGACY_PI_AI_SHIM_PATH = IS_COMPILED_BINARY
 	? bundledRegistryVirtualSpecifier(`${CANONICAL_PI_SCOPE}/pi-ai`)
@@ -318,9 +318,9 @@ const LEGACY_PI_CODING_AGENT_SHIM_PATH = IS_COMPILED_BINARY
 // to route extensions onto the in-process module instance — in dev /
 // source-link / installed-package mode the canonical specifier resolves
 // cleanly through `Bun.resolveSync` and hardcoding a source-tree path would
-// miss installs where the bundled packages live at `node_modules/@oh-my-pi/pi-*`.
+// miss installs where the bundled packages live at `node_modules/@cronos/pi-*`.
 //
-// Compiled-binary entries are `omp-legacy-pi-bundled:<key>` specifiers handed
+// Compiled-binary entries are `cronos-legacy-pi-bundled:<key>` specifiers handed
 // to the synthetic onLoad in `installLegacyPiSpecifierShim()` — bunfs paths
 // are unusable on Bun 1.3.14+ (issue #3423). Filesystem-shaped overrides are
 // still validated against on-disk presence so a missing dev-mode shim falls
@@ -328,7 +328,7 @@ const LEGACY_PI_CODING_AGENT_SHIM_PATH = IS_COMPILED_BINARY
 
 /**
  * Drop overrides whose filesystem targets are missing so they can fall
- * through to the canonical-resolution path. Virtual `omp-legacy-pi-bundled:`
+ * through to the canonical-resolution path. Virtual `cronos-legacy-pi-bundled:`
  * entries always pass — the bundled registry is the source of truth in
  * compiled-binary mode where bunfs paths are unreachable (issue #3423).
  *
@@ -403,7 +403,7 @@ function getResolvedSpecifier(specifier: string): string {
 }
 
 /**
- * Resolve a canonical `@oh-my-pi/*` specifier to a filesystem path, preferring
+ * Resolve a canonical `@cronos/*` specifier to a filesystem path, preferring
  * a bundled compat shim when one is registered for the package root.
  *
  * Falls back to `getResolvedSpecifier` (which may throw under compiled binary
@@ -419,7 +419,7 @@ function resolveCanonicalPiSpecifier(remappedSpecifier: string): string {
 }
 
 function toImportSpecifier(resolvedPath: string): string {
-	// Virtual `omp-legacy-pi-bundled:` specifiers are served by the synthetic
+	// Virtual `cronos-legacy-pi-bundled:` specifiers are served by the synthetic
 	// onLoad in `installLegacyPiSpecifierShim()`; wrapping them as `file://`
 	// would corrupt the scheme and bypass the bundled registry.
 	if (isBundledVirtualSpecifier(resolvedPath)) {
@@ -456,7 +456,7 @@ function rewriteLegacyPiImports(source: string): string {
 const TYPEBOX_IMPORT_SPECIFIER_REGEX = /((?:from\s+|import\s+|import\s*\(\s*)["'])(@sinclair\/typebox|typebox)(["'])/g;
 
 /**
- * Rewrite the extension-owned specifiers OMP must host-resolve — legacy
+ * Rewrite the extension-owned specifiers cronos must host-resolve — legacy
  * `@(scope)/pi-*`, bare TypeBox packages, package `imports` aliases like
  * `#src/*`, and extension-local bare dependencies — to absolute `file://` URLs
  * or compiled-mode virtual specifiers. Relative siblings and built-in modules
@@ -960,7 +960,7 @@ async function ensureExtensionGraphHook(entryRealPath: string): Promise<void> {
 	const alternation = [...modules].map(escapeRegExp).join("|");
 	const filter = new RegExp(`^(?:${alternation})$`);
 	Bun.plugin({
-		name: `omp:legacy-pi-ext:${Bun.hash(entryRealPath).toString(36)}`,
+		name: `cronos:legacy-pi-ext:${Bun.hash(entryRealPath).toString(36)}`,
 		setup(build) {
 			build.onLoad({ filter, namespace: "file" }, async args => {
 				const raw = await Bun.file(args.path).text();
@@ -1010,7 +1010,7 @@ function resolveLegacyPiSpecifier(args: { path: string; importer: string }): { p
 		return undefined;
 	}
 
-	// Primary: resolve the canonical @oh-my-pi/* specifier from the host binary
+	// Primary: resolve the canonical @cronos/* specifier from the host binary
 	// location. Works in dev mode and in source-link installs.
 	try {
 		return { path: resolveCanonicalPiSpecifier(remappedSpecifier) };
@@ -1018,7 +1018,7 @@ function resolveLegacyPiSpecifier(args: { path: string; importer: string }): { p
 		// Fallback for compiled binary mode: the bundled packages live inside
 		// /$bunfs/root and aren't reachable by filesystem resolution. Prefer the
 		// canonical specifier against the importing file's directory when the
-		// plugin installed @oh-my-pi peer deps, then try the original legacy
+		// plugin installed @cronos peer deps, then try the original legacy
 		// specifier for plugins that still vendor only @mariozechner or
 		// @earendil-works peer deps.
 		const importerDir = path.dirname(args.importer);
@@ -1045,11 +1045,11 @@ export function installLegacyPiSpecifierShim(): void {
 	isLegacyPiSpecifierShimInstalled = true;
 
 	Bun.plugin({
-		name: "omp:legacy-pi-shim",
+		name: "cronos:legacy-pi-shim",
 		setup(build) {
 			build.onResolve({ filter: LEGACY_PI_SPECIFIER_FILTER, namespace: "file" }, resolveLegacyPiSpecifier);
 			build.onResolve({ filter: TYPEBOX_SPECIFIER_FILTER, namespace: "file" }, resolveTypeBoxSpecifier);
-			// Compiled-binary mode: serve `omp-legacy-pi-bundled:<key>` imports
+			// Compiled-binary mode: serve `cronos-legacy-pi-bundled:<key>` imports
 			// from the JS-heap registry. The rewrite path emits these specifiers
 			// in place of unreachable `file:///$bunfs/...` URLs (issue #3423).
 			build.onLoad({ filter: /.*/, namespace: BUNDLED_VIRTUAL_NAMESPACE }, async args => {

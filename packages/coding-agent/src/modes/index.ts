@@ -1,5 +1,5 @@
-import { emergencyTerminalRestore } from "@oh-my-pi/pi-tui";
-import { postmortem } from "@oh-my-pi/pi-utils";
+import { emergencyTerminalRestore } from "@cronos/pi-tui";
+import { postmortem } from "@cronos/pi-utils";
 
 /**
  * Interactive mode and embeddable RPC client exports for the coding agent.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import type { Tool, ToolCall } from "@oh-my-pi/pi-ai/types";
-import { validateToolArguments } from "@oh-my-pi/pi-ai/utils/validation";
+import type { Tool, ToolCall } from "@cronos/pi-ai/types";
+import { validateToolArguments } from "@cronos/pi-ai/utils/validation";
 import { z } from "zod/v4";
 
 describe("Tool argument coercion", () => {

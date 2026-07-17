@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { streamAzureOpenAIResponses } from "@oh-my-pi/pi-ai/providers/azure-openai-responses";
-import { streamOpenAICodexResponses } from "@oh-my-pi/pi-ai/providers/openai-codex-responses";
-import { streamOpenAICompletions } from "@oh-my-pi/pi-ai/providers/openai-completions";
-import { streamOpenAIResponses } from "@oh-my-pi/pi-ai/providers/openai-responses";
-import type { Context, Model, Tool, ToolChoice } from "@oh-my-pi/pi-ai/types";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { streamAzureOpenAIResponses } from "@cronos/pi-ai/providers/azure-openai-responses";
+import { streamOpenAICodexResponses } from "@cronos/pi-ai/providers/openai-codex-responses";
+import { streamOpenAICompletions } from "@cronos/pi-ai/providers/openai-completions";
+import { streamOpenAIResponses } from "@cronos/pi-ai/providers/openai-responses";
+import type { Context, Model, Tool, ToolChoice } from "@cronos/pi-ai/types";
+import { buildModel } from "@cronos/pi-catalog/build";
 import { z } from "zod/v4";
 
 const completionsModel: Model<"openai-completions"> = buildModel({

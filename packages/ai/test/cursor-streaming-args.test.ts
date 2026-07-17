@@ -5,10 +5,10 @@ import {
 	processInteractionUpdate,
 	type ToolCallState,
 	type UsageState,
-} from "@oh-my-pi/pi-ai/providers/cursor";
-import type { AssistantMessage, AssistantMessageEvent } from "@oh-my-pi/pi-ai/types";
-import { getStreamingPartialJson } from "@oh-my-pi/pi-ai/utils/block-symbols";
-import { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/utils/event-stream";
+} from "@cronos/pi-ai/providers/cursor";
+import type { AssistantMessage, AssistantMessageEvent } from "@cronos/pi-ai/types";
+import { getStreamingPartialJson } from "@cronos/pi-ai/utils/block-symbols";
+import { AssistantMessageEventStream } from "@cronos/pi-ai/utils/event-stream";
 
 interface Harness {
 	output: AssistantMessage;

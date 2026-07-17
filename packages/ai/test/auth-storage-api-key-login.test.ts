@@ -4,10 +4,10 @@ import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
-import { AuthStorage, SqliteAuthCredentialStore } from "@oh-my-pi/pi-ai/auth-storage";
-import * as deepseekModule from "@oh-my-pi/pi-ai/registry/deepseek";
-import * as kagiModule from "@oh-my-pi/pi-ai/registry/kagi";
-import * as ollamaCloudModule from "@oh-my-pi/pi-ai/registry/ollama-cloud";
+import { AuthStorage, SqliteAuthCredentialStore } from "@cronos/pi-ai/auth-storage";
+import * as deepseekModule from "@cronos/pi-ai/registry/deepseek";
+import * as kagiModule from "@cronos/pi-ai/registry/kagi";
+import * as ollamaCloudModule from "@cronos/pi-ai/registry/ollama-cloud";
 import { removeWithRetries } from "../../utils/src/temp";
 
 function countCredentialRows(dbPath: string, provider: string): number {

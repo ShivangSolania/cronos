@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import type { AssistantMessage, Context, ToolResultMessage, Usage } from "@oh-my-pi/pi-ai";
-import { streamOllama } from "@oh-my-pi/pi-ai/providers/ollama";
-import { NON_VISION_IMAGE_PLACEHOLDER } from "@oh-my-pi/pi-ai/providers/vision-guard";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import type { AssistantMessage, Context, ToolResultMessage, Usage } from "@cronos/pi-ai";
+import { streamOllama } from "@cronos/pi-ai/providers/ollama";
+import { NON_VISION_IMAGE_PLACEHOLDER } from "@cronos/pi-ai/providers/vision-guard";
+import { buildModel } from "@cronos/pi-catalog/build";
 
 interface OllamaChatMessagePayload {
 	role?: unknown;

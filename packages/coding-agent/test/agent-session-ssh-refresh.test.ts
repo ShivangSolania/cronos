@@ -1,17 +1,17 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
-import { Agent, type AgentTool } from "@oh-my-pi/pi-agent-core";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { reset as resetCapabilities } from "@oh-my-pi/pi-coding-agent/capability";
-import { type SSHHost, sshCapability } from "@oh-my-pi/pi-coding-agent/capability/ssh";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { loadCapability } from "@oh-my-pi/pi-coding-agent/discovery";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { addSSHHost, removeSSHHost, updateSSHHost } from "@oh-my-pi/pi-coding-agent/ssh/config-writer";
-import * as connectionManager from "@oh-my-pi/pi-coding-agent/ssh/connection-manager";
-import { loadSshTool, type ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { getSSHConfigPath, TempDir } from "@oh-my-pi/pi-utils";
+import { Agent, type AgentTool } from "@cronos/pi-agent-core";
+import type { Model } from "@cronos/pi-ai";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { reset as resetCapabilities } from "@cronos/pi-coding-agent/capability";
+import { type SSHHost, sshCapability } from "@cronos/pi-coding-agent/capability/ssh";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { loadCapability } from "@cronos/pi-coding-agent/discovery";
+import { AgentSession } from "@cronos/pi-coding-agent/session/agent-session";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { addSSHHost, removeSSHHost, updateSSHHost } from "@cronos/pi-coding-agent/ssh/config-writer";
+import * as connectionManager from "@cronos/pi-coding-agent/ssh/connection-manager";
+import { loadSshTool, type ToolSession } from "@cronos/pi-coding-agent/tools";
+import { getSSHConfigPath, TempDir } from "@cronos/pi-utils";
 
 function createModel(): Model<"openai-responses"> {
 	return buildModel({

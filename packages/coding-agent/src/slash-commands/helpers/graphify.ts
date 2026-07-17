@@ -1,4 +1,4 @@
-import { $which, getProjectDir } from "@oh-my-pi/pi-utils";
+import { $which, getProjectDir } from "@cronos/pi-utils";
 import { $ } from "bun";
 import type { SlashCommandRuntime } from "../types";
 import { errorMessage } from "./parse";

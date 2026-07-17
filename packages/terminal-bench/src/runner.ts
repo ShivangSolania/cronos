@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 /**
- * terminal-bench-2 runner for the local `omp` build.
+ * terminal-bench-2 runner for the local `cronos` build.
  *
  * Orchestrates Harbor (`harbor run`) against the harbor-framework/terminal-bench-2
- * dataset using a custom agent (`agent/omp_local.py`) that installs the working
+ * dataset using a custom agent (`agent/cronos_local.py`) that installs the working
  * tree at /work/pi and routes all model auth through the host pm2 auth-gateway
  * (no provider keys ever enter the task containers).
  *
@@ -25,7 +25,7 @@ const REPO_ROOT = path.resolve(import.meta.dir, "..", "..", "..");
 const PKG_DIR = path.resolve(import.meta.dir, "..");
 const AGENT_DIR = path.join(PKG_DIR, "agent");
 const CODING_AGENT_DIR = path.join(REPO_ROOT, "packages", "coding-agent");
-const AGENT_IMPORT_PATH = "omp_local:OmpLocal";
+const AGENT_IMPORT_PATH = "cronos_local:CronosLocal";
 
 export interface Config {
 	models: string[];
@@ -75,7 +75,7 @@ function defaultConfig(): Config {
 		thinking: null,
 		advisorModel: null,
 		advisorSync: "1",
-		agent: "omp",
+		agent: "cronos",
 		install: "local",
 		version: null,
 		tarball: null,
@@ -101,7 +101,7 @@ function defaultConfig(): Config {
 	};
 }
 
-const HELP = `terminal-bench-2 runner (local omp)
+const HELP = `terminal-bench-2 runner (local cronos)
 
 Usage: bun src/runner.ts [options] [-- <extra harbor args>]
 
@@ -110,15 +110,15 @@ Commands:
 
 Model / agent:
   -m, --model <provider/model>   Model (repeatable). Default anthropic/claude-sonnet-4-6
-      --agent <name>             omp (default) | oracle | nop | any harbor agent
-      --install <local|published> omp source. local = pack /work/pi (default)
-      --version <v>              omp version for published install (default: latest)
+      --agent <name>             cronos (default) | oracle | nop | any harbor agent
+      --install <local|published> cronos source. local = pack /work/pi (default)
+      --version <v>              cronos version for published install (default: latest)
       --thinking <level>         off|minimal|low|medium|high|xhigh
       --advisor-model <p/m>      Second model reviewing the primary (spend summed in)
       --advisor-sync <off|1|3|5> Advisor catch-up backlog (default 1 = accurate spend; off = faster)
-      --tarball <path>           Reuse a prebuilt omp tarball (implies --no-build)
+      --tarball <path>           Reuse a prebuilt cronos tarball (implies --no-build)
       --no-build                 Skip packing; reuse newest tarball in bench dir
-      --env <KEY[=VALUE]>        Forward env into omp container (repeatable).
+      --env <KEY[=VALUE]>        Forward env into cronos container (repeatable).
                                  KEY alone forwards host value; host PI_* auto-forwarded.
 
 Dataset / scale:
@@ -134,7 +134,7 @@ Gateway (auth, no keys in container):
       --gateway-token <tok>      Default "no-auth" (gateway runs --no-auth)
       --providers <csv>          Providers to route (default: model provider + anthropic,openai-codex)
       --no-gateway               Pass host provider API keys into containers instead
-      --web-search               Enable omp web_search (off by default; can't auth via gateway)
+      --web-search               Enable cronos web_search (off by default; can't auth via gateway)
       --allow-host <host>        harbor --allow-agent-host (repeatable)
 
 Output / control:
@@ -414,12 +414,12 @@ function parseTrial(dir: string, name: string): Trial | null {
 			/* ignore */
 		}
 
-		// Try to parse realtime cost from the live agent omp.txt log if it exists
+		// Try to parse realtime cost from the live agent cronos.txt log if it exists
 		let costUsd = 0;
 		let tokIn = 0;
 		let tokOut = 0;
 		let tokCache = 0;
-		const ompLogPath = path.join(dir, "agent", "omp.txt");
+		const ompLogPath = path.join(dir, "agent", "cronos.txt");
 		if (fs.existsSync(ompLogPath)) {
 			try {
 				const content = fs.readFileSync(ompLogPath, "utf8");
@@ -721,7 +721,7 @@ function writeReport(st: RenderState, benchDir: string, exitCode: number): strin
 	const tot = aggregate(trials, readJobResult(st.jobDir), st.expected);
 	const successPct = tot.done > 0 ? (tot.pass / tot.done) * 100 : 0;
 	const lines: string[] = [];
-	const isOmp = st.cfg.agent === "omp";
+	const isOmp = st.cfg.agent === "cronos";
 	const modelLine =
 		isOmp && st.cfg.advisorModel
 			? `${st.cfg.models.join(", ")} + advisor ${st.cfg.advisorModel}`
@@ -784,7 +784,7 @@ function readPkgVersion(): string {
 }
 
 function buildTarball(benchDir: string): string {
-	process.stdout.write(dim("packing local omp (bun pm pack)…\n"));
+	process.stdout.write(dim("packing local cronos (bun pm pack)…\n"));
 	const r = spawnSync("bun", ["pm", "pack", "--destination", benchDir], {
 		cwd: CODING_AGENT_DIR,
 		encoding: "utf8",
@@ -873,8 +873,8 @@ function buildHarborArgs(
 		a.push("--extra-docker-compose", hostNetworkOverlayPath);
 	}
 
-	if (cfg.agent === "omp") {
-		// Config + secrets travel via env (OMP_TB_*); the agent reads os.environ.
+	if (cfg.agent === "cronos") {
+		// Config + secrets travel via env (CRONOS_TB_*); the agent reads os.environ.
 		a.push("--agent-import-path", AGENT_IMPORT_PATH);
 		void modelsYaml;
 		void tarball;
@@ -899,7 +899,7 @@ const FORWARD_ENV_DENYLIST = new Set([
 ]);
 
 /**
- * Env vars injected into the in-container omp run: every host `PI_*` knob (minus
+ * Env vars injected into the in-container cronos run: every host `PI_*` knob (minus
  * container-hostile dir/profile/session keys) plus explicit `--env` entries,
  * which always win and bypass the denylist.
  */
@@ -920,34 +920,34 @@ export function buildHarborEnv(
 	version: string,
 ): Record<string, string> {
 	const env: Record<string, string> = { ...(process.env as Record<string, string>) };
-	// Drop any stale OMP_TB_FORWARD_ENV inherited from the caller's shell before
+	// Drop any stale CRONOS_TB_FORWARD_ENV inherited from the caller's shell before
 	// the agent-type early return, so it never leaks (incl. into the dry-run dump).
-	delete env.OMP_TB_FORWARD_ENV;
-	if (cfg.agent !== "omp") return env;
+	delete env.CRONOS_TB_FORWARD_ENV;
+	if (cfg.agent !== "cronos") return env;
 	const prepend = (k: string, v: string): void => {
 		env[k] = env[k] ? `${v}:${env[k]}` : v;
 	};
 	prepend("PYTHONPATH", AGENT_DIR);
-	env.OMP_TB_INSTALL = cfg.install;
-	env.OMP_TB_VERSION = cfg.version ?? version;
-	if (tarball) env.OMP_TB_TARBALL = tarball;
-	if (cfg.binaryArm64) env.OMP_TB_BINARY_ARM64 = cfg.binaryArm64;
-	if (cfg.binaryX64) env.OMP_TB_BINARY_X64 = cfg.binaryX64;
-	if (cfg.thinking) env.OMP_TB_THINKING = cfg.thinking;
+	env.CRONOS_TB_INSTALL = cfg.install;
+	env.CRONOS_TB_VERSION = cfg.version ?? version;
+	if (tarball) env.CRONOS_TB_TARBALL = tarball;
+	if (cfg.binaryArm64) env.CRONOS_TB_BINARY_ARM64 = cfg.binaryArm64;
+	if (cfg.binaryX64) env.CRONOS_TB_BINARY_X64 = cfg.binaryX64;
+	if (cfg.thinking) env.CRONOS_TB_THINKING = cfg.thinking;
 	if (cfg.advisorModel) {
-		env.OMP_TB_ADVISOR_MODEL = cfg.advisorModel;
-		env.OMP_TB_ADVISOR_SYNC = cfg.advisorSync;
+		env.CRONOS_TB_ADVISOR_MODEL = cfg.advisorModel;
+		env.CRONOS_TB_ADVISOR_SYNC = cfg.advisorSync;
 	}
-	if (cfg.webSearch) env.OMP_TB_WEB_SEARCH = "1";
-	env.OMP_TB_GATEWAY = cfg.gateway ? "1" : "0";
+	if (cfg.webSearch) env.CRONOS_TB_WEB_SEARCH = "1";
+	env.CRONOS_TB_GATEWAY = cfg.gateway ? "1" : "0";
 	if (cfg.gateway) {
-		env.OMP_TB_MODELS_YAML = modelsYaml;
-		env.OMP_TB_GATEWAY_URL = cfg.gatewayUrl;
-		env.OMP_TB_GATEWAY_TOKEN = cfg.gatewayToken;
-		env.OMP_TB_GATEWAY_PROVIDERS = deriveProviders(cfg).join(",");
+		env.CRONOS_TB_MODELS_YAML = modelsYaml;
+		env.CRONOS_TB_GATEWAY_URL = cfg.gatewayUrl;
+		env.CRONOS_TB_GATEWAY_TOKEN = cfg.gatewayToken;
+		env.CRONOS_TB_GATEWAY_PROVIDERS = deriveProviders(cfg).join(",");
 	}
 	const forward = collectForwardEnv(cfg);
-	if (Object.keys(forward).length > 0) env.OMP_TB_FORWARD_ENV = JSON.stringify(forward);
+	if (Object.keys(forward).length > 0) env.CRONOS_TB_FORWARD_ENV = JSON.stringify(forward);
 	return env;
 }
 
@@ -1068,7 +1068,7 @@ async function main(): Promise<void> {
 	if (!which("harbor")) {
 		throw new Error("harbor not found on PATH. Install with: uv tool install harbor");
 	}
-	if (cfg.agent === "omp" && !which("docker")) {
+	if (cfg.agent === "cronos" && !which("docker")) {
 		throw new Error("docker not found on PATH (required to run task containers).");
 	}
 
@@ -1083,7 +1083,7 @@ async function main(): Promise<void> {
 
 	// tarball (local install only)
 	let tarball: string | null = cfg.tarball;
-	if (cfg.agent === "omp" && cfg.install === "local" && !cfg.binaryArm64 && !cfg.binaryX64) {
+	if (cfg.agent === "cronos" && cfg.install === "local" && !cfg.binaryArm64 && !cfg.binaryX64) {
 		if (tarball) {
 			process.stdout.write(dim(`using tarball ${tarball}\n`));
 		} else if (cfg.build) {
@@ -1096,12 +1096,12 @@ async function main(): Promise<void> {
 
 	// models.yml (gateway)
 	let modelsYaml = "";
-	if (cfg.agent === "omp" && cfg.gateway) {
+	if (cfg.agent === "cronos" && cfg.gateway) {
 		modelsYaml = writeModelsYaml(benchDir, cfg);
 		if (!gatewayHealthOk(cfg.gatewayUrl)) {
 			process.stderr.write(
 				yellow(
-					`warning: gateway ${cfg.gatewayUrl} health check failed (continuing). Is the pm2 'omp-auth-gateway' running?\n`,
+					`warning: gateway ${cfg.gatewayUrl} health check failed (continuing). Is the pm2 'cronos-auth-gateway' running?\n`,
 				),
 			);
 		}
@@ -1126,14 +1126,14 @@ async function main(): Promise<void> {
 			process.stdout.write(bold("models.yml:\n"));
 			process.stdout.write(`${fs.readFileSync(modelsYaml, "utf8")}\n`);
 		}
-		process.stdout.write(bold("omp env:\n"));
+		process.stdout.write(bold("cronos env:\n"));
 		for (const k in harborEnv) {
-			if (k === "OMP_TB_FORWARD_ENV") continue;
-			if (k.startsWith("OMP_TB_") || k === "PYTHONPATH") process.stdout.write(`  ${k}=${harborEnv[k]}\n`);
+			if (k === "CRONOS_TB_FORWARD_ENV") continue;
+			if (k.startsWith("CRONOS_TB_") || k === "PYTHONPATH") process.stdout.write(`  ${k}=${harborEnv[k]}\n`);
 		}
-		if (harborEnv.OMP_TB_FORWARD_ENV) {
-			const keys = Object.keys(JSON.parse(harborEnv.OMP_TB_FORWARD_ENV) as Record<string, string>);
-			process.stdout.write(`  OMP_TB_FORWARD_ENV=${keys.join(",")} (values hidden)\n`);
+		if (harborEnv.CRONOS_TB_FORWARD_ENV) {
+			const keys = Object.keys(JSON.parse(harborEnv.CRONOS_TB_FORWARD_ENV) as Record<string, string>);
+			process.stdout.write(`  CRONOS_TB_FORWARD_ENV=${keys.join(",")} (values hidden)\n`);
 		}
 		process.stdout.write(`\njob dir: ${jobDir}\nbench dir: ${benchDir}\n`);
 		return;

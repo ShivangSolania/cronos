@@ -57,12 +57,12 @@ const DSML_HEALING_PROVIDERS = new Set([
 
 /**
  * Ollama's OpenAI-compatible `reasoning.effort` only accepts
- * `high|medium|low|max|none`; OMP's `minimal`/`xhigh` levels make the server
+ * `high|medium|low|max|none`; cronos's `minimal`/`xhigh` levels make the server
  * reject the turn with HTTP 400 `invalid reasoning value`. Map the two
  * unsupported levels onto the closest accepted ones. Stamped in the compat
  * builder (not only at discovery) so stale-cached and custom `ollama`-provider
  * specs are backfilled on every `buildModel`, not just on a fresh
- * `omp models refresh`. Custom OpenAI-compatible providers pointed at a local
+ * `cronos models refresh`. Custom OpenAI-compatible providers pointed at a local
  * Ollama port under a different provider id are not covered — they must set
  * `compat.reasoningEffortMap` themselves.
  */
