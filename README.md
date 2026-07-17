@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/ShivangSolania/cronos/blob/main/assets/banner.png?raw=true" alt="cronos">
+  <img src="https://github.com/ShivangSolania/cronos/blob/main/assets/banner.webp?raw=true" alt="cronos">
 </p>
 
 <p align="center">
@@ -100,19 +100,19 @@ Originally built on [Mario Zechner](https://github.com/mariozechner)'s wonderful
 
 Most harnesses give the agent a Python sandbox and call it done. Ours runs persistent Python and a Bun worker, and either kernel can call back into the agent's own tools — read, search, task — over a loopback bridge. The agent loads a CSV with tool.read from inside Python, charts it from JavaScript, and never leaves the cell.
 
-![Cronos TUI: a single eval session with `[1/2] pandas describe` (Python) printing a real DataFrame.describe() table, followed by `[2/2] top scorer` (JavaScript) running a reduce. Footer: 'Both kernels ran in one session.'](https://github.com/ShivangSolania/cronos/blob/main/assets/code-exe.png?raw=true)
+![Cronos TUI: a single eval session with `[1/2] pandas describe` (Python) printing a real DataFrame.describe() table, followed by `[2/2] top scorer` (JavaScript) running a reduce. Footer: 'Both kernels ran in one session.'](https://github.com/ShivangSolania/cronos/blob/main/assets/code-exe.webp?raw=true)
 
 ### 02 · LSP wired into every write
 
 Ask for a rename and you get a rename. The call goes through workspace/willRenameFiles, so re-exports, barrel files, and aliased imports update before the file moves. Everything your IDE knows, the agent knows.
 
-![Cronos TUI: `LSP references` returns five hits across three files for the symbol `formatBytes`, then `LSP rename` applies the change with edits to format.ts/report.ts/cli.ts, then a `Search formatBytes 0 matches` confirmation. Final line: 'Rename complete. Five edits across three files…'.](https://github.com/ShivangSolania/cronos/blob/main/assets/lsp.png?raw=true)
+![Cronos TUI: `LSP references` returns five hits across three files for the symbol `formatBytes`, then `LSP rename` applies the change with edits to format.ts/report.ts/cli.ts, then a `Search formatBytes 0 matches` confirmation. Final line: 'Rename complete. Five edits across three files…'.](https://github.com/ShivangSolania/cronos/blob/main/assets/lsp.webp?raw=true)
 
 ### 03 · Drives a real debugger
 
 A C binary segfaults: the agent attaches lldb, steps to the bad pointer, reads the frame. A Go service hangs: it attaches dlv and walks the goroutines. A Python process is wedged: debugpy, pause, inspect, evaluate. Most agents are still sprinkling print statements.
 
-![Cronos TUI: a live lldb-dap session against a native binary at /tmp/cronos-native/demo. Adapter=lldb-dap, Status=stopped, Frame=xorshift32, Instruction pointer 0x10000055C, Location demo.c:6:10. Debug scopes and Debug variables cards show locals (x = 57351) and the agent confirms the math: x went from 7 → 57351 (= 7 ^ (7<<13)).](https://github.com/ShivangSolania/cronos/blob/main/assets/debug.png?raw=true)
+![Cronos TUI: a live lldb-dap session against a native binary at /tmp/cronos-native/demo. Adapter=lldb-dap, Status=stopped, Frame=xorshift32, Instruction pointer 0x10000055C, Location demo.c:6:10. Debug scopes and Debug variables cards show locals (x = 57351) and the agent confirms the math: x went from 7 → 57351 (= 7 ^ (7<<13)).](https://github.com/ShivangSolania/cronos/blob/main/assets/debug.webp?raw=true)
 
 ### 04 · Time-traveling stream rules
 
