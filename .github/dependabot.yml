@@ -1,0 +1,129 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule: &weekly
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: "Asia/Calcutta"
+    open-pull-requests-limit: 5
+    groups: &npm-groups
+      npm:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: npm
+    directory: "/packages/agent"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/ai"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/catalog"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/coding-agent"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/collab-web"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/hashline"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/mnemopi"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/natives"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/snapcompact"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/stats"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/swarm-extension"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/terminal-bench"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/tui"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/typescript-edit-benchmark"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/utils"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/packages/wire"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: npm
+    directory: "/python/robocronos/web"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups: *npm-groups
+  - package-ecosystem: pip
+    directory: "/python/cronos-rpc"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups:
+      pip:
+        patterns:
+          - "*"
+  - package-ecosystem: pip
+    directory: "/python/robocronos"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups:
+      pip:
+        patterns:
+          - "*"
+  - package-ecosystem: cargo
+    directory: "/crates"
+    schedule: *weekly
+    open-pull-requests-limit: 5
+    groups:
+      cargo:
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+  - package-ecosystem: github-actions
+    directory: "/.github/workflows"
+    schedule: *weekly
+    open-pull-requests-limit: 5
