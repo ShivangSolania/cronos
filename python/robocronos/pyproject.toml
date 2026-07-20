@@ -8,16 +8,30 @@ version = "0.1.0"
 description = "Self-hosted GitHub triage/fix bot driving cronos --mode rpc"
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "robocronos" }]
+license = { text = "MIT" }
+authors = [{ name = "Can Boluk / Mario Zechner" }]
+keywords = ["cronos", "github", "triage", "agent", "coding-agent"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Bug Tracking",
+]
+[project.urls]
+Homepage = "https://github.com/ShivangSolania/cronos"
+Repository = "https://github.com/ShivangSolania/cronos"
+Documentation = "https://github.com/ShivangSolania/cronos/tree/modified-cronos/python/robocronos"
 dependencies = [
-  "fastapi>=0.112",
-  "uvicorn[standard]>=0.30",
-  "httpx>=0.27",
-  "pydantic>=2.6",
-  "pydantic-settings>=2.2",
-  "python-dotenv>=1.0",
-  "click>=8.1",
-  "cronos-rpc>=0.1.0",
+  "fastapi>=0.112,<0.120",
+  "uvicorn[standard]>=0.30,<0.40",
+  "httpx>=0.27,<0.30",
+  "pydantic>=2.6,<3",
+  "pydantic-settings>=2.2,<3",
+  "python-dotenv>=1.0,<2",
+  "click>=8.1,<9",
+  "cronos-rpc>=0.1.0,<0.2",
 ]
 
 [project.optional-dependencies]
@@ -32,8 +46,10 @@ dev = [
 robocronos = "robocronos.cli:main"
 
 [tool.setuptools]
-package-dir = { "robocronos" = "src" }
-packages = ["robocronos", "robocronos.proxy"]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.setuptools.package-data]
 robocronos = ["prompts/*", "py.typed", "static/*", "static/assets/*"]

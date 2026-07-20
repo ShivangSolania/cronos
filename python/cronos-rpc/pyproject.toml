@@ -9,7 +9,7 @@ description = "Typed Python client for the cronos coding-agent RPC protocol"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "OpenAI Codex" }]
+authors = [{ name = "Can Boluk / Mario Zechner" }]
 keywords = ["cronos", "rpc", "agent", "coding-agent", "jsonl", "stdio"]
 classifiers = [
     "Development Status :: 3 - Alpha",
