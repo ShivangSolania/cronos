@@ -3,6 +3,7 @@
   "name": "@cronos/hashline",
   "version": "2.9.6",
   "description": "Hashline: a compact, line-anchored patch language and applier. Pluggable FS/IO so it works over disk, in-memory, or any custom backend.",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "repository": {

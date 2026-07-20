@@ -3,6 +3,7 @@
   "name": "@cronos/swarm-extension",
   "version": "2.9.6",
   "description": "Swarm orchestration extension for cronos",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Derek Rynd",
   "repository": {

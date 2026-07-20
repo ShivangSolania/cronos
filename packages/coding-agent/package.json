@@ -3,6 +3,7 @@
   "name": "@cronos/pi-coding-agent",
   "version": "2.9.6",
   "description": "Coding agent CLI with read, bash, edit, write tools and session management",
+  "license": "MIT",
   "homepage": "https://github.com/ShivangSolania/cronos",
   "author": "Can Boluk",
   "contributors": [

@@ -3,6 +3,7 @@
   "name": "@cronos/pi-mnemopi",
   "version": "2.9.6",
   "description": "Local SQLite memory engine for Cronos agents",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "contributors": [

@@ -4,6 +4,7 @@
   "name": "@cronos/typescript-edit-benchmark",
   "version": "0.0.1",
   "description": "Edit benchmark suite using TypeScript source code mutations",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "repository": {

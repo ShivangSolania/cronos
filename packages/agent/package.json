@@ -3,6 +3,7 @@
   "name": "@cronos/pi-agent-core",
   "version": "2.9.6",
   "description": "General-purpose agent with transport abstraction, state management, and attachment support",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "contributors": [

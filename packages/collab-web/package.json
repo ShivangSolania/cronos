@@ -4,6 +4,7 @@
   "version": "15.11.7",
   "private": true,
   "description": "Browser guest client and local relay tools for cronos collab live sessions",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "repository": {

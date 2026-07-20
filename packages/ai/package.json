@@ -3,6 +3,7 @@
   "name": "@cronos/pi-ai",
   "version": "2.9.6",
   "description": "Unified LLM API with automatic model discovery and provider configuration",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "contributors": [

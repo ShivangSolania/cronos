@@ -3,6 +3,7 @@
   "name": "@cronos/pi-utils",
   "version": "2.9.6",
   "description": "Shared utilities for pi packages",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "repository": {

@@ -3,6 +3,7 @@
   "name": "@cronos/cronos-stats",
   "version": "2.9.6",
   "description": "Local observability dashboard for pi AI usage statistics",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "repository": {

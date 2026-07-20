@@ -3,6 +3,7 @@
   "name": "@cronos/pi-tui",
   "version": "2.9.6",
   "description": "Terminal User Interface library with differential rendering for efficient text-based applications",
+  "license": "MIT",
   "homepage": "https://cronos.sh",
   "author": "Can Boluk",
   "contributors": [
