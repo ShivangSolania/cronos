@@ -99,7 +99,7 @@ export function Vitals(): JSX.Element {
       </div>
 
       {/* 5 state counts (compact 2-col) */}
-      <div class="rmp-vital-counts" title="newest non-skipped event per issue">
+      <div class="rmp-vital-counts" title="newest event per issue">
         {EVENT_STATE_ORDER.map((state) => (
           <div class="rmp-vital-count">
             <span class="rmp-vital-count-label">{state}</span>

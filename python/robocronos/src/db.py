@@ -514,31 +514,26 @@ class Database:
         return counts
 
     def latest_issue_event_state_counts(self) -> dict[str, int]:
-        """Count each issue by its newest non-skipped event state.
-
-        This is the dashboard's "current issue event" view: a later successful
-        run clears an older failure for that issue, and ignored webhook noise
-        does not make a failed issue look skipped.
-        """
-        counts: dict[str, int] = dict.fromkeys(("queued", "running", "done", "failed", "skipped"), 0)
-        seen: set[str] = set()
+        """Count each issue by the state of its newest event."""
         with self._lock:
             rows = self._conn.execute(
                 """
-                SELECT issue_key, state
-                FROM events
-                WHERE issue_key IS NOT NULL
-                  AND state <> 'skipped'
-                ORDER BY issue_key ASC, received_at DESC, rowid DESC
+                -- ROW_NUMBER selects one newest event per issue before grouping states.
+                SELECT state, COUNT(*) AS count
+                FROM (
+                    SELECT state,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY issue_key
+                               ORDER BY received_at DESC, rowid DESC
+                           ) AS rn
+                    FROM events
+                    WHERE issue_key IS NOT NULL
+                )
+                WHERE rn = 1
+                GROUP BY state
                 """
             ).fetchall()
-        for row in rows:
-            key = row["issue_key"]
-            if key in seen:
-                continue
-            seen.add(key)
-            counts[row["state"]] += 1
-        return counts
+        return {row["state"]: int(row["count"]) for row in rows}
 
     def list_running_events(self) -> list[dict[str, Any]]:
         """Snapshot of currently-running events.

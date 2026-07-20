@@ -190,8 +190,30 @@ def test_latest_issue_events_ignore_skipped_noise(db: Database) -> None:
 
     counts = db.latest_issue_event_state_counts()
     assert counts["done"] == 1
-    assert counts["failed"] == 1
-    assert counts["skipped"] == 0
+    assert counts["skipped"] == 1
+
+
+def test_latest_issue_event_state_counts_uses_newest_event_per_issue(db: Database) -> None:
+    for delivery_id, state in (("a-queued", "queued"), ("a-running", "running"), ("a-done", "done")):
+        db.record_event(
+            delivery_id=delivery_id,
+            event_type="issues",
+            repo="octo/widget",
+            issue_key="octo/widget#A",
+            payload={},
+            state=state,
+        )
+    for delivery_id, state in (("b-queued", "queued"), ("b-skipped", "skipped")):
+        db.record_event(
+            delivery_id=delivery_id,
+            event_type="issues",
+            repo="octo/widget",
+            issue_key="octo/widget#B",
+            payload={},
+            state=state,
+        )
+
+    assert db.latest_issue_event_state_counts() == {"done": 1, "skipped": 1}
 
 
 def test_reset_stuck_running_recovers(db: Database) -> None:

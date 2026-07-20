@@ -225,9 +225,9 @@ def test_api_status_reports_current_issue_event_state(settings: Settings) -> Non
     assert resp.status_code == 200
     body = resp.json()
     assert body["event_counts"]["failed"] == 2
-    assert body["issue_event_counts"]["failed"] == 1
     assert body["issue_event_counts"]["done"] == 1
-    assert body["issue_event_counts"]["skipped"] == 0
+    assert body["issue_event_counts"]["skipped"] == 1
+    assert body["issue_event_counts"].get("failed", 0) == 0
 
     issues = {i["key"]: i for i in body["issues"]}
     assert issues[fixed]["latest_event"]["delivery_id"] == "fixed-later-success"
