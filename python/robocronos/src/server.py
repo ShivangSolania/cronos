@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import logging
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
@@ -10,7 +11,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
 
-from fastapi import Body, FastAPI, Header, HTTPException, Request, status
+from fastapi import Body, Cookie, Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -117,6 +118,52 @@ class _IssueBrowseCache:
 
 def _cache_state_includes(cache_state: str, issue_state: str) -> bool:
     return cache_state == "all" or issue_state == cache_state
+
+
+def _request_dashboard_token(
+    authorization: str | None,
+    query_token: str | None,
+    cookie_token: str | None,
+    legacy_token: str | None = None,
+) -> str | None:
+    if authorization:
+        scheme, _, value = authorization.partition(" ")
+        if scheme.casefold() == "bearer" and value:
+            return value
+    return query_token or cookie_token or legacy_token
+
+
+def _require_dashboard_auth(
+    request: Request,
+    authorization: str | None = Header(None),
+    token: str | None = None,
+    cronos_dashboard_token: str | None = Cookie(None, alias="cronos_dashboard_token"),
+    x_robocronos_token: str | None = Header(None, alias="X-Robocronos-Replay-Token"),
+) -> None:
+    cfg: Settings = request.app.state.bag["settings"]
+    expected = cfg.replay_token
+    if expected is None:
+        return
+
+    candidate = _request_dashboard_token(authorization, token, cronos_dashboard_token, x_robocronos_token)
+    if candidate is None or not hmac.compare_digest(candidate, expected.get_secret_value()):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="invalid dashboard token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
+def _require_dashboard_actions(request: Request) -> None:
+    cfg: Settings = request.app.state.bag["settings"]
+    if cfg.replay_token is None:
+        raise HTTPException(404, "trigger disabled (set ROBOCRONOS_REPLAY_TOKEN to enable)")
+
+
+def _require_dashboard_replay(request: Request) -> None:
+    cfg: Settings = request.app.state.bag["settings"]
+    if cfg.replay_token is None:
+        raise HTTPException(404, "replay disabled")
 
 
 def _repo_full_name(payload: Mapping[str, Any]) -> str | None:
@@ -271,6 +318,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         cfg = settings or get_settings()
+        if cfg.replay_token is None:
+            log.warning("DASHBOARD AUTH DISABLED — bind_host=127.0.0.1 recommended")
         cfg.ensure_paths()
         app.state.bag = _build_state(cfg)
         app.state.bag["started_at"] = time.time()
@@ -464,18 +513,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             log.info("duplicate", extra={"event": x_github_event, "delivery": x_github_delivery})
         return JSONResponse({"delivery": x_github_delivery, "state": "queued"}, status_code=202)
 
-    @app.post("/replay")
+    @app.post("/replay", dependencies=[Depends(_require_dashboard_auth), Depends(_require_dashboard_replay)])
     async def replay(
         request: Request,
-        x_robocronos_token: str | None = Header(None, alias="X-Robocronos-Replay-Token"),
         delivery_id: str = "",
     ) -> JSONResponse:
         bag = request.app.state.bag
-        cfg: Settings = bag["settings"]
-        if cfg.replay_token is None:
-            raise HTTPException(404, "replay disabled")
-        if x_robocronos_token != cfg.replay_token.get_secret_value():
-            raise HTTPException(401, "invalid replay token")
         db: Database = bag["db"]
         row = db.get_event(delivery_id)
         if row is None:
@@ -485,19 +528,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         bag["pool"].wake()
         return JSONResponse({"delivery": delivery_id, "state": "queued"})
 
-    def _require_trigger_token(cfg: Settings, token: str | None) -> None:
-        if cfg.replay_token is None:
-            raise HTTPException(404, "trigger disabled (set ROBOCRONOS_REPLAY_TOKEN to enable)")
-        if token != cfg.replay_token.get_secret_value():
-            raise HTTPException(401, "invalid replay token")
-
-    @app.get("/api/github/issues")
+    @app.get(
+        "/api/github/issues",
+        dependencies=[Depends(_require_dashboard_auth), Depends(_require_dashboard_actions)],
+    )
     async def api_github_issues(
         request: Request,
         state: str = "open",
         limit: int = 30,
         refresh: bool = False,
-        x_robocronos_token: str | None = Header(None, alias="X-Robocronos-Replay-Token"),
     ) -> dict[str, Any]:
         """Browse issues across `ROBOCRONOS_REPO_ALLOWLIST` for the trigger picker.
 
@@ -507,7 +546,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """
         bag = request.app.state.bag
         cfg: Settings = bag["settings"]
-        _require_trigger_token(cfg, x_robocronos_token)
 
         if state not in ("open", "closed", "all"):
             raise HTTPException(400, "state must be open|closed|all")
@@ -550,11 +588,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         processed = frozenset(db.processed_issue_keys(make_issue_key(s.repo, s.number) for s in entry.issues))
         return _issue_browse_payload(entry=entry, cache_hit=cache_hit, processed_keys=processed)
 
-    @app.post("/api/trigger")
+    @app.post(
+        "/api/trigger",
+        dependencies=[Depends(_require_dashboard_auth), Depends(_require_dashboard_actions)],
+    )
     async def api_trigger(
         request: Request,
         payload: dict[str, Any] = Body(...),
-        x_robocronos_token: str | None = Header(None, alias="X-Robocronos-Replay-Token"),
     ) -> JSONResponse:
         """Manually queue an issue. Modes:
 
@@ -563,7 +603,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """
         bag = request.app.state.bag
         cfg: Settings = bag["settings"]
-        _require_trigger_token(cfg, x_robocronos_token)
 
         db: Database = bag["db"]
         github: GitHubBackend = bag["github"]
@@ -634,18 +673,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             status_code=202,
         )
 
-    @app.post("/api/cancel")
+    @app.post(
+        "/api/cancel",
+        dependencies=[Depends(_require_dashboard_auth), Depends(_require_dashboard_actions)],
+    )
     async def api_cancel(
         request: Request,
         payload: dict[str, Any] = Body(...),
-        x_robocronos_token: str | None = Header(None, alias="X-Robocronos-Replay-Token"),
     ) -> JSONResponse:
         """Stop a running event. The cronos subprocess is killed; the row lands in
         `failed` with `cancelled by operator` as the error.
         """
         bag = request.app.state.bag
-        cfg: Settings = bag["settings"]
-        _require_trigger_token(cfg, x_robocronos_token)
 
         delivery_id = payload.get("delivery_id")
         if not isinstance(delivery_id, str) or not delivery_id:
@@ -669,7 +708,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             status_code=202,
         )
 
-    @app.get("/events")
+    @app.get("/events", dependencies=[Depends(_require_dashboard_auth)])
     async def events(request: Request, limit: int = 50) -> dict[str, Any]:
         rows = request.app.state.bag["db"].list_events(limit=limit)
         return {
@@ -688,7 +727,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ]
         }
 
-    @app.get("/issues")
+    @app.get("/issues", dependencies=[Depends(_require_dashboard_auth)])
     async def issues(request: Request, limit: int = 100) -> dict[str, Any]:
         rows = request.app.state.bag["db"].list_issues(limit=limit)
         return {
@@ -709,11 +748,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     async def index(request: Request) -> HTMLResponse:
-        cfg: Settings = request.app.state.bag["settings"]
-        token = cfg.replay_token.get_secret_value() if cfg.replay_token else None
-        return HTMLResponse(render_index(token))
+        return HTMLResponse(render_index())
 
-    @app.get("/api/status")
+    @app.get("/api/status", dependencies=[Depends(_require_dashboard_auth)])
     async def api_status(request: Request) -> dict[str, Any]:
         bag = request.app.state.bag
         cfg: Settings = bag["settings"]
@@ -810,16 +847,45 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             **collected,
         }
 
-    @app.get("/api/logs")
+    @app.get("/api/logs", dependencies=[Depends(_require_dashboard_auth)])
     async def api_logs(request: Request, limit: int = 400) -> dict[str, Any]:
         cfg: Settings = request.app.state.bag["settings"]
         capped = max(1, min(int(limit), 2000))
         entries = tail_jsonl(cfg.log_dir / "robocronos.log.jsonl", limit=capped)
         return {"entries": entries, "count": len(entries), "limit": capped}
 
-    # Mount the built dashboard bundle. The `index.html` itself is served by
-    # the `@app.get("/")` handler above so the per-instance replay-token can
-    # be substituted; `/static/*` carries the hashed JS/CSS produced by Vite.
+    @app.get("/api/login")
+    async def api_login(
+        request: Request,
+        authorization: str | None = Header(None),
+        token: str | None = None,
+        cronos_dashboard_token: str | None = Cookie(None, alias="cronos_dashboard_token"),
+    ) -> JSONResponse:
+        cfg: Settings = request.app.state.bag["settings"]
+        expected = cfg.replay_token
+        if expected is not None:
+            candidate = _request_dashboard_token(authorization, token, cronos_dashboard_token)
+            if candidate is None or not hmac.compare_digest(candidate, expected.get_secret_value()):
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="invalid dashboard token",
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
+
+        response = JSONResponse({"authenticated": True, "auth_enabled": expected is not None})
+        if expected is not None:
+            forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",", 1)[0].strip().casefold()
+            response.set_cookie(
+                "cronos_dashboard_token",
+                expected.get_secret_value(),
+                httponly=True,
+                samesite="strict",
+                secure=request.url.scheme == "https" or forwarded_proto == "https",
+            )
+        return response
+
+    # Mount the built dashboard bundle; `/static/*` carries the hashed JS/CSS
+    # produced by Vite and is intentionally public.
     app.mount("/static", StaticFiles(directory=static_dir()), name="static")
 
     return app

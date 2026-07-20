@@ -77,8 +77,7 @@ def test_index_serves_dashboard_html(settings: Settings) -> None:
     assert '"replayEnabled":' in resp.text
 
 
-def test_index_substitutes_replay_token(env, monkeypatch: pytest.MonkeyPatch) -> None:
-    """When a replay token is set, the config blob exposes it to the SPA."""
+def test_index_does_not_embed_replay_token(env, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ROBOCRONOS_REPLAY_TOKEN", "secret-token-7")
     reset_settings_cache()
     cfg = Settings()  # type: ignore[call-arg]
@@ -88,10 +87,51 @@ def test_index_substitutes_replay_token(env, monkeypatch: pytest.MonkeyPatch) ->
         with TestClient(app) as client:
             resp = client.get("/")
         assert resp.status_code == 200
-        assert '"replayEnabled":true' in resp.text
-        assert '"replayToken":"secret-token-7"' in resp.text
+        assert "secret-token-7" not in resp.text
     finally:
         close_database()
+
+
+def test_events_requires_bearer_token(env, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ROBOCRONOS_REPLAY_TOKEN", "secret-token-7")
+    reset_settings_cache()
+    cfg = Settings()  # type: ignore[call-arg]
+    cfg.ensure_paths()
+    app = create_app(cfg)
+    try:
+        with TestClient(app) as client:
+            assert client.get("/events").status_code == 401
+            assert client.get("/events", headers={"Authorization": "Bearer wrong-token"}).status_code == 401
+            assert client.get("/events", headers={"Authorization": "Bearer secret-token-7"}).status_code == 200
+    finally:
+        close_database()
+
+
+def test_login_sets_cookie_for_dashboard_requests(env, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ROBOCRONOS_REPLAY_TOKEN", "secret-token-7")
+    reset_settings_cache()
+    cfg = Settings()  # type: ignore[call-arg]
+    cfg.ensure_paths()
+    app = create_app(cfg)
+    try:
+        with TestClient(app) as client:
+            login = client.get("/api/login", headers={"Authorization": "Bearer secret-token-7"})
+            assert login.status_code == 200
+            cookie = login.headers["set-cookie"].lower()
+            assert "cronos_dashboard_token=" in cookie
+            assert "httponly" in cookie
+            assert "samesite=strict" in cookie
+            assert client.get("/events").status_code == 200
+    finally:
+        close_database()
+
+
+def test_events_auth_disabled_without_replay_token(settings: Settings) -> None:
+    app = create_app(settings)
+    with TestClient(app) as client:
+        resp = client.get("/events")
+    close_database()
+    assert resp.status_code == 200
 
 
 def test_api_status_reports_runtime_counts_and_inflight(settings: Settings) -> None:

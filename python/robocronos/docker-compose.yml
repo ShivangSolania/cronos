@@ -78,7 +78,8 @@ services:
       ROBOCRONOS_WORKSPACE_ROOT: /data/workspaces
       ROBOCRONOS_SQLITE_PATH: /data/robocronos.sqlite
       ROBOCRONOS_LOG_DIR: /data/logs
-      ROBOCRONOS_BIND_HOST: ${ROBOCRONOS_BIND_HOST:-0.0.0.0}
+      # Remote operators should reverse-proxy with auth instead of changing this bind.
+      ROBOCRONOS_BIND_HOST: ${ROBOCRONOS_BIND_HOST:-127.0.0.1}
       ROBOCRONOS_BIND_PORT: ${ROBOCRONOS_BIND_PORT:-8080}
       PI_ROOT: /work/pi
     depends_on:

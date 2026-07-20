@@ -47,13 +47,13 @@ interface NavDef {
   id: View;
   label: string;
   icon: () => JSX.Element;
-  locked: boolean;
+  locked: () => boolean;
 }
 
 const NAV: NavDef[] = [
-  { id: "operations", label: "Operations", icon: OpsIcon, locked: false },
-  { id: "activity", label: "Activity", icon: ActivityIcon, locked: false },
-  { id: "triage", label: "Triage", icon: TriageIcon, locked: !CONFIG.replayEnabled },
+  { id: "operations", label: "Operations", icon: OpsIcon, locked: () => false },
+  { id: "activity", label: "Activity", icon: ActivityIcon, locked: () => false },
+  { id: "triage", label: "Triage", icon: TriageIcon, locked: () => !CONFIG.replayEnabled },
 ];
 
 export function Rail(): JSX.Element {
@@ -78,14 +78,14 @@ export function Rail(): JSX.Element {
             type="button"
             class="rmp-nav-item"
             data-active={activeView() === item.id ? "true" : "false"}
-            data-locked={item.locked ? "true" : "false"}
+            data-locked={item.locked() ? "true" : "false"}
             aria-current={activeView() === item.id ? "page" : undefined}
-            title={item.locked ? "Triage — locked (set ROBOCRONOS_REPLAY_TOKEN to enable)" : item.label}
+            title={item.locked() ? "Triage — locked (sign in to enable)" : item.label}
             onClick={() => setActiveView(item.id)}
           >
             <span class="rmp-nav-item-icon">{item.icon()}</span>
             <span class="rmp-nav-item-label">{item.label}</span>
-            <Show when={item.locked}>
+            <Show when={item.locked()}>
               <span class="rmp-nav-item-lock" title="read-only">
                 <LockIcon />
               </span>

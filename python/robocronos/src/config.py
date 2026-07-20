@@ -113,7 +113,7 @@ class Settings(BaseSettings):
     log_dir: Path = Field(Path("./data/logs"), alias="ROBOCRONOS_LOG_DIR")
 
     # Server
-    bind_host: str = Field("0.0.0.0", alias="ROBOCRONOS_BIND_HOST")
+    bind_host: str = Field("127.0.0.1", alias="ROBOCRONOS_BIND_HOST")
     bind_port: int = Field(8080, alias="ROBOCRONOS_BIND_PORT")
 
     # Dev-only replay header value; if empty, /replay is disabled

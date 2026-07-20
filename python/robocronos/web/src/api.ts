@@ -1,4 +1,3 @@
-import { AUTH_HEADERS } from "./config";
 import type {
   BrowseResponse,
   CancelResponse,
@@ -40,26 +39,22 @@ async function unwrap<T>(resp: Response): Promise<T> {
   return body as T;
 }
 
-function authHeaders(): Record<string, string> {
-  return { ...AUTH_HEADERS };
-}
-
 function jsonHeaders(): Record<string, string> {
-  return { "Content-Type": "application/json", ...AUTH_HEADERS };
+  return { "Content-Type": "application/json" };
 }
 
 export const api = {
   status(signal?: AbortSignal): Promise<StatusResponse> {
-    return fetch("/api/status", { signal }).then(unwrap<StatusResponse>);
+    return fetch("/api/status", { credentials: "same-origin", signal }).then(unwrap<StatusResponse>);
   },
   logs(limit = 400, signal?: AbortSignal): Promise<LogsResponse> {
-    return fetch(`/api/logs?limit=${limit}`, { signal }).then(unwrap<LogsResponse>);
+    return fetch(`/api/logs?limit=${limit}`, { credentials: "same-origin", signal }).then(unwrap<LogsResponse>);
   },
   browse(state: string, refresh = false, signal?: AbortSignal): Promise<BrowseResponse> {
     const qs = new URLSearchParams({ state, limit: "50" });
     if (refresh) qs.set("refresh", "1");
     return fetch(`/api/github/issues?${qs.toString()}`, {
-      headers: authHeaders(),
+      credentials: "same-origin",
       signal,
     }).then(unwrap<BrowseResponse>);
   },
@@ -71,6 +66,7 @@ export const api = {
     return fetch("/api/trigger", {
       method: "POST",
       headers: jsonHeaders(),
+      credentials: "same-origin",
       body: JSON.stringify(body),
     }).then(unwrap<TriggerResponse>);
   },
@@ -78,6 +74,7 @@ export const api = {
     return fetch("/api/cancel", {
       method: "POST",
       headers: jsonHeaders(),
+      credentials: "same-origin",
       body: JSON.stringify({ delivery_id: deliveryId }),
     }).then(unwrap<CancelResponse>);
   },

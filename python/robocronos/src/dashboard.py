@@ -1,8 +1,8 @@
 """Status dashboard helpers: log tail + the static SPA served at `/`.
 
 The HTML/JS/CSS live under `src/static/`, produced by the Vite build in
-`web/`. This module just locates the bundle, substitutes the per-instance
-config sentinel, and exposes a small API to the FastAPI app.
+`web/`. This module just locates the bundle, substitutes the static config
+sentinel, and exposes a small API to the FastAPI app.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from typing import Any
 _TAIL_MAX_BYTES = 2 * 1024 * 1024
 
 # Sentinel literally embedded in the built `index.html`; replaced per-request
-# with a JSON config blob so the SPA can pick up the replay token.
+# with a static JSON config blob so the SPA can bootstrap without secrets.
 _CONFIG_SENTINEL = "__ROBOCRONOS_CONFIG__"
 
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -112,21 +112,9 @@ def reset_index_cache() -> None:
     _load_index_template.cache_clear()
 
 
-def render_index(replay_token: str | None) -> str:
-    """Render the dashboard HTML with the server's replay token baked in.
-
-    The token lands inside a `<script type="application/json">` block that the
-    page parses at startup and attaches to every privileged fetch. The user
-    never sees or types it; the only credential to manage is the env var on
-    the server itself.
-    """
-    config = {
-        "replayEnabled": bool(replay_token),
-        "replayToken": replay_token or "",
-    }
-    # `</` would otherwise let an attacker-controlled token break out of the
-    # script element; escape it the standard way.
-    payload = json.dumps(config, separators=(",", ":")).replace("</", "<\\/")
+def render_index() -> str:
+    """Render dashboard HTML without embedding any authentication secret."""
+    payload = json.dumps({"replayEnabled": False}, separators=(",", ":"))
     return _load_index_template().replace(_CONFIG_SENTINEL, payload)
 
 
