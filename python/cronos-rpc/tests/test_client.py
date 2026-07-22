@@ -788,7 +788,7 @@ class RpcClientTests(unittest.TestCase):
             self.assertEqual(stats.tokens.total, 15)
 
             exported = client.export_html("/tmp/custom.html")
-            self.assertEqual(str(exported), "/tmp/custom.html")
+            self.assertEqual(str(exported).replace("\\", "/"), "/tmp/custom.html")
 
             new_session = client.new_session()
             switched = client.switch_session("/tmp/session.jsonl")
