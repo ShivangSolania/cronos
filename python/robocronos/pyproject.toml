@@ -19,10 +19,6 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Topic :: Software Development :: Bug Tracking",
 ]
-[project.urls]
-Homepage = "https://github.com/ShivangSolania/cronos"
-Repository = "https://github.com/ShivangSolania/cronos"
-Documentation = "https://github.com/ShivangSolania/cronos/tree/modified-cronos/python/robocronos"
 dependencies = [
   "fastapi>=0.112,<0.120",
   "uvicorn[standard]>=0.30,<0.40",
@@ -33,6 +29,11 @@ dependencies = [
   "click>=8.1,<9",
   "cronos-rpc>=0.1.0,<0.2",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ShivangSolania/cronos"
+Repository = "https://github.com/ShivangSolania/cronos"
+Documentation = "https://github.com/ShivangSolania/cronos/tree/modified-cronos/python/robocronos"
 
 [project.optional-dependencies]
 dev = [
@@ -46,10 +47,8 @@ dev = [
 robocronos = "robocronos.cli:main"
 
 [tool.setuptools]
-package-dir = { "" = "src" }
-
-[tool.setuptools.packages.find]
-where = ["src"]
+package-dir = { "robocronos" = "src" }
+packages = ["robocronos", "robocronos.proxy"]
 
 [tool.setuptools.package-data]
 robocronos = ["prompts/*", "py.typed", "static/*", "static/assets/*"]
