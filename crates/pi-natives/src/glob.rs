@@ -401,7 +401,7 @@ fn run_glob(
 		collect_sorted_matches_uncached(&glob_set, &config, on_match, &ct)?
 	} else if config.use_cache {
 		let scan = fs_cache::get_or_scan(&config.root, scan_options, &ct)?;
-		let mut matches = filter_entries(&scan.entries, &glob_set, &config, on_match, &ct)?;
+		let mut matches = filter_entries(scan.entries.as_ref(), &glob_set, &config, on_match, &ct)?;
 		// Empty-result recheck: if we got zero matches from a cached scan that's old
 		// enough, force a rescan and try once more before returning empty.
 		if matches.is_empty() && scan.cache_age_ms >= fs_cache::empty_recheck_ms() {

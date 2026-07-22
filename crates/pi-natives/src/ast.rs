@@ -409,7 +409,7 @@ fn collect_candidates(
 	)?;
 	let mut files = collect_from_entries(
 		&search_path,
-		&scan.entries,
+		scan.entries.as_ref(),
 		glob_set.as_ref(),
 		mentions_node_modules,
 		ct,
@@ -667,7 +667,7 @@ pub fn ast_grep(options: AstFindOptions<'_>) -> task::Promise<AstFindResult> {
 
 			for (_, pattern) in runnable_patterns {
 				ct.heartbeat()?;
-				for matched in ast.root().find_all(pattern.clone()) {
+				for matched in ast.root().find_all(pattern) {
 					ct.heartbeat()?;
 					total_matches = total_matches.saturating_add(1);
 					let range = matched.range();
@@ -782,7 +782,7 @@ pub fn ast_match(options: AstMatchOptions<'_>) -> task::Promise<AstMatchResult> 
 			}
 			for pattern in &compiled_patterns {
 				ct.heartbeat()?;
-				for matched in ast.root().find_all(pattern.clone()) {
+				for matched in ast.root().find_all(pattern) {
 					ct.heartbeat()?;
 					total_matches = total_matches.saturating_add(1);
 					let range = matched.range();
@@ -973,7 +973,7 @@ fn ast_edit_blocking(
 		let mut file_changes = Vec::new();
 		let mut reached_max_replacements = false;
 		'patterns: for (_pattern, rewrite, compiled) in &compiled_rules {
-			for matched in ast.root().find_all(compiled.clone()) {
+			for matched in ast.root().find_all(compiled) {
 				ct.heartbeat()?;
 				if changes.len() + file_changes.len() >= max_replacements as usize {
 					limit_reached = true;
