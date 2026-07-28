@@ -25,6 +25,28 @@ The most capable agent surface that ships. Continuously tuned by real-world use 
 
 **40+** providers · **32** built-in tools · **14** lsp ops · **28** dap ops · **~55k** lines of Rust core.
 
+## Problem Statement
+
+Standard CLI and desktop project tools suffer from high resource consumption, sluggish startup times, and cluttered visual interfaces. Developers often lose structural context when navigating complex directory trees or multi-file dependencies without launching heavy IDE extensions or external browser apps.
+
+## Key Features & Goals
+
+* **Streamlined TUI Engine:** Re-engineered UI layout offering zero redundant options, reduced input latency, and lower memory utilization.
+* **Interactive Context Graphing:** Visualizes project structure, dependencies, and context trees in real-time.
+* **Optimised & Refactored Core:** Cleaner code paths with modular error handling and reduced runtime dependencies.
+* **Dockerized Execution:** Single-command setup using Docker and Docker Compose for consistent cross-platform execution.
+
+## Success Metrics
+
+* **Performance:** Achieve `< 0.5s` startup times and maintain a memory footprint of `< 50MB`.
+* **Adoption:** `< 1` minute zero-configuration setup time using a single Docker command.
+* **User Experience:** `> 50%` reduction in context switching and navigation latency within complex directory trees (e.g., > 10,000 files).
+
+## Assumptions & Constraints
+
+* **Assumptions:** Users execute the app within standard ANSI/TrueColor compatible terminal emulators.
+* **Constraints:** Pure terminal/CLI rendering environment; constrained by terminal grid resolution for graph display.
+
 ## Install
 
 **macOS · Linux**
