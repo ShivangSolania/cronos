@@ -189,6 +189,15 @@ Standard CLI and desktop project tools suffer from high resource consumption, sl
 └── tsconfig.json
 ```
 
+## Software Design
+
+Cronos follows a modular layered design that separates user interaction, agent orchestration, tools, extensibility, and supporting services. The extension and plugin systems use explicit interfaces and manifest-driven configuration to reduce coupling and support maintainable future changes.
+
+- [Architecture Diagram](../design/architecture.png)
+- [Editable Draw.io Source](../design/architecture.drawio)
+- [Figma Prototype](https://www.figma.com/deck/dgWUUCautkokoXKlpvRnjS/Untitled?node-id=1-2&t=m8dBKt8SCSrAxLwQ-1)
+
+
 ## Install
 
 **macOS · Linux**
