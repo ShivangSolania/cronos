@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { initBeam } from "@oh-my-pi/pi-mnemopi/core/beam/schema";
+import { initBeam } from "@cronos/pi-mnemopi/core/beam/schema";
 import {
 	exportToDict,
 	forgetWorking,
@@ -15,9 +15,9 @@ import {
 	scratchpadRead,
 	scratchpadWrite,
 	updateWorking,
-} from "@oh-my-pi/pi-mnemopi/core/beam/store";
-import type { BeamEvent, BeamMemoryState } from "@oh-my-pi/pi-mnemopi/core/beam/types";
-import { openDatabase } from "@oh-my-pi/pi-mnemopi/db";
+} from "@cronos/pi-mnemopi/core/beam/store";
+import type { BeamEvent, BeamMemoryState } from "@cronos/pi-mnemopi/core/beam/types";
+import { openDatabase } from "@cronos/pi-mnemopi/db";
 
 const states: BeamMemoryState[] = [];
 

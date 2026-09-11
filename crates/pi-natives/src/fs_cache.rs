@@ -120,7 +120,7 @@ pub struct ScanOptions {
 #[derive(Clone)]
 struct CacheEntry {
 	created_at: Instant,
-	entries:    Vec<GlobMatch>,
+	entries:    Arc<Vec<GlobMatch>>,
 }
 
 static FS_CACHE: LazyLock<DashMap<CacheKey, CacheEntry>> = LazyLock::new(DashMap::new);
@@ -128,7 +128,7 @@ static FS_CACHE: LazyLock<DashMap<CacheKey, CacheEntry>> = LazyLock::new(DashMap
 /// Result of a cache-aware scan, including the age of the cached data.
 pub struct ScanResult {
 	/// Scanned filesystem entries.
-	pub entries:      Vec<GlobMatch>,
+	pub entries:      Arc<Vec<GlobMatch>>,
 	/// How old the cached data is in milliseconds (0 = freshly scanned).
 	pub cache_age_ms: u64,
 }
@@ -456,7 +456,7 @@ pub fn get_or_scan(
 	let ttl = *CACHE_TTL_MS;
 	if ttl == 0 {
 		// Caching disabled – always scan fresh.
-		let entries = collect_entries(root, options, ct)?;
+		let entries = Arc::new(collect_entries(root, options, ct)?);
 		return Ok(ScanResult { entries, cache_age_ms: 0 });
 	}
 
@@ -473,7 +473,7 @@ pub fn get_or_scan(
 		let age = now.duration_since(entry.created_at);
 		if age < Duration::from_millis(ttl) {
 			return Ok(ScanResult {
-				entries:      entry.entries.clone(),
+				entries:      Arc::clone(&entry.entries),
 				cache_age_ms: age.as_millis() as u64,
 			});
 		}
@@ -481,8 +481,8 @@ pub fn get_or_scan(
 		FS_CACHE.remove(&key);
 	}
 
-	let entries = collect_entries(root, options, ct)?;
-	FS_CACHE.insert(key, CacheEntry { created_at: now, entries: entries.clone() });
+	let entries = Arc::new(collect_entries(root, options, ct)?);
+	FS_CACHE.insert(key, CacheEntry { created_at: now, entries: Arc::clone(&entries) });
 	evict_oldest();
 	Ok(ScanResult { entries, cache_age_ms: 0 })
 }
@@ -510,7 +510,7 @@ pub fn force_rescan(
 	let entries = collect_entries(root, options, ct)?;
 	if store {
 		let now = Instant::now();
-		FS_CACHE.insert(key, CacheEntry { created_at: now, entries: entries.clone() });
+		FS_CACHE.insert(key, CacheEntry { created_at: now, entries: Arc::new(entries.clone()) });
 		evict_oldest();
 	}
 	Ok(entries)

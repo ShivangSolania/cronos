@@ -20,17 +20,17 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import { Agent } from "@oh-my-pi/pi-agent-core";
-import { effectiveReserveTokens, estimateTokens, prepareCompaction } from "@oh-my-pi/pi-agent-core/compaction";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { computeNonMessageTokens } from "@oh-my-pi/pi-coding-agent/modes/utils/context-usage";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { TempDir } from "@oh-my-pi/pi-utils";
-import * as snapcompact from "@oh-my-pi/snapcompact";
+import { Agent } from "@cronos/pi-agent-core";
+import { effectiveReserveTokens, estimateTokens, prepareCompaction } from "@cronos/pi-agent-core/compaction";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { computeNonMessageTokens } from "@cronos/pi-coding-agent/modes/utils/context-usage";
+import { AgentSession } from "@cronos/pi-coding-agent/session/agent-session";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { TempDir } from "@cronos/pi-utils";
+import * as snapcompact from "@cronos/snapcompact";
 
 describe("AgentSession snapcompact frame-budget sizing", () => {
 	let tempDir: TempDir;

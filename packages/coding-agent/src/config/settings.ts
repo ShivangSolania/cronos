@@ -14,7 +14,7 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { configureProviderMaxInFlightRequests } from "@oh-my-pi/pi-ai/stream";
+import { configureProviderMaxInFlightRequests } from "@cronos/pi-ai/stream";
 import {
 	getAgentDbPath,
 	getAgentDir,
@@ -24,7 +24,7 @@ import {
 	logger,
 	procmgr,
 	setWorktreesDir,
-} from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-utils";
 import { JSONC, YAML } from "bun";
 import { type Settings as SettingsCapabilityItem, settingsCapability } from "../capability/settings";
 import type { ModelRole } from "../config/model-roles";
@@ -977,7 +977,7 @@ export class Settings {
 					!("bankId" in hindsightObj) &&
 					typeof agentName === "string" &&
 					agentName.trim().length > 0 &&
-					agentName !== "omp"
+					agentName !== "cronos"
 				) {
 					hindsightObj.bankId = agentName;
 				}

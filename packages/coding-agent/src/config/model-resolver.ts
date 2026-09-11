@@ -15,18 +15,18 @@
  *   CLI flags, scope globs — onto that pipeline.
  */
 
-import { ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import type { Api, Effort, KnownProvider, Model, ModelSpec } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { modelMatchesHost } from "@oh-my-pi/pi-catalog/hosts";
-import { buildModelProviderPriorityRank } from "@oh-my-pi/pi-catalog/identity";
-import { stripThinkingVariantToken } from "@oh-my-pi/pi-catalog/identity/family";
-import { clampThinkingLevelForModel } from "@oh-my-pi/pi-catalog/model-thinking";
-import { modelsAreEqual } from "@oh-my-pi/pi-catalog/models";
-import { DEFAULT_MODEL_PER_PROVIDER } from "@oh-my-pi/pi-catalog/provider-models";
-import { resolveBareVariantAlias, resolveVariantAlias } from "@oh-my-pi/pi-catalog/variant-collapse";
-import { fuzzyMatch } from "@oh-my-pi/pi-tui";
-import { logger } from "@oh-my-pi/pi-utils";
+import { ThinkingLevel } from "@cronos/pi-agent-core";
+import type { Api, Effort, KnownProvider, Model, ModelSpec } from "@cronos/pi-ai";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { modelMatchesHost } from "@cronos/pi-catalog/hosts";
+import { buildModelProviderPriorityRank } from "@cronos/pi-catalog/identity";
+import { stripThinkingVariantToken } from "@cronos/pi-catalog/identity/family";
+import { clampThinkingLevelForModel } from "@cronos/pi-catalog/model-thinking";
+import { modelsAreEqual } from "@cronos/pi-catalog/models";
+import { DEFAULT_MODEL_PER_PROVIDER } from "@cronos/pi-catalog/provider-models";
+import { resolveBareVariantAlias, resolveVariantAlias } from "@cronos/pi-catalog/variant-collapse";
+import { fuzzyMatch } from "@cronos/pi-tui";
+import { logger } from "@cronos/pi-utils";
 import chalk from "chalk";
 import MODEL_PRIO from "../priority.json" with { type: "json" };
 import { parseThinkingLevel, resolveThinkingLevelForModel } from "../thinking";
@@ -1521,7 +1521,7 @@ export function resolveCliModel(options: {
 			model: undefined,
 			selector: undefined,
 			warning: undefined,
-			error: `Unknown provider "${cliProvider}". Run "omp models" to see available providers/models.`,
+			error: `Unknown provider "${cliProvider}". Run "cronos models" to see available providers/models.`,
 		};
 	}
 
@@ -1611,7 +1611,7 @@ export function resolveCliModel(options: {
 			selector: undefined,
 			thinkingLevel: undefined,
 			warning,
-			error: `Model "${display}" not found. Run "omp models" to see available models.`,
+			error: `Model "${display}" not found. Run "cronos models" to see available models.`,
 		};
 	}
 

@@ -1458,7 +1458,7 @@ fn should_skip_env_var(key: &str) -> bool {
 			| "SHELLOPTS"
 			| "SHLVL"
 			| "SHELL"
-			| "COMP_WORDBREAKS"
+			| "CCRONOS_WORDBREAKS"
 			| "DIRSTACK"
 			| "EPOCHREALTIME"
 			| "EPOCHSECONDS"
@@ -3419,9 +3419,10 @@ replace = [{ pattern = "^.+$", replacement = "PWD" }]
 	/// Regression for the `suspended (tty input)` bug: an **interactive child
 	/// inside a pipeline** (`zsh -i ... | awk`) used to stay in the host
 	/// session, open `/dev/tty`, `tcsetpgrp` itself to the foreground, and
-	/// leave the embedded host (OMP) stopped on its next tty read. The earlier
-	/// embedded-host fix carved pipelines out of `detach_session` because a
-	/// later stage that `setpgid`-joined a detached leader failed with EPERM.
+	/// leave the embedded host (cronos) stopped on its next tty read. The
+	/// earlier embedded-host fix carved pipelines out of `detach_session`
+	/// because a later stage that `setpgid`-joined a detached leader failed
+	/// with EPERM.
 	///
 	/// This test boots a real embedded `BrushShell` and runs a two-stage
 	/// pipeline whose first stage prints its PID then sleeps (forwarded to us

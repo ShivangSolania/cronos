@@ -5,10 +5,10 @@
 // Regression for the suffix previously landing on the composite as a whole
 // (`call_x|fc_y` → `call_x|fc_y_dup1`, wire call_id `call_x` for both copies).
 import { describe, expect, it } from "bun:test";
-import { transformMessages } from "@oh-my-pi/pi-ai/providers/transform-messages";
-import type { AssistantMessage, Message, Model, ToolResultMessage } from "@oh-my-pi/pi-ai/types";
-import { normalizeResponsesToolCallId } from "@oh-my-pi/pi-ai/utils";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
+import { transformMessages } from "@cronos/pi-ai/providers/transform-messages";
+import type { AssistantMessage, Message, Model, ToolResultMessage } from "@cronos/pi-ai/types";
+import { normalizeResponsesToolCallId } from "@cronos/pi-ai/utils";
+import { buildModel } from "@cronos/pi-catalog/build";
 
 function makeModel(): Model<"openai-responses"> {
 	return buildModel({

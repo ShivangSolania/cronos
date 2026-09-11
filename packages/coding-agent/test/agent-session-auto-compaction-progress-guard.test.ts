@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { Agent } from "@oh-my-pi/pi-agent-core";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { loadExtensions } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/loader";
-import { ExtensionRunner } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/runner";
-import { AgentSession } from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { getProjectAgentDir, TempDir } from "@oh-my-pi/pi-utils";
+import { Agent } from "@cronos/pi-agent-core";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { loadExtensions } from "@cronos/pi-coding-agent/extensibility/extensions/loader";
+import { ExtensionRunner } from "@cronos/pi-coding-agent/extensibility/extensions/runner";
+import { AgentSession } from "@cronos/pi-coding-agent/session/agent-session";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { getProjectAgentDir, TempDir } from "@cronos/pi-utils";
 
 /**
  * Regression test for the auto-compaction thrash loop.

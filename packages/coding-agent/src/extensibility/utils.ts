@@ -57,7 +57,7 @@ export class ExtensionExitError extends Error {
 	) {
 		super(
 			`Module called ${alias}(${code === undefined ? "" : String(code)}) during guarded extension/hook loading; ` +
-				`OMP extension/hook modules must not terminate the host process.`,
+				`cronos extension/hook modules must not terminate the host process.`,
 		);
 		this.name = "ExtensionExitError";
 		this.code = code;
@@ -77,7 +77,7 @@ let exitGuardOriginalReallyExit: typeof process.reallyExit | null = null;
  * Guards the dynamic-import and factory-invocation sites that load third-party
  * extension / hook modules — a `process.exit(0)` or `process.reallyExit(0)` in
  * a stranger's script (e.g. a Codex hook script that happens to live next to
- * OMP-shaped modules) would otherwise kill OMP during startup with no error
+ * cronos-shaped modules) would otherwise kill cronos during startup with no error
  * surface, since `try/catch` cannot intercept a synchronous exit.
  *
  * Nested and concurrent guard windows are safe: only the outermost guard

@@ -1,4 +1,4 @@
-# Contributing to oh-my-pi
+# Contributing to cronos
 
 Thanks for your interest in contributing. This project uses a lightweight
 **vouch** system to decide who can open pull requests. Please read this before
@@ -46,7 +46,7 @@ Pushing more commits to an open, vouched PR is fine — it remains vouched.
 
 ## The VOUCHED.td file
 
-[`.github/VOUCHED.td`](.github/VOUCHED.td) is the source of truth: one handle per
+[`.github/VOUCHED.td`](https://github.com/ShivangSolania/cronos/blob/main/.github/VOUCHED.td) is the source of truth: one handle per
 line, sorted alphabetically, optionally `platform:handle`, with `-` marking a
 denouncement and an optional reason after the handle. The format follows
 [mitchellh/vouch](https://github.com/mitchellh/vouch); the denouncement list is

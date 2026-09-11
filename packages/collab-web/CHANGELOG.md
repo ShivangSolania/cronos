@@ -12,7 +12,7 @@
 
 ### Fixed
 
-- Hid advisory wrapper tags in collab transcript Markdown while preserving their content. ([#3559](https://github.com/can1357/oh-my-pi/issues/3559))
+- Hid advisory wrapper tags in collab transcript Markdown while preserving their content. ([#3559](https://github.com/ShivangSolania/cronos/issues/3559))
 
 ## [16.1.16] - 2026-06-23
 
@@ -40,7 +40,7 @@
 
 ### Fixed
 
-- Fixed the guest hanging in the "waiting" phase on large host sessions: the client now accumulates `snapshot-chunk` frames into the transcript snapshot and only transitions to `live` after the final chunk lands (or immediately when the host's snapshot is empty). ([#3144](https://github.com/can1357/oh-my-pi/issues/3144))
+- Fixed the guest hanging in the "waiting" phase on large host sessions: the client now accumulates `snapshot-chunk` frames into the transcript snapshot and only transitions to `live` after the final chunk lands (or immediately when the host's snapshot is empty). ([#3144](https://github.com/ShivangSolania/cronos/issues/3144))
 
 ## [16.0.10] - 2026-06-18
 
@@ -140,7 +140,7 @@
 
 - Changed relay socket behavior to retry transient disconnections with exponential backoff while treating terminal relay-close conditions and decryption failures as non-retriable
 - Changed subagent transcript decoding to handle streamed JSONL payload chunks incrementally by preserving carry-over data across chunks
-- Replaced the vendored collab wire type mirror with shared `@oh-my-pi/pi-wire` protocol contracts.
+- Replaced the vendored collab wire type mirror with shared `@cronos/pi-wire` protocol contracts.
 
 ### Security
 

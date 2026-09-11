@@ -29,7 +29,7 @@ describe("resolveExistingDirectory", () => {
 	let tmp: string;
 
 	beforeEach(async () => {
-		tmp = await fsp.mkdtemp(path.join(os.tmpdir(), "omp-move-resolve-"));
+		tmp = await fsp.mkdtemp(path.join(os.tmpdir(), "cronos-move-resolve-"));
 	});
 	afterEach(async () => {
 		await fsp.rm(tmp, { recursive: true, force: true });
@@ -64,7 +64,7 @@ describe("MoveOverlay", () => {
 	});
 
 	beforeEach(async () => {
-		tmp = await fsp.mkdtemp(path.join(os.tmpdir(), "omp-move-overlay-"));
+		tmp = await fsp.mkdtemp(path.join(os.tmpdir(), "cronos-move-overlay-"));
 		cwd = tmp;
 		fs.mkdirSync(path.join(tmp, "alpha"));
 		fs.mkdirSync(path.join(tmp, "beta"));

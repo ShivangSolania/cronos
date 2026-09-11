@@ -1,5 +1,5 @@
-import type { Component, OverlayHandle, TUI } from "@oh-my-pi/pi-tui";
-import { Container, Spacer, Text } from "@oh-my-pi/pi-tui";
+import type { Component, OverlayHandle, TUI } from "@cronos/pi-tui";
+import { Container, Spacer, Text } from "@cronos/pi-tui";
 import { KeybindingsManager } from "../../config/keybindings";
 import type {
 	CompactOptions,

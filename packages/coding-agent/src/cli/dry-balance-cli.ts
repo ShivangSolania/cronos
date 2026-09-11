@@ -10,11 +10,11 @@ import type {
 	OAuthAccess,
 	OAuthAccessResolution,
 	SimpleStreamOptions,
-} from "@oh-my-pi/pi-ai";
-import { streamSimple } from "@oh-my-pi/pi-ai";
-import type { CanonicalModelVariant } from "@oh-my-pi/pi-catalog/identity";
-import { replaceTabs, truncateToWidth } from "@oh-my-pi/pi-tui";
-import { formatDuration, getProjectDir } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-ai";
+import { streamSimple } from "@cronos/pi-ai";
+import type { CanonicalModelVariant } from "@cronos/pi-catalog/identity";
+import { replaceTabs, truncateToWidth } from "@cronos/pi-tui";
+import { formatDuration, getProjectDir } from "@cronos/pi-utils";
 import chalk from "chalk";
 import { type CanonicalModelQueryOptions, ModelRegistry } from "../config/model-registry";
 import {

@@ -1,26 +1,26 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "bun:test";
 import * as path from "node:path";
-import { Agent } from "@oh-my-pi/pi-agent-core";
-import type { Model } from "@oh-my-pi/pi-ai";
-import { createMockModel } from "@oh-my-pi/pi-ai/providers/mock";
-import { type GeneratedProvider, getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { LoadExtensionsResult } from "@oh-my-pi/pi-coding-agent/extensibility/extensions/types";
-import type { CreateAgentSessionResult } from "@oh-my-pi/pi-coding-agent/sdk";
-import * as sdkModule from "@oh-my-pi/pi-coding-agent/sdk";
+import { Agent } from "@cronos/pi-agent-core";
+import type { Model } from "@cronos/pi-ai";
+import { createMockModel } from "@cronos/pi-ai/providers/mock";
+import { type GeneratedProvider, getBundledModel } from "@cronos/pi-catalog/models";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import type { LoadExtensionsResult } from "@cronos/pi-coding-agent/extensibility/extensions/types";
+import type { CreateAgentSessionResult } from "@cronos/pi-coding-agent/sdk";
+import * as sdkModule from "@cronos/pi-coding-agent/sdk";
 import {
 	AgentSession,
 	type AgentSessionEvent,
 	type PromptOptions,
-} from "@oh-my-pi/pi-coding-agent/session/agent-session";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import { runSubprocess } from "@oh-my-pi/pi-coding-agent/task/executor";
-import { Semaphore } from "@oh-my-pi/pi-coding-agent/task/parallel";
-import type { AgentDefinition } from "@oh-my-pi/pi-coding-agent/task/types";
-import { EventBus } from "@oh-my-pi/pi-coding-agent/utils/event-bus";
-import { TempDir } from "@oh-my-pi/pi-utils";
+} from "@cronos/pi-coding-agent/session/agent-session";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import { runSubprocess } from "@cronos/pi-coding-agent/task/executor";
+import { Semaphore } from "@cronos/pi-coding-agent/task/parallel";
+import type { AgentDefinition } from "@cronos/pi-coding-agent/task/types";
+import { EventBus } from "@cronos/pi-coding-agent/utils/event-bus";
+import { TempDir } from "@cronos/pi-utils";
 
 type MockPromptSession = AgentSession & {
 	emit(event: AgentSessionEvent): void;
@@ -101,7 +101,7 @@ describe("issue #3464: ollama-cloud task backoff", () => {
 	let session: AgentSession | undefined;
 
 	beforeAll(async () => {
-		tempDir = TempDir.createSync("@omp-issue-3464-");
+		tempDir = TempDir.createSync("@cronos-issue-3464-");
 		authStorage = await AuthStorage.create(path.join(tempDir.path(), "auth.db"));
 		authStorage.setRuntimeApiKey("anthropic", "anthropic-test-key");
 		authStorage.setRuntimeApiKey("openai", "openai-test-key");

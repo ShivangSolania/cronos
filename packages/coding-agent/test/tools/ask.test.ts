@@ -1,12 +1,12 @@
 import { beforeAll, describe, expect, it, vi } from "bun:test";
 import { stripVTControlCharacters } from "node:util";
-import type { AgentToolContext } from "@oh-my-pi/pi-agent-core";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import type { ExtensionUISelectItem } from "@oh-my-pi/pi-coding-agent/extensibility/extensions";
-import { getThemeByName, initTheme } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { AskTool, askToolRenderer } from "@oh-my-pi/pi-coding-agent/tools/ask";
-import { ToolAbortError } from "@oh-my-pi/pi-coding-agent/tools/tool-errors";
+import type { AgentToolContext } from "@cronos/pi-agent-core";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import type { ExtensionUISelectItem } from "@cronos/pi-coding-agent/extensibility/extensions";
+import { getThemeByName, initTheme } from "@cronos/pi-coding-agent/modes/theme/theme";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
+import { AskTool, askToolRenderer } from "@cronos/pi-coding-agent/tools/ask";
+import { ToolAbortError } from "@cronos/pi-coding-agent/tools/tool-errors";
 
 function createSession(overrides: Partial<ToolSession> = {}): ToolSession {
 	return {
@@ -405,7 +405,7 @@ describe("AskTool option descriptions", () => {
 		const select = vi.fn(async (_prompt: string, options: ExtensionUISelectItem[]) => {
 			expect(options[0]).toEqual({
 				label: "Use local credentials",
-				description: "Authenticate with provider keys already configured under ~/.omp.",
+				description: "Authenticate with provider keys already configured under ~/.cronos.",
 			});
 			expect(options[1]).toEqual({
 				label: "Set up in terminal",
@@ -426,7 +426,7 @@ describe("AskTool option descriptions", () => {
 						options: [
 							{
 								label: "Use local credentials",
-								description: "Authenticate with provider keys already configured under ~/.omp.",
+								description: "Authenticate with provider keys already configured under ~/.cronos.",
 							},
 							{
 								label: "Set up in terminal",
@@ -460,7 +460,7 @@ describe("AskTool option descriptions", () => {
 				options: [
 					{
 						label: "Use local credentials",
-						description: "Authenticate with provider keys already configured under ~/.omp.",
+						description: "Authenticate with provider keys already configured under ~/.cronos.",
 					},
 					{
 						label: "Set up in terminal",

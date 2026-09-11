@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { convertMessages } from "@oh-my-pi/pi-ai/providers/openai-completions";
-import { NON_VISION_IMAGE_PLACEHOLDER } from "@oh-my-pi/pi-ai/providers/vision-guard";
-import type { AssistantMessage, Context, Model, ToolResultMessage, Usage } from "@oh-my-pi/pi-ai/types";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import type { ResolvedOpenAICompat } from "@oh-my-pi/pi-catalog/types";
+import { convertMessages } from "@cronos/pi-ai/providers/openai-completions";
+import { NON_VISION_IMAGE_PLACEHOLDER } from "@cronos/pi-ai/providers/vision-guard";
+import type { AssistantMessage, Context, Model, ToolResultMessage, Usage } from "@cronos/pi-ai/types";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import type { ResolvedOpenAICompat } from "@cronos/pi-catalog/types";
 
 const emptyUsage: Usage = {
 	input: 0,

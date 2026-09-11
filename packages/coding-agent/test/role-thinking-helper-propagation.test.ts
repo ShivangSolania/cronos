@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import * as ai from "@oh-my-pi/pi-ai";
-import { Effort } from "@oh-my-pi/pi-ai";
-import { getBundledModel } from "@oh-my-pi/pi-catalog/models";
-import { generateCommitMessage } from "@oh-my-pi/pi-coding-agent/utils/commit-message-generator";
-import { generateSessionTitle } from "@oh-my-pi/pi-coding-agent/utils/title-generator";
+import * as ai from "@cronos/pi-ai";
+import { Effort } from "@cronos/pi-ai";
+import { getBundledModel } from "@cronos/pi-catalog/models";
+import { generateCommitMessage } from "@cronos/pi-coding-agent/utils/commit-message-generator";
+import { generateSessionTitle } from "@cronos/pi-coding-agent/utils/title-generator";
 
 function getModelOrThrow(id: string) {
 	const model = getBundledModel("anthropic", id);

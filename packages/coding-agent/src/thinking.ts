@@ -1,6 +1,6 @@
-import { type ResolvedThinkingLevel, ThinkingLevel } from "@oh-my-pi/pi-agent-core";
-import { Effort, type Model, THINKING_EFFORTS } from "@oh-my-pi/pi-ai";
-import { clampThinkingLevelForModel, getSupportedEfforts } from "@oh-my-pi/pi-catalog/model-thinking";
+import { type ResolvedThinkingLevel, ThinkingLevel } from "@cronos/pi-agent-core";
+import { Effort, type Model, THINKING_EFFORTS } from "@cronos/pi-ai";
+import { clampThinkingLevelForModel, getSupportedEfforts } from "@cronos/pi-catalog/model-thinking";
 
 /**
  * Metadata used to render thinking selector values in the coding-agent UI.

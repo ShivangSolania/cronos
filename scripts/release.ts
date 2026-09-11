@@ -237,15 +237,15 @@ async function cmdRelease(version: string): Promise<void> {
 	}
 	console.log();
 
-	// Update @oh-my-pi/* catalog entries in root package.json
+	// Update @cronos/* catalog entries in root package.json
 	console.log("Updating root catalog versions...");
 	let rootPkgRaw = await Bun.file("package.json").text();
 	rootPkgRaw = rootPkgRaw.replace(
-		/("@oh-my-pi\/[^"]+":\s*)"[^"]+"/g,
+		/("@cronos\/[^"]+":\s*)"[^"]+"/g,
 		`$1"${version}"`,
 	);
 	await Bun.write("package.json", rootPkgRaw);
-	console.log("  Updated root catalog @oh-my-pi/* entries");
+	console.log("  Updated root catalog @cronos/* entries");
 
 	// 3. Update Rust workspace version
 	console.log(`Updating Rust workspace version to ${version}…`);
@@ -291,7 +291,7 @@ async function cmdRelease(version: string): Promise<void> {
 	if (!libRs.includes(`js_name = "${sentinelName}"`)) {
 		console.error(
 			`Error: pi-natives version sentinel did not move to ${sentinelName} in crates/pi-natives/src/lib.rs. ` +
-				"The `__piNativesV…` literal may have been removed or renamed; restore it before releasing.",
+			"The `__piNativesV…` literal may have been removed or renamed; restore it before releasing.",
 		);
 		process.exit(1);
 	}
@@ -313,8 +313,8 @@ async function cmdRelease(version: string): Promise<void> {
 	for (const fixed of fixResult.changedFiles) {
 		console.log(
 			`  Fixed ${fixed.path}: ${fixed.promotedItems} promoted, ` +
-				`${fixed.mergedDuplicateHeadings} duplicate heading(s) merged, ` +
-				`${fixed.removedEmptyHeadings} empty heading(s) removed`,
+			`${fixed.mergedDuplicateHeadings} duplicate heading(s) merged, ` +
+			`${fixed.removedEmptyHeadings} empty heading(s) removed`,
 		);
 	}
 	await updateChangelogsForRelease(version);

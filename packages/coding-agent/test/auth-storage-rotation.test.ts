@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import type { UsageProvider } from "@oh-my-pi/pi-ai";
-import * as oauth from "@oh-my-pi/pi-ai/oauth";
-import type { OAuthCredentials } from "@oh-my-pi/pi-ai/oauth/types";
-import { AuthStorage } from "@oh-my-pi/pi-coding-agent/session/auth-storage";
-import { removeSyncWithRetries, Snowflake } from "@oh-my-pi/pi-utils";
+import type { UsageProvider } from "@cronos/pi-ai";
+import * as oauth from "@cronos/pi-ai/oauth";
+import type { OAuthCredentials } from "@cronos/pi-ai/oauth/types";
+import { AuthStorage } from "@cronos/pi-coding-agent/session/auth-storage";
+import { removeSyncWithRetries, Snowflake } from "@cronos/pi-utils";
 
 describe("AuthStorage account rotation", () => {
 	let tempDir: string;

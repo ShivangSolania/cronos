@@ -5,17 +5,8 @@
 import { isValidThemeColor, type ThemeColor } from "../modes/theme/theme";
 import type { Settings } from "./settings";
 
-export type ModelRole =
-	| "default"
-	| "smol"
-	| "slow"
-	| "vision"
-	| "plan"
-	| "designer"
-	| "commit"
-	| "tiny"
-	| "task"
-	| "advisor";
+// export type ModelRole = "default" | "designer" | "tiny" | "task" | "advisor";
+export type ModelRole = "default" | "advisor";
 
 export interface ModelRoleInfo {
 	tag?: string;
@@ -27,29 +18,13 @@ export interface ModelRoleInfo {
 
 export const MODEL_ROLES: Record<ModelRole, ModelRoleInfo> = {
 	default: { tag: "DEFAULT", name: "Default", color: "success" },
-	smol: { tag: "SMOL", name: "Fast", color: "warning" },
-	slow: { tag: "SLOW", name: "Thinking", color: "accent" },
-	vision: { tag: "VISION", name: "Vision", color: "error" },
-	plan: { tag: "PLAN", name: "Architect", color: "muted" },
-	designer: { tag: "DESIGNER", name: "Designer", color: "muted" },
-	commit: { tag: "COMMIT", name: "Commit", color: "dim" },
-	tiny: { tag: "TINY", name: "Tiny", color: "dim" },
-	task: { tag: "TASK", name: "Subtask", color: "muted" },
+	// designer: { tag: "DESIGNER", name: "Designer", color: "muted", hidden: true },
+	// tiny: { tag: "TINY", name: "Tiny", color: "dim", hidden: true },
+	// task: { tag: "TASK", name: "Subtask", color: "muted", hidden: true },
 	advisor: { tag: "ADVISOR", name: "Advisor", color: "accent" },
 };
 
-export const MODEL_ROLE_IDS: ModelRole[] = [
-	"default",
-	"smol",
-	"slow",
-	"vision",
-	"plan",
-	"designer",
-	"commit",
-	"tiny",
-	"task",
-	"advisor",
-];
+export const MODEL_ROLE_IDS = Object.keys(MODEL_ROLES) as ModelRole[];
 
 export type RoleInfo = ModelRoleInfo;
 

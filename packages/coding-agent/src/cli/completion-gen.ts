@@ -14,7 +14,7 @@
  * — see `commands/complete.ts`. The flag→source mapping below is the only manual
  * knob and is keyed by flag name so it stays stable as flags are added.
  */
-import type { ArgDescriptor, CliConfig, CommandCtor, FlagDescriptor } from "@oh-my-pi/pi-utils/cli";
+import type { ArgDescriptor, CliConfig, CommandCtor, FlagDescriptor } from "@cronos/pi-utils/cli";
 import { BUILTIN_TOOL_NAMES } from "../tools/builtin-names";
 
 export type Shell = "bash" | "zsh" | "fish";
@@ -286,13 +286,13 @@ ${bashFlagCase(bin, c.flags)}
 	}
 	parts.push(`_omp() {
 	local cur prev cmd i
-	cur="\${COMP_WORDS[COMP_CWORD]}"
-	prev="\${COMP_WORDS[COMP_CWORD-1]}"
+	cur="\${CCRONOS_WORDS[CCRONOS_CWORD]}"
+	prev="\${CCRONOS_WORDS[CCRONOS_CWORD-1]}"
 	cmd=""
-	for (( i=1; i < COMP_CWORD; i++ )); do
-		case "\${COMP_WORDS[i]}" in
+	for (( i=1; i < CCRONOS_CWORD; i++ )); do
+		case "\${CCRONOS_WORDS[i]}" in
 			-*) ;;
-			*) cmd="\${COMP_WORDS[i]}"; break ;;
+			*) cmd="\${CCRONOS_WORDS[i]}"; break ;;
 		esac
 	done
 	case "$cmd" in

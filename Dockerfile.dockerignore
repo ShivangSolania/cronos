@@ -1,6 +1,6 @@
-# Build context for the pi-root `Dockerfile` (oh-my-pi/pi:dev). Shadows
-# .dockerignore for this file only. Robomp uses Dockerfile.robomp +
-# Dockerfile.robomp.dockerignore alongside.
+# Build context for the pi-root `Dockerfile` (cronos/pi:dev). Shadows
+# .dockerignore for this file only. Robocronos uses Dockerfile.robocronos +
+# Dockerfile.robocronos.dockerignore alongside.
 
 # Heavy build outputs — must never reach the build context. `target/` alone is
 # >100 GB on a dev machine.
@@ -15,7 +15,7 @@ runs/
 .wt/
 .opencode/
 .pi_config/
-.omp/plugins/
+.cronos/plugins/
 
 # VCS, editors, IDEs — irrelevant to the build, churn on every IDE keystroke.
 .git/
@@ -52,11 +52,11 @@ packages/natives/native/.build/
 packages/natives/native/pi_natives.darwin-*.node
 packages/natives/native/pi_natives.dev.node
 packages/ai/test/.temp-images/
-python/omp-rpc/src/omp_rpc.egg-info/
-python/robomp/data/
-python/robomp/.cache/
-python/robomp/src/robomp/static/
-python/robomp/web/dist/
+python/cronos-rpc/src/cronos_rpc.egg-info/
+python/robocronos/data/
+python/robocronos/.cache/
+python/robocronos/src/robocronos/static/
+python/robocronos/web/dist/
 
 # Scratch files the repo creates ad-hoc.
 syntax.jsonl

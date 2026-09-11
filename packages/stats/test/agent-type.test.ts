@@ -3,18 +3,11 @@ import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
-import { getOverviewStats } from "@oh-my-pi/omp-stats/aggregator";
-import { closeDb, getStatsByAgentType, initDb, insertMessageStats } from "@oh-my-pi/omp-stats/db";
-import { classifyAgentType } from "@oh-my-pi/omp-stats/parser";
-import type { AgentType, MessageStats } from "@oh-my-pi/omp-stats/types";
-import {
-	getAgentDir,
-	getConfigRootDir,
-	getSessionsDir,
-	getStatsDbPath,
-	setAgentDir,
-	TempDir,
-} from "@oh-my-pi/pi-utils";
+import { getOverviewStats } from "@cronos/cronos-stats/aggregator";
+import { closeDb, getStatsByAgentType, initDb, insertMessageStats } from "@cronos/cronos-stats/db";
+import { classifyAgentType } from "@cronos/cronos-stats/parser";
+import type { AgentType, MessageStats } from "@cronos/cronos-stats/types";
+import { getAgentDir, getConfigRootDir, getSessionsDir, getStatsDbPath, setAgentDir, TempDir } from "@cronos/pi-utils";
 
 const originalConfigDir = process.env.PI_CONFIG_DIR;
 const originalAgentDir = getAgentDir();

@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { AgentLifecycleManager } from "@oh-my-pi/pi-coding-agent/registry/agent-lifecycle";
-import { AgentRegistry } from "@oh-my-pi/pi-coding-agent/registry/agent-registry";
-import { buildSpecializationAdvisory, TaskTool } from "@oh-my-pi/pi-coding-agent/task";
-import * as discoveryModule from "@oh-my-pi/pi-coding-agent/task/discovery";
-import * as executorModule from "@oh-my-pi/pi-coding-agent/task/executor";
-import type { AgentDefinition, SingleResult, TaskItem, TaskParams } from "@oh-my-pi/pi-coding-agent/task/types";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { AgentLifecycleManager } from "@cronos/pi-coding-agent/registry/agent-lifecycle";
+import { AgentRegistry } from "@cronos/pi-coding-agent/registry/agent-registry";
+import { buildSpecializationAdvisory, TaskTool } from "@cronos/pi-coding-agent/task";
+import * as discoveryModule from "@cronos/pi-coding-agent/task/discovery";
+import * as executorModule from "@cronos/pi-coding-agent/task/executor";
+import type { AgentDefinition, SingleResult, TaskItem, TaskParams } from "@cronos/pi-coding-agent/task/types";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
 
 // Contract: the task tool appends an advisory (never a rejection) steering the
 // spawner toward tailored specialists when it spawns generic role-less workers

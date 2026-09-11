@@ -120,7 +120,7 @@ const codingAgentRuntimePathPatterns = [
 ];
 
 const codingAgentNativeContentMarkers = [
-	"@oh-my-pi/pi-natives",
+	"@cronos/pi-natives",
 	"pi-natives",
 	"native",
 	"readImageMetadata",
@@ -156,7 +156,7 @@ const codingAgentSingletonContentPatterns = [
 ];
 
 const codingAgentUiContentMarkers = [
-	"@oh-my-pi/pi-tui",
+	"@cronos/pi-tui",
 	"InteractiveMode",
 	"InputController",
 	"StatusLine",
@@ -332,7 +332,7 @@ async function commandsForMode(mode: Mode): Promise<TestCommand[]> {
 	}
 }
 
-// The omp-kata runner pods inject sccache S3 credentials (`AWS_*`) and config
+// The cronos-kata runner pods inject sccache S3 credentials (`AWS_*`) and config
 // (`SCCACHE_*`) pod-wide via `envFrom`, GitHub Actions injects `GITHUB_TOKEN`,
 // and a host may carry provider API keys. Any of these make env-sensitive code
 // non-deterministic in tests — e.g. leaked AWS creds make `amazon-bedrock` look

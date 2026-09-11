@@ -1,7 +1,7 @@
 /**
  * Show what the read tool will return for a path, URL, or internal URI.
  */
-import { Args, Command } from "@oh-my-pi/pi-utils/cli";
+import { Args, Command } from "@cronos/pi-utils/cli";
 import { type ReadCommandArgs, runReadCommand } from "../cli/read-cli";
 import { initTheme } from "../modes/theme/theme";
 
@@ -17,14 +17,14 @@ export default class Read extends Command {
 	};
 
 	static examples = [
-		"omp read src/foo.ts",
-		"omp read src/foo.ts:50-100",
-		"omp read src/foo.ts:raw",
-		"omp read https://example.com",
-		"omp read omp://",
-		"omp read issue://123",
-		"omp read path/to/archive.zip:dir/file.ts",
-		"omp read path/to/db.sqlite:users:42",
+		"cronos read src/foo.ts",
+		"cronos read src/foo.ts:50-100",
+		"cronos read src/foo.ts:raw",
+		"cronos read https://example.com",
+		"cronos read cronos://",
+		"cronos read issue://123",
+		"cronos read path/to/archive.zip:dir/file.ts",
+		"cronos read path/to/db.sqlite:users:42",
 	];
 
 	async run(): Promise<void> {

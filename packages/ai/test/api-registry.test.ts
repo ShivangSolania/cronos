@@ -5,8 +5,8 @@ import {
 	getCustomApi,
 	registerCustomApi,
 	unregisterCustomApis,
-} from "@oh-my-pi/pi-ai/api-registry";
-import type { AssistantMessageEventStream } from "@oh-my-pi/pi-ai/types";
+} from "@cronos/pi-ai/api-registry";
+import type { AssistantMessageEventStream } from "@cronos/pi-ai/types";
 
 afterEach(() => {
 	clearCustomApis();

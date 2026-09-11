@@ -1,13 +1,13 @@
 import { describe, expect, it } from "bun:test";
-import type { AgentToolContext } from "@oh-my-pi/pi-agent-core";
-import { validateToolArguments } from "@oh-my-pi/pi-ai/utils/validation";
+import type { AgentToolContext } from "@cronos/pi-agent-core";
+import { validateToolArguments } from "@cronos/pi-ai/utils/validation";
 import {
 	type BashInterceptorRule,
 	DEFAULT_BASH_INTERCEPTOR_RULES,
-} from "@oh-my-pi/pi-coding-agent/config/settings-schema";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { BashTool, type BashToolInput } from "@oh-my-pi/pi-coding-agent/tools/bash";
-import { checkBashInterception } from "@oh-my-pi/pi-coding-agent/tools/bash-interceptor";
+} from "@cronos/pi-coding-agent/config/settings-schema";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
+import { BashTool, type BashToolInput } from "@cronos/pi-coding-agent/tools/bash";
+import { checkBashInterception } from "@cronos/pi-coding-agent/tools/bash-interceptor";
 
 function createBashTool(rules: BashInterceptorRule[]): BashTool {
 	const session = {

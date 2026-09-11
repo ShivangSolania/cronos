@@ -18,14 +18,14 @@ import {
 	type Tool,
 	type Usage,
 	withAuth,
-} from "@oh-my-pi/pi-ai";
-import { ProviderHttpError } from "@oh-my-pi/pi-ai/error";
-import { convertTools } from "@oh-my-pi/pi-ai/providers/openai-responses";
-import { buildResponsesInput, resolveOpenAICompatPolicy } from "@oh-my-pi/pi-ai/providers/openai-shared";
-import { preferredDialect } from "@oh-my-pi/pi-catalog/identity";
-import { clampThinkingLevelForModel } from "@oh-my-pi/pi-catalog/model-thinking";
-import { logger, prompt } from "@oh-my-pi/pi-utils";
-import * as snapcompact from "@oh-my-pi/snapcompact";
+} from "@cronos/pi-ai";
+import { ProviderHttpError } from "@cronos/pi-ai/error";
+import { convertTools } from "@cronos/pi-ai/providers/openai-responses";
+import { buildResponsesInput, resolveOpenAICompatPolicy } from "@cronos/pi-ai/providers/openai-shared";
+import { preferredDialect } from "@cronos/pi-catalog/identity";
+import { clampThinkingLevelForModel } from "@cronos/pi-catalog/model-thinking";
+import { logger, prompt } from "@cronos/pi-utils";
+import * as snapcompact from "@cronos/snapcompact";
 import { type AgentTelemetry, instrumentedCompleteSimple } from "../telemetry";
 import { ThinkingLevel } from "../thinking";
 import { countTokens } from "../tokenizer";

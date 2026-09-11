@@ -1,8 +1,8 @@
-import { countTokens } from "@oh-my-pi/pi-agent-core";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { estimateToolSchemaTokens } from "@oh-my-pi/pi-coding-agent/modes/utils/context-usage";
-import { buildSystemPrompt } from "@oh-my-pi/pi-coding-agent/system-prompt";
-import { createTools, type Tool, type ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
+import { countTokens } from "@cronos/pi-agent-core";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { estimateToolSchemaTokens } from "@cronos/pi-coding-agent/modes/utils/context-usage";
+import { buildSystemPrompt } from "@cronos/pi-coding-agent/system-prompt";
+import { createTools, type Tool, type ToolSession } from "@cronos/pi-coding-agent/tools";
 
 function bytes(s: string): number {
 	return Buffer.byteLength(s, "utf-8");

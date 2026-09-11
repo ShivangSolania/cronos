@@ -2,18 +2,18 @@ import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
-import { AuthStorage, type completeSimple, type ImageContent, type Model } from "@oh-my-pi/pi-ai";
-import { buildModel } from "@oh-my-pi/pi-catalog/build";
-import { ModelRegistry } from "@oh-my-pi/pi-coding-agent/config/model-registry";
-import { Settings } from "@oh-my-pi/pi-coding-agent/config/settings";
-import { getThemeByName } from "@oh-my-pi/pi-coding-agent/modes/theme/theme";
-import { createAgentSession } from "@oh-my-pi/pi-coding-agent/sdk";
-import { SessionManager } from "@oh-my-pi/pi-coding-agent/session/session-manager";
-import type { ToolSession } from "@oh-my-pi/pi-coding-agent/tools";
-import { InspectImageTool } from "@oh-my-pi/pi-coding-agent/tools/inspect-image";
-import { inspectImageToolRenderer } from "@oh-my-pi/pi-coding-agent/tools/inspect-image-renderer";
-import { toolRenderers } from "@oh-my-pi/pi-coding-agent/tools/renderers";
-import { removeSyncWithRetries, sanitizeText } from "@oh-my-pi/pi-utils";
+import { AuthStorage, type completeSimple, type ImageContent, type Model } from "@cronos/pi-ai";
+import { buildModel } from "@cronos/pi-catalog/build";
+import { ModelRegistry } from "@cronos/pi-coding-agent/config/model-registry";
+import { Settings } from "@cronos/pi-coding-agent/config/settings";
+import { getThemeByName } from "@cronos/pi-coding-agent/modes/theme/theme";
+import { createAgentSession } from "@cronos/pi-coding-agent/sdk";
+import { SessionManager } from "@cronos/pi-coding-agent/session/session-manager";
+import type { ToolSession } from "@cronos/pi-coding-agent/tools";
+import { InspectImageTool } from "@cronos/pi-coding-agent/tools/inspect-image";
+import { inspectImageToolRenderer } from "@cronos/pi-coding-agent/tools/inspect-image-renderer";
+import { toolRenderers } from "@cronos/pi-coding-agent/tools/renderers";
+import { removeSyncWithRetries, sanitizeText } from "@cronos/pi-utils";
 import { type } from "arktype";
 
 const TINY_PNG_BASE64 =
@@ -125,7 +125,7 @@ describe("InspectImageTool", () => {
 	let testDir: string;
 
 	beforeEach(() => {
-		testDir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-inspect-image-"));
+		testDir = fs.mkdtempSync(path.join(os.tmpdir(), "cronos-inspect-image-"));
 	});
 
 	afterEach(() => {

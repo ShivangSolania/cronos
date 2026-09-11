@@ -217,7 +217,7 @@ fn fuzzy_find_sync(config: FuzzyFindConfig, ct: task::CancelToken) -> Result<Fuz
 	let mut scored = if use_cache {
 		let scan = fs_cache::get_or_scan(&root, scan_options, &ct)?;
 		let mut scored =
-			score_entries(&scan.entries, &query_lower, &normalized_query, &query_chars, &ct)?;
+			score_entries(scan.entries.as_ref(), &query_lower, &normalized_query, &query_chars, &ct)?;
 		if scored.is_empty()
 			&& !query_lower.is_empty()
 			&& scan.cache_age_ms >= fs_cache::empty_recheck_ms()

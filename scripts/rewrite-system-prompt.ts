@@ -102,14 +102,14 @@ export type RewriteChunk = (items: RewriteItem[]) => Promise<Map<number, string>
 export function peel(line: string): { prefix: string; core: string; suffix: string } {
 	let s = line;
 	let suffix = "";
-	for (;;) {
+	for (; ;) {
 		const m = s.match(/(\s*\{\{[^}]*\}\}\s*)$/);
 		if (!m) break;
 		suffix = m[1] + suffix;
 		s = s.slice(0, s.length - m[1].length);
 	}
 	let prefix = "";
-	for (;;) {
+	for (; ;) {
 		const m = s.match(/^(\s*\{\{[^}]*\}\}\s*)/);
 		if (!m) break;
 		prefix += m[1];
@@ -241,7 +241,7 @@ async function mapPool<T, R>(
 	let next = 0;
 	const width = Math.max(1, Math.min(limit, items.length));
 	const workers = Array.from({ length: width }, async () => {
-		for (;;) {
+		for (; ;) {
 			const i = next++;
 			if (i >= items.length) break;
 			results[i] = await fn(items[i], i);
@@ -415,8 +415,8 @@ export function makeOpenRouterRewriter(opts: OpenRouterOptions): RewriteChunk {
 					headers: {
 						Authorization: `Bearer ${opts.apiKey}`,
 						"Content-Type": "application/json",
-						"HTTP-Referer": "https://omp.sh/",
-						"X-Title": "Oh-My-Pi",
+						"HTTP-Referer": "https://cronos.sh/",
+						"X-Title": "Cronos",
 					},
 					body,
 				});

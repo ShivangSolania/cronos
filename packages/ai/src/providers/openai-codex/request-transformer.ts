@@ -1,5 +1,5 @@
-import type { Effort } from "@oh-my-pi/pi-catalog/effort";
-import { requireSupportedEffort } from "@oh-my-pi/pi-catalog/model-thinking";
+import type { Effort } from "@cronos/pi-catalog/effort";
+import { requireSupportedEffort } from "@cronos/pi-catalog/model-thinking";
 import type { Api, Model } from "../../types";
 
 /** Reasoning replay scope for the Codex Responses API (`reasoning.context`). */

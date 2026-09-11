@@ -1,12 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { type AgentMessage, filterProviderReplayMessages } from "@oh-my-pi/pi-agent-core";
-import type { ImageContent, Message, TextContent } from "@oh-my-pi/pi-ai";
-import { inferCopilotInitiator } from "@oh-my-pi/pi-ai/providers/github-copilot-headers";
+import { type AgentMessage, filterProviderReplayMessages } from "@cronos/pi-agent-core";
+import type { ImageContent, Message, TextContent } from "@cronos/pi-ai";
+import { inferCopilotInitiator } from "@cronos/pi-ai/providers/github-copilot-headers";
 import {
 	convertToLlm,
 	SKILL_PROMPT_MESSAGE_TYPE,
 	wrapSteeringForModel,
-} from "@oh-my-pi/pi-coding-agent/session/messages";
+} from "@cronos/pi-coding-agent/session/messages";
 
 function expectAttribution(message: Message | undefined, expected: "user" | "agent" | undefined): void {
 	expect(message).toBeDefined();

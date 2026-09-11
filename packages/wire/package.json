@@ -1,18 +1,18 @@
 {
   "type": "module",
-  "name": "@oh-my-pi/pi-wire",
-  "version": "16.2.2",
-  "description": "Shared wire protocol types for Oh My Pi packages",
-  "homepage": "https://omp.sh",
-  "author": "Can Boluk",
+  "name": "@cronos/pi-wire",
+  "version": "2.9.6",
+  "description": "Shared wire protocol types for Cronos packages",
   "license": "MIT",
+  "homepage": "https://cronos.sh",
+  "author": "Can Boluk",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/can1357/oh-my-pi.git",
+    "url": "git+https://github.com/ShivangSolania/cronos.git",
     "directory": "packages/wire"
   },
   "bugs": {
-    "url": "https://github.com/can1357/oh-my-pi/issues"
+    "url": "https://github.com/ShivangSolania/cronos/issues"
   },
   "keywords": [
     "wire",
