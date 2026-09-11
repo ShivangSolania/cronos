@@ -47,6 +47,148 @@ Standard CLI and desktop project tools suffer from high resource consumption, sl
 * **Assumptions:** Users execute the app within standard ANSI/TrueColor compatible terminal emulators.
 * **Constraints:** Pure terminal/CLI rendering environment; constrained by terminal grid resolution for graph display.
 
+## Repository Folder Structure
+
+```text
+├── Cargo.toml
+├── Dockerfile
+├── README.md
+├── biome.json
+├── bun.lock
+├── crates/
+│   ├── pi-ast/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   ├── pi-iso/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   ├── pi-natives/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   ├── pi-shell/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   ├── pi-uu-grep/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   └── pi-uutils-ctx/
+│       ├── Cargo.toml
+│       └── src/
+├── package.json
+├── packages/
+│   ├── agent/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── ai/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── catalog/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── coding-agent/
+│   │   ├── README.md
+│   │   ├── examples/
+│   │   │   ├── README.md
+│   │   │   ├── custom-tools/
+│   │   │   │   ├── README.md
+│   │   │   │   └── hello/
+│   │   │   ├── extensions/
+│   │   │   │   ├── README.md
+│   │   │   │   └── with-deps/
+│   │   │   │       └── package.json
+│   │   │   ├── hooks/
+│   │   │   │   └── README.md
+│   │   │   └── sdk/
+│   │   │       └── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── collab-web/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── hashline/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── mnemopi/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── natives/
+│   │   ├── README.md
+│   │   ├── native/
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   ├── snapcompact/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── research/
+│   │   │   └── prompts/
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── stats/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── swarm-extension/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── terminal-bench/
+│   │   ├── README.md
+│   │   ├── agent/
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── tui/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── typescript-edit-benchmark/
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   ├── utils/
+│   │   ├── README.md
+│   │   ├── package.json
+│   │   ├── src/
+│   │   └── tsconfig.json
+│   └── wire/
+│       ├── README.md
+│       ├── package.json
+│       ├── src/
+│       └── tsconfig.json
+├── python/
+│   ├── cronos-rpc/
+│   │   ├── README.md
+│   │   ├── pyproject.toml
+│   │   └── src/
+│   └── robocronos/
+│       ├── README.md
+│       ├── docker-compose.yml
+│       ├── pyproject.toml
+│       ├── src/
+│       └── web/
+│           ├── package.json
+│           ├── src/
+│           └── tsconfig.json
+├── rust-toolchain.toml
+└── tsconfig.json
+```
+
 ## Install
 
 **macOS · Linux**
